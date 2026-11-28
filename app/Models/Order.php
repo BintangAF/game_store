@@ -20,13 +20,20 @@ class Order extends Model
         return ['total_amount' => 'decimal:2'];
     }
 
+    // relasi many to one
     public function user()
     {
         return $this->belongsTo(User::class, 'user_id');
     }
 
+    // relasi one to many
     public function items()
     {
         return $this->hasMany(OrderItem::class, 'order_id');
+    }
+
+    public function libraries()
+    {
+        return $this->hasMany(Library::class, 'order_id');
     }
 }

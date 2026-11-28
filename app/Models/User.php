@@ -67,4 +67,9 @@ class User extends Authenticatable implements FilamentUser, HasName
     {
         return $this->hasMany(Review::class, 'user_id');
     }
+
+    public function libraries()
+    {
+        return $this->hasMany(Library::class, 'user_id');
+    }
 }
