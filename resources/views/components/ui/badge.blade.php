@@ -3,7 +3,7 @@
 @php
     $tones = [
         'accent' => 'border-accent/40 bg-accent/22 text-accent-soft',
-        'sage' => 'border-line-teal bg-accent-2/18 text-accent-2',
+        'sage' => 'border-buy/60 bg-buy/15 text-buy',
         'muted' => 'border-line bg-fg/7 text-muted',
     ];
 @endphp

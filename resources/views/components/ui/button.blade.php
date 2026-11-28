@@ -3,7 +3,7 @@
 @php
     $sizes = ['sm' => 'px-3 py-1.5 text-xs', 'md' => 'px-4.5 py-2.5 text-sm', 'lg' => 'px-6 py-3 text-base'];
     $variants = [
-        'primary' => 'bg-linear-to-br from-accent to-[#d4373c] text-fg shadow-glow-red hover:-translate-y-0.5 hover:brightness-110',
+        'primary' => 'bg-accent text-fg hover:-translate-y-0.5 hover:brightness-110',
         'teal' => 'bg-accent-2 text-deep shadow-glow-teal hover:-translate-y-0.5 hover:brightness-105',
         'outline' => 'border-line-teal bg-accent-2/8 text-fg hover:bg-accent-2/20',
         'ghost' => 'bg-fg/8 text-fg hover:bg-fg/16',

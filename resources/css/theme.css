@@ -30,7 +30,7 @@
     --color-deep: #222831;
     --color-fg: var(--color-cream);
     --color-accent: var(--color-coral);
-    --color-accent-soft: #ff9c9e;
+    --color-accent-soft: var(--color-cream);
     --color-accent-2: var(--color-sage);
     --color-panel: rgb(34 40 49 / 0.85);
     --color-panel-2: rgb(46 54 66 / 0.95);
@@ -41,4 +41,5 @@
     --color-star: #f6c453;
     --color-header-top: #000000;
     --color-header-nav: #222831;
+    --color-buy: #08CB00;
 }
