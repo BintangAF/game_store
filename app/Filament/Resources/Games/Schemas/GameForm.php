@@ -29,10 +29,12 @@ class GameForm
                     ->prefix('Rp'),
                 Select::make('categories')
                     ->relationship('categories', 'category_name')
-                    ->multiple(),
+                    ->multiple()
+                    ->preload(),
                 Select::make('tags')
                     ->relationship('tags', 'tag_name')
-                    ->multiple(),
+                    ->multiple()
+                    ->preload(),
                 DatePicker::make('release_date')
                     ->required()
                     ->native(false)
@@ -66,7 +68,11 @@ class GameForm
                 Textarea::make('game_desc')
                     ->label('Description')
                     ->required()
-                    ->columnSpanFull(),
+                    ->minLength(10)
+                    ->maxLength(3000)
+                    ->columnSpanFull()
+                    ->autosize()
+                    ->trim(),
             ]);
     }
 }
