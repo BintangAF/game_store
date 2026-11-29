@@ -36,7 +36,7 @@ class UserForm
                 FileUpload::make('image_path')
                     ->label('Profile Photo')
                     ->disk('public')
-                    ->directory('users/')
+                    ->directory('users')
                     ->visibility('public')
                     ->image()
                     ->avatar()
