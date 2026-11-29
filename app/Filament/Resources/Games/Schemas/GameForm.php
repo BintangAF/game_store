@@ -57,9 +57,13 @@ class GameForm
                     ->default(true),
                 FileUpload::make('cover_image_path')
                     ->label('Cover image')
+                    ->disk('public')
                     ->directory('games/covers')
+                    ->visibility('public')
                     ->image()
-                    ->maxSize(5120), // 5 MB
+                    ->imageAspectRatio('16:9')
+                    ->automaticallyOpenImageEditorForAspectRatio()
+                    ->maxSize(4096), // 4 MB
                 FileUpload::make('game_file_path')
                     ->label('Game file')
                     ->directory('games/files')
