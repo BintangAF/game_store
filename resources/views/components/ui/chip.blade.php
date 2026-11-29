@@ -6,7 +6,7 @@
         'tag' => 'border-line bg-fg/7 text-muted',
         'os' => 'border-accent/30 bg-accent/14 text-accent-soft',
     ];
-    $classes = 'inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-bold '.$tones[$tone];
+    $classes = 'inline-flex items-center rounded-none border px-2.5 py-0.5 text-xs font-bold '.$tones[$tone];
 @endphp
 @if ($href)
     <a href="{{ $href }}" {{ $attributes->merge(['class' => $classes.' hover:brightness-125']) }}>{{ $slot }}</a>

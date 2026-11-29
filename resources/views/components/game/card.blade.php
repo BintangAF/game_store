@@ -24,11 +24,18 @@
             @endif
         </div>
 
+        @php
+            // Di halaman pencarian: kategori/tag yang sedang dipilih di filter ditampilkan lebih dulu
+            $pickedCategories = array_map('intval', \Illuminate\Support\Arr::wrap(request('category')));
+            $pickedTags = array_map('intval', \Illuminate\Support\Arr::wrap(request('tag')));
+            $cardCategories = ($game->categories ?? collect())->sortByDesc(fn ($c) => in_array($c->category_id, $pickedCategories))->take(2);
+            $cardTags = ($game->tags ?? collect())->sortByDesc(fn ($t) => in_array($t->tag_id, $pickedTags))->take(2);
+        @endphp
         <div class="flex flex-1 flex-wrap content-start gap-1.5 p-3">
-            @foreach (($game->categories ?? collect())->take(2) as $category)
+            @foreach ($cardCategories as $category)
                 <x-ui.chip>{{ $category->category_name }}</x-ui.chip>
             @endforeach
-            @foreach (($game->tags ?? collect())->take(2) as $tag)
+            @foreach ($cardTags as $tag)
                 <x-ui.chip tone="tag">{{ $tag->tag_name }}</x-ui.chip>
             @endforeach
         </div>
@@ -36,7 +43,7 @@
 
     {{-- Tombol harga di bawah kartu --}}
     <a href="{{ route('games.show', $game->game_id) }}"
-       class="mt-1.5 flex items-center justify-end self-end rounded-sm px-3 py-1.5 transition {{ $owned ? 'bg-buy text-deep hover:brightness-110' : 'bg-panel-2 hover:bg-panel hover:ring-1 hover:ring-line-accent' }}">
+       class="mt-1.5 flex items-center justify-end self-end rounded-none px-2 py-1 transition {{ $owned ? 'bg-buy text-deep hover:brightness-110' : 'bg-header-top hover:bg-header-top hover:ring-1 hover:ring-line-accent' }}">
         @if ($owned)
             <span class="text-sm font-extrabold">Download</span>
         @else

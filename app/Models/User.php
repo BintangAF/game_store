@@ -12,7 +12,7 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
 #[Table(key: 'user_id')]
-#[Fillable(['username', 'email', 'password', 'role_id'])]
+#[Fillable(['username', 'email', 'avatar_path', 'password', 'role_id'])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {

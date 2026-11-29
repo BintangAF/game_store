@@ -22,12 +22,21 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        $this->call([
-            CategorySeeder::class,
-            OperatingSystemSeeder::class,
-            RoleSeeder::class,
-            TagSeeder::class,
-        ]);
+        // Data toko asli (game, kategori, tag, OS, gambar) dari database/seeders/data/store.json
+        // bila ada (dibuat dengan `php artisan store:export`); kalau tidak ada, pakai data acak (factory).
+        $hasStoreData = StoreDataSeeder::available();
+
+        $this->call([RoleSeeder::class]);
+
+        if ($hasStoreData) {
+            $this->call(StoreDataSeeder::class);
+        } else {
+            $this->call([
+                CategorySeeder::class,
+                OperatingSystemSeeder::class,
+                TagSeeder::class,
+            ]);
+        }
 
         User::factory()->create([
             'username' => 'admin',
@@ -49,8 +58,10 @@ class DatabaseSeeder extends Seeder
         ]);
 
 
-        Game::factory(24)->create();
-        GameImage::factory(20)->create();
+        if (! $hasStoreData) {
+            Game::factory(24)->create();
+            GameImage::factory(20)->create();
+        }
 
         // Demo punya 3 game dari order "paid" (muncul di Koleksi dan boleh menulis ulasan)
         $owned = Game::inRandomOrder()->take(3)->get();

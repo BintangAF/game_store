@@ -6,10 +6,10 @@
             <h2 class="mb-4 text-[1.4rem] font-black tracking-tight">{{ $block->name }}</h2>
 
             {{-- Kotak berlatar palet header navbar --}}
-            <div class="rounded-md bg-header-nav/40 p-4 shadow-elev">
+            <div class="bg-header-nav/40 p-4 shadow-elev">
                 <div class="grid grid-cols-2 gap-3">
                     @foreach ($block->games as $game)
-                        <x-game.capsule :game="$game" />
+                        <x-game.poster :game="$game" />
                     @endforeach
                 </div>
             </div>
