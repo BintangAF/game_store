@@ -39,7 +39,6 @@ class GameForm
                     ->required()
                     ->native(false)
                     ->displayFormat('d/m/Y'),
-                TextInput::make('system_requirements')->required(),
                 TextInput::make('developer_name')
                     ->label('Developer')
                     ->required()
@@ -55,6 +54,21 @@ class GameForm
                     ->onColor('success')
                     ->offColor('danger')
                     ->default(true),
+                Textarea::make('system_requirements')
+                    ->required()
+                    ->minLength(10)
+                    ->maxLength(300)
+                    ->columnSpanFull()
+                    ->autosize()
+                    ->trim(),
+                Textarea::make('game_desc')
+                    ->label('Description')
+                    ->required()
+                    ->minLength(10)
+                    ->maxLength(3000)
+                    ->columnSpanFull()
+                    ->autosize()
+                    ->trim(),
                 FileUpload::make('cover_image_path')
                     ->label('Cover image')
                     ->disk('public')
@@ -70,14 +84,6 @@ class GameForm
                     ->acceptedFileTypes(['application/zip', 'application/x-zip-compressed'])
                     ->preserveFilenames()
                     ->maxSize(2048), // 2 MB
-                Textarea::make('game_desc')
-                    ->label('Description')
-                    ->required()
-                    ->minLength(10)
-                    ->maxLength(3000)
-                    ->columnSpanFull()
-                    ->autosize()
-                    ->trim(),
             ]);
     }
 }
