@@ -7,8 +7,8 @@
         {{ $slot }}
     </div>
     <button type="button" data-scroller-prev aria-label="Geser ke kiri"
-            class="absolute left-2 top-[calc(50%_-_0.5rem)] hidden size-10 -translate-y-1/2 place-items-center rounded-full border border-line-teal bg-deep/80 text-xl backdrop-blur transition hover:bg-accent-2/20 disabled:pointer-events-none disabled:opacity-0 md:grid">&lsaquo;</button>
+            class="absolute left-2 top-[calc(50%_-_0.5rem)] hidden size-10 -translate-y-1/2 place-items-center rounded-full border border-line-accent bg-deep/80 text-xl backdrop-blur transition hover:bg-accent-2/20 disabled:pointer-events-none disabled:opacity-0 md:grid">&lsaquo;</button>
     <button type="button" data-scroller-next aria-label="Geser ke kanan"
-            class="absolute right-2 top-[calc(50%_-_0.5rem)] hidden size-10 -translate-y-1/2 place-items-center rounded-full border border-line-teal bg-deep/80 text-xl backdrop-blur transition hover:bg-accent-2/20 disabled:pointer-events-none disabled:opacity-0 md:grid">&rsaquo;</button>
+            class="absolute right-2 top-[calc(50%_-_0.5rem)] hidden size-10 -translate-y-1/2 place-items-center rounded-full border border-line-accent bg-deep/80 text-xl backdrop-blur transition hover:bg-accent-2/20 disabled:pointer-events-none disabled:opacity-0 md:grid">&rsaquo;</button>
     <div data-scroller-dots class="mt-3 flex justify-center gap-1.5"></div>
 </div>

@@ -25,7 +25,7 @@
         @if ($owned ?? false)
             <x-ui.button :href="route('collection')" variant="outline" block>Sudah dimiliki, buka koleksi</x-ui.button>
         @elseif ($inCart ?? false)
-            <x-ui.button :href="route('cart')" variant="teal" block>Sudah di keranjang, lihat keranjang</x-ui.button>
+            <x-ui.button :href="route('cart')" variant="purple" block>Sudah di keranjang, lihat keranjang</x-ui.button>
         @else
             <form method="POST" action="{{ route('cart.store') }}">
                 @csrf

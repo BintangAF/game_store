@@ -17,7 +17,20 @@
 <template data-game-tip-content>
     <h4 class="text-fg font-extrabold">{{ $game->game_title }}</h4>
     <p class="text-xs text-soft">Dirilis: {{ \Illuminate\Support\Carbon::parse($game->release_date)->format('d/m/Y') }}</p>
-    <p class="mt-2 line-clamp-5 text-sm text-muted">{{ $game->game_desc ?? '' }}</p>
+
+    {{-- Bingkai video pratinjau (path dari kolom games.preview_video_path). Kosong -> pakai gambar sampul. --}}
+    <div class="mt-3 aspect-video overflow-hidden rounded-sm border border-line bg-base">
+        @if ($game->preview_video_path)
+            <video data-game-tip-video muted loop playsinline preload="none"
+                   poster="{{ $game->cover_image_path ? \Illuminate\Support\Facades\Storage::url($game->cover_image_path) : '' }}"
+                   class="size-full object-cover">
+                <source src="{{ \Illuminate\Support\Facades\Storage::url($game->preview_video_path) }}" type="video/mp4">
+            </video>
+        @elseif ($game->cover_image_path)
+            <img src="{{ \Illuminate\Support\Facades\Storage::url($game->cover_image_path) }}" alt="" class="size-full object-cover">
+        @endif
+    </div>
+
     <div class="mt-3 rounded-sm border border-line bg-fg/5 p-2.5 text-sm">
         <p class="text-xs text-soft">Ulasan Umum Pengguna</p>
         <p><span class="font-bold text-accent-2">{{ $verdict }}</span> @if ($count > 0)<span class="text-soft">({{ $count }} ulasan)</span>@endif</p>

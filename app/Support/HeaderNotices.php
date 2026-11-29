@@ -12,7 +12,7 @@ use Illuminate\Support\Facades\Cache;
  * Dua jenis: game yang banyak dimiliki orang, dan game yang segera rilis.
  *
  * Bentuk tiap item (dibaca view lewat $headerNotices):
- *   ['label' => 'Populer', 'tone' => 'sage', 'text' => '12 orang sudah memiliki Game 1', 'href' => url]
+ *   ['label' => 'Populer', 'tone' => 'green', 'text' => '12 orang sudah memiliki Game 1', 'href' => url]
  */
 class HeaderNotices
 {
@@ -60,7 +60,7 @@ class HeaderNotices
 
             $notices[] = [
                 'label' => 'Populer',
-                'tone' => 'sage',
+                'tone' => 'green',
                 'text' => number_format($row->buyers, 0, ',', '.').' orang sudah memiliki '.$game->game_title,
                 'game_id' => $game->game_id,
             ];

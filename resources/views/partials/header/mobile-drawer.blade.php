@@ -1,7 +1,7 @@
 {{-- Menu samping mobile. Dibuka oleh checkbox #drawer-toggle (tanpa JS). --}}
 <label for="drawer-toggle" class="fixed inset-0 z-40 hidden bg-deep/70 backdrop-blur-sm peer-checked:block md:hidden" aria-hidden="true"></label>
 
-<aside class="fixed inset-y-0 left-0 z-50 w-72 -translate-x-full overflow-y-auto border-r border-line-teal bg-deep/95 backdrop-blur-lg transition-transform peer-checked:translate-x-0 md:hidden">
+<aside class="fixed inset-y-0 left-0 z-50 w-72 -translate-x-full overflow-y-auto border-r border-line-accent bg-deep/95 backdrop-blur-lg transition-transform peer-checked:translate-x-0 md:hidden">
     <div class="flex items-center justify-between border-b border-line px-5 py-4">
         <x-ui.brand />
         <label for="drawer-toggle" class="cursor-pointer text-2xl" aria-label="Tutup menu">&times;</label>

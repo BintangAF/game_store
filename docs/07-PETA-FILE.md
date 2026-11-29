@@ -117,7 +117,7 @@ Tiap folder berisi file `.gitkeep` kosong supaya folder ikut tersimpan di Git.
 | File | Fungsi |
 |---|---|
 | `ui/brand` | Logo LINTAR.STORE. |
-| `ui/button` | Semua tombol dan tautan tombol (varian primary, teal, outline, ghost, danger). |
+| `ui/button` | Semua tombol dan tautan tombol (varian primary, purple, outline, ghost, danger). |
 | `ui/panel` | Kotak kaca untuk konten. |
 | `ui/section-title` | Judul section dengan label kecil dan tombol "Lihat semua". |
 | `ui/badge` | Lencana kecil, misalnya "-30%". |

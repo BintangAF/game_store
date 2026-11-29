@@ -1,7 +1,7 @@
 // Tooltip detail game saat kursor di atas kartu (hanya perangkat dengan kursor, lebar md ke atas).
 // Kartu: atribut data-game-tip + <template data-game-tip-content> di dalamnya (komponen game/tooltip).
 // Pemasangan: <body data-js="game-tip"> di layout. Satu tooltip dipakai bersama oleh semua kartu.
-const BOX = 'pointer-events-none fixed left-0 top-0 z-[70] w-72 rounded-xl border border-line-teal bg-deep/95 p-4 opacity-0 shadow-elev backdrop-blur-lg transition-opacity duration-150';
+const BOX = 'pointer-events-none fixed left-0 top-0 z-[70] w-80 rounded-xl border border-line-accent bg-deep/95 p-4 opacity-0 shadow-elev backdrop-blur-lg transition-opacity duration-150';
 
 export default function gameTip() {
     const canHover = window.matchMedia('(hover: hover) and (min-width: 768px)');
@@ -33,13 +33,15 @@ export default function gameTip() {
         if (!template) return;
         tip.replaceChildren(template.content.cloneNode(true));
         current = card;
-        place(card);
+         place(card);
         tip.classList.replace('opacity-0', 'opacity-100');
+        tip.querySelector('video[data-game-tip-video]')?.play().catch(() => {});
     };
 
     const hide = () => {
         clearTimeout(timer);
-        current = null;
+current = null;
+        tip.querySelector('video')?.pause();
         tip.classList.replace('opacity-100', 'opacity-0');
     };
 

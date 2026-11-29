@@ -25,7 +25,7 @@
                             @csrf
                             <input type="hidden" name="game_id" value="{{ $game->game_id }}">
                             <button type="submit" aria-label="Tambah ke wishlist"
-                                    class="grid size-11 place-items-center rounded-sm border border-line-teal bg-deep/60 text-lg backdrop-blur transition hover:border-accent hover:bg-accent">&#9825;</button>
+                                    class="grid size-11 place-items-center rounded-sm border border-line-accent bg-deep/60 text-lg backdrop-blur transition hover:border-accent hover:bg-accent">&#9825;</button>
                         </form>
 
                         <form method="POST" action="{{ route('cart.store') }}">

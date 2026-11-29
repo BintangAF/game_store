@@ -2,18 +2,21 @@
   Semua warna, bentuk, dan bayangan ada di sini. Ganti di sini, seluruh situs ikut berubah.
   Token --color-*, --radius-*, --shadow-* otomatis menjadi kelas Tailwind.
 
-  Gaya: kaca transparan di atas latar ungu gelap, aksen teal dan merah, sudut membulat, bayangan lembut.
-  Palet dasar:
-    ink   #1e173a  latar halaman
-    cream #fdf7f2  teks
-    sage  #96c1bb  aksen sekunder (teal)
-    coral #e84b4e  aksen utama (merah)
+  Gaya: kaca transparan di atas latar abu gelap, aksen pink dan ungu, sudut membulat, bayangan lembut.
+  Palet dasar (nama = warna sebenarnya):
+    semidark #1A1A1D  latar halaman
+    cream    #fdf7f2  teks
+    purple   #8E1EA2  aksen sekunder (ungu)
+    pink     #FF5FCF  aksen utama (pink)
+    green    #08CB00  tombol keranjang (hijau)
+  Nama semantik di bawah (accent, accent-2, buy, ...) menyebut PERAN, jadi tinggal diarahkan ke warna dasar.
 */
 @theme {
     --color-semidark: #1A1A1D;
     --color-cream: #fdf7f2;
-    --color-sage: #8E1EA2;
-    --color-coral: #FF5FCF;
+    --color-purple: #8E1EA2;
+    --color-pink: #FF5FCF;
+    --color-green: #08CB00;
 
     --font-sans: 'Inter', 'Plus Jakarta Sans', 'Segoe UI', ui-sans-serif, system-ui, sans-serif;
 
@@ -29,17 +32,17 @@
     --color-base: var(--color-semidark);
     --color-deep: #222831;
     --color-fg: var(--color-cream);
-    --color-accent: var(--color-coral);
+    --color-accent: var(--color-pink);
     --color-accent-soft: var(--color-cream);
-    --color-accent-2: var(--color-sage);
+    --color-accent-2: var(--color-purple);
     --color-panel: rgb(34 40 49 / 0.85);
     --color-panel-2: rgb(46 54 66 / 0.95);
     --color-muted: rgb(253 247 242 / 0.76);
     --color-soft: rgb(253 247 242 / 0.52);
     --color-line: rgb(253 247 242 / 0.11);
-    --color-line-teal: rgb(150 193 187 / 0.42);
+    --color-line-accent: rgb(150 193 187 / 0.42);
     --color-star: #f6c453;
     --color-header-top: #000000;
     --color-header-nav: #222831;
-    --color-buy: #08CB00;
+    --color-buy: var(--color-green);
 }

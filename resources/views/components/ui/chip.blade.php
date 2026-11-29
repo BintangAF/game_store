@@ -1,8 +1,8 @@
-{{-- <x-ui.chip href="..." tone="teal|tag|os">Tag</x-ui.chip> --}}
-@props(['href' => null, 'tone' => 'teal'])
+{{-- <x-ui.chip href="..." tone="purple|tag|os">Tag</x-ui.chip> --}}
+@props(['href' => null, 'tone' => 'purple'])
 @php
     $tones = [
-        'teal' => 'border-accent-2/30 bg-accent-2/20 text-accent-2',
+        'purple' => 'border-accent-2/30 bg-accent-2/20 text-accent-2',
         'tag' => 'border-line bg-fg/7 text-muted',
         'os' => 'border-accent/30 bg-accent/14 text-accent-soft',
     ];
