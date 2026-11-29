@@ -68,6 +68,7 @@ class GameForm
                     ->label('Game file')
                     ->directory('games/files')
                     ->acceptedFileTypes(['application/zip', 'application/x-zip-compressed'])
+                    ->preserveFilenames()
                     ->maxSize(2048), // 2 MB
                 Textarea::make('game_desc')
                     ->label('Description')
