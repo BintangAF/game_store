@@ -2,7 +2,7 @@
 
 namespace App\Filament\Resources\Users\Schemas;
 
-use Filament\Forms\Components\DateTimePicker;
+use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Schema;
@@ -26,10 +26,23 @@ class UserForm
                     ->trim(),
                 TextInput::make('password')
                     ->password()
-                    ->required()
+                    ->required(fn(string $operation): bool => $operation === 'create')
+                    ->saved(fn(?string $state): bool => filled($state))
+                    ->minLength(8)
                     ->revealable(),
                 Select::make('role_id')
-                ->relationship('role', 'role_name'),
+                    ->relationship('role', 'role_name')
+                    ->required(),
+                FileUpload::make('image_path')
+                    ->label('Profile Photo')
+                    ->disk('public')
+                    ->directory('users/')
+                    ->visibility('public')
+                    ->image()
+                    ->avatar()
+                    ->imageEditor()
+                    ->circleCropper()
+                    ->maxSize(3072),
             ]);
     }
 }
