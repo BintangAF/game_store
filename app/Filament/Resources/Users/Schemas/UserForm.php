@@ -33,10 +33,10 @@ class UserForm
                 Select::make('role_id')
                     ->relationship('role', 'role_name')
                     ->required(),
-                FileUpload::make('image_path')
+                FileUpload::make('avatar_path')
                     ->label('Profile Photo')
                     ->disk('public')
-                    ->directory('users')
+                    ->directory('avatars')
                     ->visibility('public')
                     ->image()
                     ->avatar()

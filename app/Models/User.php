@@ -14,7 +14,7 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
 #[Table(key: 'user_id')]
-#[Fillable(['username', 'email', 'password', 'role_id', 'image_path'])]
+#[Fillable(['username', 'email', 'password', 'role_id', 'avatar_path'])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable implements FilamentUser, HasName
 {
