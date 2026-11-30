@@ -2,6 +2,7 @@
 @extends('layouts.app')
 @section('title', 'Wishlist')
 @section('content')
+    <x-ui.breadcrumb :items="['Beranda' => route('home'), 'Wishlist']" />
     <h1 class="mb-1 text-2xl font-black">Wishlist</h1>
     <p class="mb-4 text-sm text-muted">Game yang kamu simpan untuk dibeli nanti.</p>
 

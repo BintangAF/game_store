@@ -10,5 +10,6 @@
 @extends('layouts.checkout')
 @section('title', 'Checkout: Tinjau + Beli')
 @section('content')
+    <x-ui.breadcrumb :items="['Beranda' => route('home'), 'Keranjang' => route('cart'), 'Tinjau pesanan']" />
     <x-ui.todo name="checkout.review" />
 @endsection

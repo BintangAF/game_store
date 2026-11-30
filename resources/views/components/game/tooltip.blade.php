@@ -39,7 +39,7 @@
             <x-ui.chip>{{ $category->category_name }}</x-ui.chip>
         @endforeach
         @foreach (($game->tags ?? collect())->take(4) as $tag)
-            <x-ui.chip tone="tag">{{ $tag->tag_name }}</x-ui.chip>
+            <x-ui.chip>{{ $tag->tag_name }}</x-ui.chip>
         @endforeach
     </div>
 </template>

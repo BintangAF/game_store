@@ -2,6 +2,7 @@
 @extends('layouts.app')
 @section('title', 'Tentang')
 @section('content')
+    <x-ui.breadcrumb :items="['Beranda' => route('home'), 'Tentang']" />
     <x-ui.panel>
         <h1 class="mb-2 text-2xl font-black">Tentang VIRRATE</h1>
         <p class="text-sm leading-relaxed">VIRRATE adalah toko game digital buatan kelompok kami untuk proyek akhir mata kuliah Pemrograman Berbasis Platform. Isi teks ini masih placeholder.</p>

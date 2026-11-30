@@ -9,7 +9,7 @@
 @endphp
 @section('content')
     <div class="mx-auto max-w-3xl">
-        <p class="text-xs text-soft">Home &gt; Akun</p>
+        <x-ui.breadcrumb :items="['Beranda' => route('home'), 'Akun']" />
         <h1 class="mb-5 text-3xl font-black">Akun {{ $user->username ?? $user->name }}</h1>
 
         <section class="overflow-hidden border border-line bg-panel shadow-elev">

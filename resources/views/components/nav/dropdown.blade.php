@@ -9,8 +9,8 @@
 
     <div class="absolute left-0 top-full z-40 hidden pt-2 group-focus-within:block group-hover:block">
         <div @class([
-            'min-w-52 rounded-xl border border-line-accent bg-deep/95 p-2 shadow-elev backdrop-blur-lg',
-            '[&>a]:block [&>a]:rounded-lg [&>a]:px-3 [&>a]:py-2 [&>a]:text-sm [&>a]:text-muted [&>a:hover]:bg-accent-2/15 [&>a:hover]:text-fg',
+            'menu-fill min-w-52 rounded-xl border border-line-accent bg-deep/95 p-2 shadow-elev backdrop-blur-lg',
+            '[&>a]:block [&>a]:rounded-lg [&>a]:px-3 [&>a]:py-2 [&>a]:text-sm [&>a]:text-muted [&>a:hover]:text-fg [&>a:focus-visible]:text-fg',
             'grid min-w-80 grid-cols-2' => $wide,
         ])>
             {{ $slot }}

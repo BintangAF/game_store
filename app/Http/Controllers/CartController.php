@@ -39,6 +39,13 @@ class CartController extends Controller
         return back()->with('status', 'Dihapus dari keranjang.');
     }
 
+    public function clear()
+    {
+        auth()->user()->cart()->delete();
+
+        return back()->with('status', 'Keranjang dikosongkan.');
+    }
+
     /** Total rupiah. Bila nanti ada discount_percent, hitung di sini. */
     public static function total($items): float
     {

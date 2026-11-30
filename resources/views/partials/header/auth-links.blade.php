@@ -12,12 +12,12 @@
         </a>
 
         <div class="absolute right-0 top-full z-40 hidden pt-2 group-focus-within:block group-hover:block">
-            <div class="w-60 overflow-hidden rounded-md border border-line-accent bg-deep py-1 shadow-elev [&_a]:block [&_a]:px-4 [&_a]:py-2.5 [&_a]:text-sm [&_a]:text-muted [&_a:hover]:bg-accent-2/15 [&_a:hover]:text-fg">
-                <a href="{{ route('profile') }}">Lihat profil saya</a>
-                <a href="{{ route('account') }}">Detail akun: <span class="font-bold text-accent-2">{{ auth()->user()->username ?? auth()->user()->name }}</span></a>
+            <div class="menu-fill w-72 overflow-hidden rounded-md border border-line-accent bg-deep py-1 shadow-elev [&_a]:flex [&_a]:items-center [&_a]:gap-3 [&_a]:px-4 [&_a]:py-2.5 [&_a]:text-sm [&_a]:text-muted [&_a:hover]:text-fg">
+                <a href="{{ route('profile') }}"><x-ui.icon name="person" class="size-5" /> Lihat profil saya</a>
+                <a href="{{ route('account') }}"><x-ui.icon name="verified_user" class="size-5" /> <span class="min-w-0 truncate">Detail akun: <span class="font-bold text-accent-2">{{ auth()->user()->username ?? auth()->user()->name }}</span></span></a>
                 <form method="POST" action="{{ route('logout') }}" class="border-t border-line">
                     @csrf
-                    <button type="submit" class="block w-full px-4 py-2.5 text-left text-sm text-muted hover:bg-accent-2/15 hover:text-fg">Keluar dari akun...</button>
+                    <button type="submit" class="flex w-full items-center gap-3 px-4 py-2.5 text-left text-sm text-muted hover:text-fg"><x-ui.icon name="logout" class="size-5" /> Keluar dari akun...</button>
                 </form>
             </div>
         </div>

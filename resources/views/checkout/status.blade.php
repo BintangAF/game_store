@@ -10,5 +10,6 @@
 @extends('layouts.checkout')
 @section('title', 'Checkout: Status Pembayaran')
 @section('content')
+    <x-ui.breadcrumb :items="['Beranda' => route('home'), 'Keranjang' => route('cart'), 'Status pesanan']" />
     <x-ui.todo name="checkout.status" />
 @endsection

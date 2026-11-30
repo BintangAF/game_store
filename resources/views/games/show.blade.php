@@ -4,15 +4,14 @@
 @section('content')
     @php $firstCategory = ($game->categories ?? collect())->first(); @endphp
 
-    <nav aria-label="Jejak halaman" class="mb-2 text-sm text-soft">
-        <a href="{{ route('search') }}" class="hover:text-fg hover:underline">Semua game</a>
-        @if ($firstCategory)
-            <span aria-hidden="true">&gt;</span>
-            <a href="{{ route('search', ['category' => $firstCategory->category_id]) }}" class="hover:text-fg hover:underline">{{ $firstCategory->category_name }}</a>
-        @endif
-        <span aria-hidden="true">&gt;</span>
-        <span aria-current="page" class="break-words">{{ $game->game_title }}</span>
-    </nav>
+    @php
+        $crumbs = ['Beranda' => route('home'), 'Semua game' => route('search')];
+        if ($firstCategory) {
+            $crumbs[$firstCategory->category_name] = route('search', ['category' => $firstCategory->category_id]);
+        }
+        $crumbs[] = $game->game_title;
+    @endphp
+    <x-ui.breadcrumb :items="$crumbs" />
 
     <h1 class="mb-4 break-words text-2xl font-black md:text-3xl">{{ $game->game_title }}</h1>
 

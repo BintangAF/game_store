@@ -36,10 +36,10 @@
                 <a href="{{ route('games.show', $game->game_id) }}" class="text-fg hover:text-accent-2">{{ $game->game_title }}</a>
             </h3>
             @foreach ($cardCategories as $category)
-                <x-ui.chip>{{ $category->category_name }}</x-ui.chip>
+                <x-ui.chip kind="category" :id="$category->category_id">{{ $category->category_name }}</x-ui.chip>
             @endforeach
             @foreach ($cardTags as $tag)
-                <x-ui.chip tone="tag">{{ $tag->tag_name }}</x-ui.chip>
+                <x-ui.chip kind="tag" :id="$tag->tag_id">{{ $tag->tag_name }}</x-ui.chip>
             @endforeach
         </div>
     </article>

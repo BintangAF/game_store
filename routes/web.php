@@ -39,6 +39,7 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/keranjang', [CartController::class, 'index'])->name('cart');
     Route::post('/keranjang', [CartController::class, 'store'])->name('cart.store');
+    Route::delete('/keranjang', [CartController::class, 'clear'])->name('cart.clear');
     Route::delete('/keranjang/{game}', [CartController::class, 'destroy'])->name('cart.destroy');
 
     Route::get('/wishlist', [WishlistController::class, 'index'])->name('wishlist');

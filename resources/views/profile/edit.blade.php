@@ -7,6 +7,7 @@
 @endphp
 @section('content')
     <div class="mx-auto max-w-4xl">
+        <x-ui.breadcrumb :items="['Beranda' => route('home'), 'Profil' => route('profile'), 'Ubah profil']" />
         {{-- Banner --}}
         <div class="mb-6 flex items-center gap-4 bg-header-nav/60 p-5">
             <x-ui.avatar :user="$user" class="size-16 text-2xl" />

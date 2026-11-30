@@ -2,6 +2,22 @@
 @extends('layouts.app')
 @section('title', 'Pencarian')
 @section('content')
+    @php
+        $pickedCategory = (count($filters['category']) === 1 && ! count($filters['tag']))
+            ? $categories->firstWhere('category_id', (int) $filters['category'][0]) : null;
+        $pickedTag = (count($filters['tag']) === 1 && ! count($filters['category']))
+            ? $tags->firstWhere('tag_id', (int) $filters['tag'][0]) : null;
+        $crumbs = ['Beranda' => route('home'), 'Cari game' => route('search')];
+        if ($query ?? null) {
+            $crumbs[] = '“'.$query.'”';
+        } elseif ($pickedCategory) {
+            $crumbs[] = $pickedCategory->category_name;
+        } elseif ($pickedTag) {
+            $crumbs[] = $pickedTag->tag_name;
+        }
+    @endphp
+    <x-ui.breadcrumb :items="$crumbs" />
+
     <h1 class="mb-4 text-2xl font-black">
         @if ($query ?? null)
             Hasil pencarian untuk “{{ $query }}”

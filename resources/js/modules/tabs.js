@@ -1,7 +1,8 @@
 // Tab: klik tombol [data-tab="nama"] untuk menampilkan panel [data-panel="nama"].
 // HTML: <div data-js="tabs"> ... </div>
-const ON = ['bg-accent', 'text-fg', 'border-accent', 'shadow-glow-pink'];
-const OFF = ['bg-panel', 'text-muted', 'border-line'];
+// Gaya sama dengan menu header (components/nav/link): teks polos + garis bawah pink untuk tab aktif.
+const ON = ['text-fg', 'after:scale-x-100'];
+const OFF = ['text-muted', 'after:scale-x-0', 'hover:text-fg', 'hover:after:scale-x-100'];
 
 export default function tabs(el) {
     const buttons = el.querySelectorAll('[data-tab]');

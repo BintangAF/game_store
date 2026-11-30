@@ -6,7 +6,7 @@
 @php
     $summary = Str::limit(trim(strip_tags((string) ($game->game_desc ?? ''))), 280);
 @endphp
-<aside aria-label="Ringkasan {{ $game->game_title }}">
+<aside aria-label="Ringkasan {{ $game->game_title }}" class="rounded-md border border-line bg-panel p-5 shadow-elev backdrop-blur-md">
     <x-game.cover :game="$game" class="aspect-[460/215] w-full rounded-sm border border-line" />
 
     @if ($summary !== '')
@@ -36,10 +36,10 @@
             <p class="text-sm text-soft">Kategori dan tag:</p>
             <div class="mt-1.5 flex flex-wrap gap-1.5">
                 @foreach (($game->categories ?? collect()) as $category)
-                    <x-ui.chip tone="tag" :href="route('search', ['category' => $category->category_id])">{{ $category->category_name }}</x-ui.chip>
+                    <x-ui.chip kind="category" :id="$category->category_id">{{ $category->category_name }}</x-ui.chip>
                 @endforeach
                 @foreach (($game->tags ?? collect()) as $tag)
-                    <x-ui.chip tone="tag">{{ $tag->tag_name }}</x-ui.chip>
+                    <x-ui.chip kind="tag" :id="$tag->tag_id">{{ $tag->tag_name }}</x-ui.chip>
                 @endforeach
             </div>
         </div>

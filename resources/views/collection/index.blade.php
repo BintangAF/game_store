@@ -2,6 +2,7 @@
 @extends('layouts.app')
 @section('title', 'Koleksi')
 @section('content')
+    <x-ui.breadcrumb :items="['Beranda' => route('home'), 'Koleksi']" />
     <h1 class="mb-1 text-2xl font-black">Koleksi saya</h1>
     <p class="mb-4 text-sm text-muted">Game yang sudah kamu beli.</p>
 

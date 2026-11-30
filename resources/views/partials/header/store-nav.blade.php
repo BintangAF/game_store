@@ -5,7 +5,7 @@
             {{-- Panel lebar: isi pratinjau dari $navMenu (App\Support\NavMenu). --}}
             <x-nav.mega label="Telusuri" :href="route('search')">
                 <div class="flex gap-8">
-                    <nav class="w-52 shrink-0 [&>a]:block [&>a]:rounded-lg [&>a]:px-3 [&>a]:py-2 [&>a]:text-sm [&>a]:text-muted [&>a:hover]:bg-accent-2/15 [&>a:hover]:text-fg">
+                    <nav class="menu-fill w-52 shrink-0 [&>a]:block [&>a]:rounded-lg [&>a]:px-3 [&>a]:py-2 [&>a]:text-sm [&>a]:text-muted [&>a:hover]:text-fg [&>a:focus-visible]:text-fg">
                         <p class="mb-2 px-3 text-xs font-extrabold uppercase tracking-[2px] text-soft">Telusuri</p>
                         <a href="{{ route('search') }}">Semua game</a>
                         <a href="{{ route('search', ['sort' => 'newest']) }}">Rilisan terbaru</a>
@@ -16,7 +16,7 @@
             </x-nav.mega>
             <x-nav.mega label="Rekomendasi" :href="route('home')">
                 <div class="flex gap-8">
-                    <nav class="w-52 shrink-0 [&>a]:block [&>a]:rounded-lg [&>a]:px-3 [&>a]:py-2 [&>a]:text-sm [&>a]:text-muted [&>a:hover]:bg-accent-2/15 [&>a:hover]:text-fg">
+                    <nav class="menu-fill w-52 shrink-0 [&>a]:block [&>a]:rounded-lg [&>a]:px-3 [&>a]:py-2 [&>a]:text-sm [&>a]:text-muted [&>a:hover]:text-fg [&>a:focus-visible]:text-fg">
                         <p class="mb-2 px-3 text-xs font-extrabold uppercase tracking-[2px] text-soft">Rekomendasi</p>
                         <a href="{{ route('home') }}">Untukmu</a>
                         <a href="{{ route('search', ['sort' => 'popular']) }}">Populer</a>
@@ -47,7 +47,7 @@
                 @if (! empty($navMenu['tags']))
                     <div class="mb-5 flex flex-wrap items-center gap-1.5">
                         @foreach ($navMenu['tags'] as $tag)
-                            <a href="{{ route('search', ['tag' => $tag->tag_id]) }}" class="rounded-sm border border-line bg-fg/7 px-2.5 py-1 text-xs font-bold text-muted transition hover:bg-accent-2/25 hover:text-fg">{{ $tag->tag_name }}</a>
+                            <x-ui.chip kind="tag" :id="$tag->tag_id">{{ $tag->tag_name }}</x-ui.chip>
                         @endforeach
                         <a href="{{ route('search') }}" class="ml-auto text-xs font-bold text-accent hover:underline">Lihat semua game &rsaquo;</a>
                     </div>
