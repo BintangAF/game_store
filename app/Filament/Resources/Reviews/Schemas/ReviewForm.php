@@ -5,7 +5,9 @@ namespace App\Filament\Resources\Reviews\Schemas;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Textarea;
+use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Schema;
+use Illuminate\Validation\Rule;
 
 class ReviewForm
 {
@@ -20,7 +22,17 @@ class ReviewForm
                 Select::make('game_id')
                     ->relationship('game', 'game_title')
                     ->searchable(['game_title'])
-                    ->required(),
+                    ->required()
+                    ->rules(function (Get $get, $record) {
+                        return [
+                            Rule::unique('reviews', 'game_id')
+                                ->where(fn($query) => $query->where('user_id', $get('user_id')))
+                                ->ignore($record?->review_id),
+                        ];
+                    })
+                    ->validationMessages([
+                        'unique' => 'User ini sudah melakukan review ke game tersebut',
+                    ]),
                 TextInput::make('star')
                     ->required()
                     ->numeric()
