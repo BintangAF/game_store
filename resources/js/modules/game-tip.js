@@ -33,14 +33,15 @@ export default function gameTip() {
         if (!template) return;
         tip.replaceChildren(template.content.cloneNode(true));
         current = card;
-         place(card);
+        place(card);
         tip.classList.replace('opacity-0', 'opacity-100');
+        // Putar video pratinjau (harus muted agar boleh autoplay)
         tip.querySelector('video[data-game-tip-video]')?.play().catch(() => {});
     };
 
     const hide = () => {
         clearTimeout(timer);
-current = null;
+        current = null;
         tip.querySelector('video')?.pause();
         tip.classList.replace('opacity-100', 'opacity-0');
     };

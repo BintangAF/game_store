@@ -9,6 +9,7 @@ import scroller from './modules/scroller';
 import ticker from './modules/ticker';
 import headerScroll from './modules/header-scroll';
 import tagFilter from './modules/tag-filter';
+import heroVideo from './modules/hero-video';
 
 register('carousel', carousel);
 register('tabs', tabs);
@@ -18,5 +19,6 @@ register('scroller', scroller);
 register('ticker', ticker);
 register('header-scroll', headerScroll);
 register('tag-filter', tagFilter);
+register('hero-video', heroVideo);
 
 document.addEventListener('DOMContentLoaded', () => bootAll());

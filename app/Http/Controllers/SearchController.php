@@ -34,25 +34,18 @@ class SearchController extends Controller
             ->when($minRating > 0, fn ($query) => $query->whereRaw(
                 '(select avg(star) from reviews where reviews.game_id = games.game_id) >= ?', [$minRating]));
 
-                // Kategori + tag.
-        // "Semua": game harus punya SEMUA kategori & tag yang dipilih.
-        // "Salah satu": game cukup punya SALAH SATU kategori ATAU tag yang dipilih (lintas kategori dan tag).
-        if ($matchAll) {
-            foreach ($categoryIds as $id) {
-                $games->whereHas('categories', fn ($c) => $c->where('categories.category_id', $id));
+        // Kategori + tag: mode "salah satu" (whereIn) atau "semua" (satu whereHas per pilihan)
+        foreach ([['categories', 'categories.category_id', $categoryIds], ['tags', 'tags.tag_id', $tagIds]] as [$relation, $column, $ids]) {
+            if (! $ids) {
+                continue;
             }
-            foreach ($tagIds as $id) {
-                $games->whereHas('tags', fn ($c) => $c->where('tags.tag_id', $id));
+            if ($matchAll) {
+                foreach ($ids as $id) {
+                    $games->whereHas($relation, fn ($c) => $c->where($column, $id));
+                }
+            } else {
+                $games->whereHas($relation, fn ($c) => $c->whereIn($column, $ids));
             }
-        } elseif ($categoryIds || $tagIds) {
-            $games->where(function ($w) use ($categoryIds, $tagIds) {
-                if ($categoryIds) {
-                    $w->orWhereHas('categories', fn ($c) => $c->whereIn('categories.category_id', $categoryIds));
-                }
-                if ($tagIds) {
-                    $w->orWhereHas('tags', fn ($c) => $c->whereIn('tags.tag_id', $tagIds));
-                }
-            });
         }
 
         // Dikecualikan: game yang punya kategori/tag ini disembunyikan

@@ -4,7 +4,7 @@
 <head>
     @include('partials.head')
 </head>
-<body data-js="game-tip" class="flex min-h-screen flex-col bg-base font-sans text-fg antialiased">
+<body data-js="game-tip hero-video" class="flex min-h-screen flex-col bg-base font-sansation text-fg antialiased">
     {{-- Checkbox ini membuka menu samping di mobile. Harus berada sebelum partial drawer. --}}
     <input id="drawer-toggle" type="checkbox" class="peer sr-only">
     @include('partials.header.mobile-drawer')

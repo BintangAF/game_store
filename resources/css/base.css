@@ -12,10 +12,8 @@
         outline: 2px solid var(--color-accent-2);
         outline-offset: 2px;
     }
-    
-}
-/* Scrollbar tipis & gelap di seluruh situs */
-* {
-    scrollbar-width: thin;
-    scrollbar-color: rgb(253 247 242 / 0.25) transparent;
+
+    h1, h2, h3, h4 {
+        font-family: var(--font-display);
+    }
 }

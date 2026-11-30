@@ -4,7 +4,7 @@
 <head>
     @include('partials.head')
 </head>
-<body data-js="game-tip" class="flex min-h-screen flex-col bg-base font-sans text-fg antialiased">
+<body data-js="game-tip" class="flex min-h-screen flex-col bg-base font-sansation text-fg antialiased">
     <input id="drawer-toggle" type="checkbox" class="peer sr-only">
     @include('partials.header.mobile-drawer')
 

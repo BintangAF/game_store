@@ -11,6 +11,15 @@
     green    #08CB00  tombol keranjang (hijau)
   Nama semantik di bawah (accent, accent-2, buy, ...) menyebut PERAN, jadi tinggal diarahkan ke warna dasar.
 */
+/* Font judul/menu: Block Craft (hanya satu tebal, jadi jangan dipasangkan dengan font-bold). */
+@font-face {
+    font-family: 'Block Craft';
+    src: url('../fonts/BlockCraft.otf') format('opentype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
 @theme {
     --color-semidark: #1A1A1D;
     --color-cream: #fdf7f2;
@@ -18,8 +27,10 @@
     --color-pink: #FF5FCF;
     --color-green: #08CB00;
 
-    --font-sans: 'Inter', 'Plus Jakarta Sans', 'Segoe UI', ui-sans-serif, system-ui, sans-serif;
-
+    --font-display: 'Pixelify Sans', 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --font-sansation: 'Orbitron Variable', 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --font-sansation: 'Sansation', 'Inter', ui-sans-serif, system-ui, sans-serif;
+    
     --radius-sm: 10px;
     --radius-md: 16 px;
     --radius-lg: 22px;

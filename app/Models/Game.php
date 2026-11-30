@@ -11,7 +11,7 @@ use Illuminate\Support\Str;
 
 #[Table(key: 'game_id')]
 #[Fillable([
-    'game_title', 'slug', 'game_price', 'game_desc', 'cover_image_path', 'cover_image_path',
+    'game_title', 'slug', 'game_price', 'game_desc', 'cover_image_path', 'preview_video_path',
     'game_file_path', 'release_date', 'system_requirements', 'developer_name',
     'publisher_name', 'is_active',
 ])]

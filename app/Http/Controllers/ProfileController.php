@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 
@@ -24,7 +25,7 @@ class ProfileController extends Controller
         return view('profile.edit', ['user' => auth()->user()]);
     }
 
-    /** Ubah username dan foto profil. (Sandi ada di AccountController.) */
+    /** Ubah username dan foto profil. (Email & sandi ada di AccountController.) */
     public function update(Request $request)
     {
         $user = auth()->user();

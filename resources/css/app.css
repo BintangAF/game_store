@@ -3,6 +3,11 @@
   Urutan: tailwind, tema, dasar, komponen.
 */
 @import 'tailwindcss';
+@import '@fontsource/pixelify-sans/latin-400.css';
+@import '@fontsource/pixelify-sans/latin-500.css';
+@import '@fontsource/pixelify-sans/latin-700.css';
+@import '@fontsource-variable/orbitron';
+@import '@fontsource/sansation/latin-400.css';
 
 @import './theme.css';
 @import './base.css';

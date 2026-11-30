@@ -5,11 +5,11 @@
     $variants = [
         'primary' => 'bg-accent text-fg hover:-translate-y-0.5 hover:brightness-110',
         'purple' => 'bg-accent-2 text-deep shadow-glow-purple hover:-translate-y-0.5 hover:brightness-105',
-        'outline' => 'border-line-accent bg-cream/20 text-fg hover:bg-accent-2/20',
+        'outline' => 'border-line-accent bg-fg/10 text-fg hover:bg-accent-2/20',
         'ghost' => 'bg-fg/8 text-fg hover:bg-fg/16',
-        'danger' => 'border-accent/40 bg-cream/15 text-accent-soft hover:bg-accent hover:text-fg',
+        'danger' => 'border-accent/40 bg-accent/15 text-accent-soft hover:bg-accent hover:text-fg',
     ];
-    $classes = 'inline-flex items-center justify-center gap-2 rounded-sm border border-transparent font-bold [text-box:trim-both_cap_alphabetic] transition '
+    $classes = 'inline-flex items-center justify-center gap-2 rounded-sm border border-transparent font-bold transition '
         .$sizes[$size].' '.$variants[$variant].($block ? ' w-full' : '');
 @endphp
 @if ($href)

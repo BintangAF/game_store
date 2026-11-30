@@ -21,7 +21,7 @@
         <div class="flex flex-1 items-center gap-2 md:justify-end">
             @include('partials.header.search-form')
             <div class="hidden items-center gap-2 md:flex">
-                <x-nav.link :href="route('wishlist')" :active="request()->routeIs('wishlist')">Wishlist</x-nav.link>
+                <x-nav.link :href="route('wishlist')" :active="request()->routeIs('wishlist')" outline>Wishlist</x-nav.link>
                 @include('partials.header.auth-links')
                 @include('partials.header.cart-link')
             </div>

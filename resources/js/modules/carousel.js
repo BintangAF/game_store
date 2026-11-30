@@ -4,8 +4,8 @@
 // HTML: <div data-js="carousel" data-autoplay="5000"> [data-carousel-viewport] [data-carousel-track] [data-carousel-dots] [data-carousel-prev] [data-carousel-next]
 const DURATION = 500; // ms, samakan dengan duration-500 di komponen
 const GAP = 16; // px, samakan dengan gap-4 di komponen
-const DOT_ON = ['w-6', 'bg-accent'];
-const DOT_OFF = ['w-2', 'bg-fg/40'];
+const DOT_ON = ['w-7', 'bg-accent'];
+const DOT_OFF = ['w-3.5', 'bg-fg/30'];
 const SIDE = ['opacity-45', 'grayscale', 'scale-95', 'cursor-pointer']; // gaya slide samping
 
 export default function carousel(el) {
@@ -34,7 +34,7 @@ export default function carousel(el) {
         const dot = document.createElement('button');
         dot.type = 'button';
         dot.setAttribute('aria-label', `Slide ${k + 1}`);
-        dot.className = 'h-2 rounded-full transition-all';
+        dot.className = 'relative h-1 rounded-[1px] transition-all before:absolute before:-inset-y-2 before:inset-x-0 before:content-[\'\']';
         dot.addEventListener('click', () => go(k + 1));
         dotsBox?.append(dot);
         return dot;

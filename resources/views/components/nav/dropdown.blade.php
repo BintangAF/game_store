@@ -2,10 +2,10 @@
 @props(['label', 'href' => '#', 'wide' => false, 'active' => false])
 <div class="group relative flex items-center">
     <a href="{{ $href }}" @class([
-        'inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-semibold transition-colors',
+        'inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 font-display text-base font-medium transition-colors',
         'bg-accent-2 font-bold text-white' => $active,
         'text-muted hover:bg-fg/8 hover:text-fg' => ! $active,
-    ])>{{ $label }} <span aria-hidden="true" class="text-[10px]">&#9662;</span></a>
+    ])>{{ $label }} <x-ui.icon name="keyboard_arrow_down" class="size-4" /></a>
 
     <div class="absolute left-0 top-full z-40 hidden pt-2 group-focus-within:block group-hover:block">
         <div @class([

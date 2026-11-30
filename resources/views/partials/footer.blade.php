@@ -14,11 +14,15 @@
         </div>
         <div>
             <h3 class="mb-2 text-xs font-extrabold uppercase tracking-[2px] text-accent-2">Akun</h3>
-            <ul class="space-y-1">
-                <li><a href="{{ route('login') }}" class="hover:text-fg">Masuk</a></li>
-                <li><a href="{{ route('register') }}" class="hover:text-fg">Daftar</a></li>
-                <li><a href="{{ route('profile') }}" class="hover:text-fg">Profil</a></li>
-            </ul>
+                <ul class="space-y-1">
+                    @auth
+                        <li><a href="{{ route('profile') }}" class="hover:text-fg">Profil saya</a></li>
+                    @else
+                        <li><a href="{{ route('login') }}" class="hover:text-fg">Masuk</a></li>
+                        <li><a href="{{ route('register') }}" class="hover:text-fg">Daftar</a></li>
+                        <li><a href="{{ route('profile') }}" class="hover:text-fg">Profil</a></li>
+                    @endauth
+                </ul>
         </div>
         <div>
             <h3 class="mb-2 text-xs font-extrabold uppercase tracking-[2px] text-accent-2">Info</h3>

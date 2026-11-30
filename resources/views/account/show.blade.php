@@ -2,10 +2,7 @@
 @extends('layouts.app')
 @section('title', 'Detail Akun')
 @php
-    // Email disensor: huruf pertama & terakhir sebelum @ tetap terlihat. lintar@gmail.com -> l****r@gmail.com
-    [$local, $domain] = explode('@', $user->email) + [1 => ''];
-    $maskedEmail = strlen($local) <= 2 ? str_repeat('*', strlen($local)) : $local[0].str_repeat('*', strlen($local) - 2).substr($local, -1);
-    $maskedEmail .= '@'.$domain;
+    
     $passBag = $errors->getBag('password');
     $btn = 'inline-flex cursor-pointer list-none items-center rounded-sm bg-fg/8 px-3 py-1.5 text-xs font-bold text-fg transition hover:bg-fg/16 [&::-webkit-details-marker]:hidden';
     $input = 'w-full rounded-sm border border-line bg-deep px-3 py-2.5 text-sm text-fg outline-none focus:border-accent-2';
@@ -17,7 +14,7 @@
 
         <section class="overflow-hidden border border-line bg-panel shadow-elev">
             <header class="flex items-center gap-2 bg-header-nav px-4 py-2.5 text-sm font-bold">
-                <svg aria-hidden="true" viewBox="0 0 24 24" class="size-4 fill-current"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Zm-1 14-4-4 1.4-1.4L11 13.2l5.6-5.6L18 9l-7 7Z"/></svg>
+                <x-ui.icon name="verified_user" fill class="size-4.5" />
                 Keamanan akun
             </header>
 
@@ -29,7 +26,7 @@
 
                 <div>
                     <p class="text-xs text-soft">Alamat email</p>
-                    <p class="text-sm font-bold">{{ $maskedEmail }}</p>
+                    <p class="text-sm font-bold">{{ $user->email }}</p>
                 </div>
 
                 <div>

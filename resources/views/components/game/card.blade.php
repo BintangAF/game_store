@@ -1,6 +1,6 @@
 {{--
-  Kartu gaya Steam: cover + tag/kategori di dalam kartu, tombol harga di BAWAH kartu (terpisah).
-  Judul game tidak ditampilkan di kartu (ada di tooltip hover). Tombol harga = link ke detail game.
+  Kartu gaya Steam: cover, judul, tag/kategori di dalam kartu, tombol harga di BAWAH kartu (terpisah).
+  Tombol harga = link ke detail game.
   :wish="false" menyembunyikan tombol hati. :owned="true" (halaman Koleksi) mengubah tombol harga jadi "Download".
 --}}
 @props(['game', 'wish' => true, 'owned' => false])
@@ -32,6 +32,9 @@
             $cardTags = ($game->tags ?? collect())->sortByDesc(fn ($t) => in_array($t->tag_id, $pickedTags))->take(2);
         @endphp
         <div class="flex flex-1 flex-wrap content-start gap-1.5 p-3">
+            <h3 class="min-h-10 w-full line-clamp-2 font-display text-base font-black leading-tight text-fg">
+                <a href="{{ route('games.show', $game->game_id) }}" class="text-fg hover:text-accent-2">{{ $game->game_title }}</a>
+            </h3>
             @foreach ($cardCategories as $category)
                 <x-ui.chip>{{ $category->category_name }}</x-ui.chip>
             @endforeach
@@ -43,9 +46,12 @@
 
     {{-- Tombol harga di bawah kartu --}}
     <a href="{{ route('games.show', $game->game_id) }}"
-       class="mt-1.5 flex items-center justify-end self-end rounded-none px-2 py-1 transition {{ $owned ? 'bg-buy text-deep hover:brightness-110' : 'bg-header-top hover:bg-header-top hover:ring-1 hover:ring-line-accent' }}">
+       class="mt-1.5 flex items-center justify-end self-end rounded-sm px-2 py-1 transition {{ $owned ? 'bg-buy text-deep hover:brightness-110' : 'bg-header-top hover:bg-header-top hover:ring-1 hover:ring-line-accent' }}">
         @if ($owned)
-            <span class="text-sm font-extrabold">Download</span>
+            <span class="inline-flex items-center gap-1.5 text-sm font-bold">
+                <svg aria-hidden="true" viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+                Download
+            </span>
         @else
             <x-game.price :game="$game" class="justify-end" />
         @endif

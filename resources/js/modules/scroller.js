@@ -23,7 +23,7 @@ export default function scroller(el) {
             const dot = document.createElement('button');
             dot.type = 'button';
             dot.setAttribute('aria-label', `Halaman ${k + 1}`);
-            dot.className = 'h-2 rounded-full transition-all';
+            dot.className = 'relative h-1 rounded-[1px] transition-all before:absolute before:-inset-y-2 before:inset-x-0 before:content-[\'\']';
             dot.addEventListener('click', () => track.scrollTo({ left: k * track.clientWidth, behavior: 'smooth' }));
             dotsBox.append(dot);
             return dot;
@@ -37,12 +37,16 @@ export default function scroller(el) {
             d.classList.remove(...(k === current ? DOT_OFF : DOT_ON));
             d.classList.add(...(k === current ? DOT_ON : DOT_OFF));
         });
-        if (prev) prev.disabled = track.scrollLeft <= 2;
-        if (next) next.disabled = track.scrollLeft >= maxScroll() - 2;
     };
 
-    prev?.addEventListener('click', () => track.scrollBy({ left: -track.clientWidth, behavior: 'smooth' }));
-    next?.addEventListener('click', () => track.scrollBy({ left: track.clientWidth, behavior: 'smooth' }));
+    prev?.addEventListener('click', () => {
+        if (track.scrollLeft <= 2) track.scrollTo({ left: maxScroll(), behavior: 'smooth' });
+        else track.scrollBy({ left: -track.clientWidth, behavior: 'smooth' });
+    });
+    next?.addEventListener('click', () => {
+        if (track.scrollLeft >= maxScroll() - 2) track.scrollTo({ left: 0, behavior: 'smooth' });
+        else track.scrollBy({ left: track.clientWidth, behavior: 'smooth' });
+    });
 
     let frame;
     track.addEventListener('scroll', () => {
