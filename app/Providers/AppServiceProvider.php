@@ -5,6 +5,7 @@ namespace App\Providers;
 use Illuminate\Database\Eloquent\Model;
 use App\Models\Category;
 use App\Support\HeaderNotices;
+use App\Support\NavMenu;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 
@@ -34,6 +35,7 @@ class AppServiceProvider extends ServiceProvider
                     'cartCount' => auth()->check() ? auth()->user()->cart()->count() : 0,
                     'navCategories' => Category::orderBy('category_name')->get(),
                     'headerNotices' => HeaderNotices::get(),
+                    'navMenu' => NavMenu::get(),
                 ]);
             }
 

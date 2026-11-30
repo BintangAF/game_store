@@ -1,6 +1,8 @@
 @layer base {
     html {
         overflow-anchor: none;
+        /* Ruang scrollbar selalu disediakan, jadi halaman pendek dan panjang tidak saling menggeser konten. */
+        scrollbar-gutter: stable;
     }
 
     body {

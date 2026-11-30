@@ -34,6 +34,7 @@ Objek lain: `$review` (star, body, user->username, created_at), `$order` (order_
 | `$cartCount` | jumlah item di keranjang (angka) |
 | `$navCategories` | daftar kategori untuk dropdown Kategori |
 | `$headerNotices` | pemberitahuan yang bergeser di header: tiap item `label`, `tone` (accent, green, muted), `text`, `href`. Kosong = tidak tampil | `App\Support\HeaderNotices::get()` (pembeli terbanyak dari pesanan `paid`, dan game dengan `release_date` di depan) |
+| `$navMenu` | isi panel dropdown lebar di header: `newest` dan `popular` (masing-masing 4 game: `game_id`, `game_title`, `game_price`, `cover_image_path`), `categories` (6 kategori teratas: `category_id`, `category_name`, `cover_image_path`), `tags` (12 tag teratas: `tag_id`, `tag_name`). Kosong = bagian itu tidak tampil | `App\Support\NavMenu::get()` (cache 10 menit) |
 
 ## 3. Variabel per halaman
 

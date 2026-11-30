@@ -23,6 +23,12 @@ View::share([
         ['label' => 'Segera', 'tone' => 'accent', 'text' => 'Game 8 rilis besok (26/11/2026)', 'href' => '/game/8'],
     ],
     'navCategories' => pv_categories(),
+    'navMenu' => [
+        'newest' => pv_games(1, 4)->all(),
+        'popular' => pv_games(5, 4)->all(),
+        'categories' => pv_categories()->all(),
+        'tags' => collect(range(1, 8))->map(fn ($n) => (object) ['tag_id' => $n, 'tag_name' => 'Tag '.$n])->all(),
+    ],
 ]);
 
 $paymentMethods = [

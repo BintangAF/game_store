@@ -3,12 +3,11 @@
     @php $onProfile = request()->routeIs('profile*', 'account*'); @endphp
     <div class="group relative flex items-center">
         <a href="{{ route('profile') }}" @class([
-            'inline-flex items-center gap-2 rounded-full border py-1 pl-1.5 pr-3 text-sm font-bold transition-colors',
-            'border-accent-2 bg-accent-2 text-white' => $onProfile,
-            'border-line-accent bg-fg/7 hover:bg-accent-2/20 focus-visible:border-accent-2 focus-visible:bg-accent-2 focus-visible:text-white active:bg-accent-2 active:text-white' => ! $onProfile,
+            'relative inline-flex items-center gap-1.5 rounded-md px-3.5 py-2 font-display text-base font-medium transition duration-150 ease-out hover:scale-95 active:scale-90 motion-reduce:transition-none after:absolute after:inset-x-3.5 after:bottom-0 after:h-0.5 after:origin-center after:rounded-full after:bg-accent after:transition-transform after:duration-200 motion-reduce:after:transition-none',
+            'text-fg after:scale-x-100' => $onProfile,
+            'text-muted after:scale-x-0 hover:text-fg group-hover:text-fg group-hover:after:scale-x-100 group-focus-within:after:scale-x-100' => ! $onProfile,
         ])>
-            <x-ui.avatar :user="auth()->user()" class="size-6 text-xs" />
-            {{ auth()->user()->username ?? auth()->user()->name }}
+            <span class="max-w-40 truncate">{{ auth()->user()->username ?? auth()->user()->name }}</span>
             <x-ui.icon name="keyboard_arrow_down" class="size-4" />
         </a>
 

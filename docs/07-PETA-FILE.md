@@ -106,7 +106,7 @@ Tiap folder berisi file `.gitkeep` kosong supaya folder ikut tersimpan di Git.
 | `flash.blade.php` | Pesan sukses dan daftar error validasi. |
 | `pagination.blade.php` | Tampilan nomor halaman bertema (dipakai pencarian dan ulasan). |
 | `header/top.blade.php` | Baris atas header: tombol menu mobile, logo, menu Home, Koleksi, Tentang, Profil. |
-| `header/store-nav.blade.php` | Baris toko: Telusuri, Rekomendasi, Kategori, pencarian, wishlist, masuk, keranjang. |
+| `header/store-nav.blade.php` | Baris toko: Telusuri, Rekomendasi, Kategori (panel lebar berisi pratinjau), pencarian, wishlist, masuk, keranjang. |
 | `header/search-form.blade.php` | Kolom pencarian. |
 | `header/auth-links.blade.php` | Tombol Masuk dan Daftar, atau nama pengguna dan Keluar saat sudah login. |
 | `header/cart-link.blade.php` | Tombol keranjang dengan jumlah item. |
