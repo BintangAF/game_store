@@ -13,7 +13,8 @@ $game->game_price            decimal; 0 berarti gratis
 $game->game_desc
 $game->cover_image_path      path relatif; tampil lewat Storage::url()
 $game->release_date
-$game->system_requirements
+$game->system_requirements   teks; agar tampil dua kolom, awali dengan "Minimum:" dan "Recommended:", lalu satu baris "Label: nilai" per spesifikasi
+$game->preview_video_path    opsional; path video mp4, jadi slide pertama galeri bila terisi
 $game->developer_name
 $game->publisher_name
 $game->categories            koleksi -> category_name

@@ -133,6 +133,7 @@ Tiap folder berisi file `.gitkeep` kosong supaya folder ikut tersimpan di Git.
 | `game/cover` | Cover game, atau placeholder bila gambar kosong. |
 | `game/price` | Harga, diskon, atau "Gratis". |
 | `game/rating` | Bintang rata-rata dan jumlah ulasan. |
+| `game/verdict` | Penilaian ulasan dalam kata (Sangat Positif, Positif, Beragam, Negatif). |
 | `game/card` | Kartu game lengkap: cover, rating, tombol wishlist, chip, harga. |
 | `game/capsule` | Kapsul ringkas: cover, judul, harga. |
 | `game/tag-card` | Kartu dengan deretan tag. |
@@ -168,10 +169,11 @@ Tiap folder berisi file `.gitkeep` kosong supaya folder ikut tersimpan di Git.
 | `home/sections/tabbed-list` | Daftar game dengan tab. |
 | `home/sections/under-price` | Game di bawah Rp 90.000. |
 | `games/show.blade.php` | Halaman detail game. Menyusun section di bawah. |
-| `games/sections/gallery` | Galeri gambar. |
-| `games/sections/buy-box` | Kotak beli: info, harga, tombol keranjang dan wishlist. |
-| `games/sections/about-game` | Deskripsi, kategori, tag. |
-| `games/sections/system-requirements` | Spesifikasi sistem dan sistem operasi. |
+| `games/sections/gallery` | Galeri ala Steam: video pratinjau (bila ada) dan gambar, dengan deretan thumbnail. |
+| `games/sections/summary` | Kolom info kanan: sampul, ringkasan, ulasan, rilis, pengembang, penerbit, kategori dan tag. |
+| `games/sections/buy-box` | Kotak beli: harga, tombol keranjang, wishlist, download. |
+| `games/sections/about-game` | Deskripsi game. |
+| `games/sections/system-requirements` | Spesifikasi sistem dua kolom (Minimum, Direkomendasikan) dan sistem operasi. |
 | `games/sections/reviews` | Rating, daftar ulasan, formulir untuk pembeli. |
 | `games/sections/similar-games` | Game serupa. |
 | `search/index.blade.php` | Hasil pencarian dengan paginasi. |
