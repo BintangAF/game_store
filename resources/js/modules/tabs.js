@@ -1,6 +1,6 @@
 // Tab: klik tombol [data-tab="nama"] untuk menampilkan panel [data-panel="nama"].
 // HTML: <div data-js="tabs"> ... </div>
-const ON = ['bg-accent', 'text-fg', 'border-accent', 'shadow-glow-red'];
+const ON = ['bg-accent', 'text-fg', 'border-accent', 'shadow-glow-pink'];
 const OFF = ['bg-panel', 'text-muted', 'border-line'];
 
 export default function tabs(el) {

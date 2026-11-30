@@ -8,7 +8,7 @@
     @if (count($library))
         <div class="grid grid-cols-2 gap-3 md:grid-cols-4">
             @foreach ($library as $game)
-                <x-game.card :game="$game" />
+                <x-game.card :game="$game" :owned="true" />
             @endforeach
         </div>
     @else

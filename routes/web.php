@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AccountController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\CheckoutController;
@@ -47,10 +48,17 @@ Route::middleware('auth')->group(function () {
     Route::get('/koleksi', [LibraryController::class, 'index'])->name('collection');
 
     Route::post('/ulasan', [ReviewController::class, 'store'])->name('reviews.store');
+    Route::put('/ulasan/{review}', [ReviewController::class, 'update'])->name('reviews.update');
+    Route::delete('/ulasan/{review}', [ReviewController::class, 'destroy'])->name('reviews.destroy');
 
     Route::get('/profil', [ProfileController::class, 'show'])->name('profile');
     Route::get('/profil/ubah', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::put('/profil', [ProfileController::class, 'update'])->name('profile.update');
+
+    // Detail akun / keamanan
+    Route::get('/akun', [AccountController::class, 'show'])->name('account');
+    Route::put('/akun/sandi', [AccountController::class, 'updatePassword'])->name('account.password');
+
 
     // Checkout (view-nya dikerjakan Maul)
     Route::get('/checkout/pembayaran', [CheckoutController::class, 'payment'])->name('checkout.payment');

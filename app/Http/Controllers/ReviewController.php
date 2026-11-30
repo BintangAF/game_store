@@ -32,4 +32,34 @@ class ReviewController extends Controller
 
         return back()->with('status', 'Terima kasih, ulasanmu tersimpan.');
     }
+
+    /** Ubah ulasan. Hanya pemilik ulasan. */
+    public function update(Request $request, Review $review)
+    {
+        abort_unless($review->user_id === auth()->user()->user_id, 403, 'Kamu hanya bisa mengubah ulasanmu sendiri.');
+
+        $data = $request->validate([
+            'star' => ['required', 'integer', 'between:1,5'],
+            'body' => ['nullable', 'string', 'max:2000'],
+        ]);
+
+        $review->update([
+            'star' => $data['star'],
+            'body' => $data['body'] ?? null,
+        ]);
+
+        return redirect()->to(route('games.show', $review->game_id).'#ulasan')->with('status', 'Ulasanmu diperbarui.');
+    }
+
+    /** Hapus ulasan. Pemilik ulasan, atau admin (role_id 1). */
+    public function destroy(Review $review)
+    {
+        $user = auth()->user();
+        abort_unless($review->user_id === $user->user_id || $user->role_id === 1, 403, 'Kamu tidak boleh menghapus ulasan ini.');
+
+        $gameId = $review->game_id;
+        $review->delete();
+
+        return redirect()->to(route('games.show', $gameId).'#ulasan')->with('status', 'Ulasan dihapus.');
+    }
 }
