@@ -111,6 +111,11 @@ class Game extends Model
         return $this->hasMany(OrderItem::class, 'game_id');
     }
 
+    public function libraries()
+    {
+        return $this->hasMany(Library::class, 'game_id');
+    }
+
     // Relasi Many to Many
     public function categories()
     {
