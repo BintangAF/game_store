@@ -17,7 +17,7 @@ class UsersTable
     {
         return $table
             ->columns([
-                ImageColumn::make('image_path')
+                ImageColumn::make('avatar_path')
                     ->label('Avatar')
                     ->alt('User avatar')
                     ->disk('public')
