@@ -12,13 +12,7 @@
   Nama semantik di bawah (accent, accent-2, buy, ...) menyebut PERAN, jadi tinggal diarahkan ke warna dasar.
 */
 /* Font judul/menu: Block Craft (hanya satu tebal, jadi jangan dipasangkan dengan font-bold). */
-@font-face {
-    font-family: 'Block Craft';
-    src: url('../fonts/BlockCraft.otf') format('opentype');
-    font-weight: 400;
-    font-style: normal;
-    font-display: swap;
-}
+
 
 @theme {
     --color-semidark: #1A1A1D;
@@ -28,11 +22,10 @@
     --color-green: #08CB00;
 
     --font-display: 'Pixelify Sans', 'Inter', ui-sans-serif, system-ui, sans-serif;
-    --font-sansation: 'Orbitron Variable', 'Inter', ui-sans-serif, system-ui, sans-serif;
     --font-sansation: 'Sansation', 'Inter', ui-sans-serif, system-ui, sans-serif;
     
     --radius-sm: 10px;
-    --radius-md: 16 px;
+    --radius-md: 16px;
     --radius-lg: 22px;
 
 
@@ -56,4 +49,5 @@
     --color-header-top: #000000;
     --color-header-nav: #222831;
     --color-buy: var(--color-green);
+    --drop-shadow-arrow: 0 1px 4px rgb(0 0 0 / 0.8);
 }

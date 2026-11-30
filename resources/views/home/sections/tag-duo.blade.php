@@ -2,7 +2,7 @@
 <div class="mt-10 grid items-start gap-8 md:grid-cols-2">
     @foreach ($tagBlocks as $block)
         <div>
-            <p class="text-[0.72rem] font-extrabold uppercase tracking-[2px] text-accent-2">Sesuai game yang kamu mainkan</p>
+            <p class="text-[0.72rem] font-extrabold uppercase tracking-[2px] text-accent-2">Mungkin kamu Suka</p>
             <h2 class="mb-4 text-[1.4rem] font-black tracking-tight">{{ $block->name }}</h2>
 
             {{-- Kotak berlatar palet header navbar --}}

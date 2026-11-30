@@ -1,11 +1,13 @@
 // Carousel loop tanpa ujung, geser otomatis, dengan slide samping terlihat sebagai preview.
-// Cara kerja: slide pertama dan terakhir diklon di ujung lawan. Setelah animasi sampai di klon,
-// posisi dipindah tanpa animasi ke slide asli, jadi putarannya terlihat mulus.
+// Cara kerja: dua slide pertama dan dua slide terakhir diklon di ujung lawan, jadi slide samping
+// selalu ada isinya. Setelah animasi sampai di klon, posisi dipindah tanpa animasi (dan tanpa
+// transisi gaya) ke slide asli yang tampilannya sama persis, jadi putarannya terlihat mulus.
 // HTML: <div data-js="carousel" data-autoplay="5000"> [data-carousel-viewport] [data-carousel-track] [data-carousel-dots] [data-carousel-prev] [data-carousel-next]
 const DURATION = 500; // ms, samakan dengan duration-500 di komponen
 const GAP = 16; // px, samakan dengan gap-4 di komponen
 const DOT_ON = ['w-7', 'bg-accent'];
 const DOT_OFF = ['w-3.5', 'bg-fg/30'];
+const CLONES = 2; // jumlah klon di tiap ujung
 const SIDE = ['opacity-45', 'grayscale', 'scale-95', 'cursor-pointer']; // gaya slide samping
 
 export default function carousel(el) {
@@ -24,9 +26,11 @@ export default function carousel(el) {
         copy.querySelectorAll('a, button').forEach((x) => (x.tabIndex = -1));
         return copy;
     };
-    track.prepend(cloneOf(originals[total - 1]));
-    track.append(cloneOf(originals[0]));
-    const items = [...track.children]; // klon terakhir, slide asli 1..total, klon pertama
+    for (let k = 1; k <= CLONES; k++) {
+        track.prepend(cloneOf(originals[(total - k) % total])); // ... slide -2, slide -1
+        track.append(cloneOf(originals[(k - 1) % total])); // slide 1, slide 2 ...
+    }
+    const items = [...track.children]; // klon belakang, slide asli, klon depan
 
     // Titik penanda
     const dotsBox = el.querySelector('[data-carousel-dots]');
@@ -35,12 +39,12 @@ export default function carousel(el) {
         dot.type = 'button';
         dot.setAttribute('aria-label', `Slide ${k + 1}`);
         dot.className = 'relative h-1 rounded-[1px] transition-all before:absolute before:-inset-y-2 before:inset-x-0 before:content-[\'\']';
-        dot.addEventListener('click', () => go(k + 1));
+        dot.addEventListener('click', () => go(k + CLONES));
         dotsBox?.append(dot);
         return dot;
     });
 
-    let index = 1; // posisi di track
+    let index = CLONES; // posisi di track
     let locked = false;
     let timer = null;
 
@@ -55,7 +59,7 @@ export default function carousel(el) {
 
     const mark = () => {
         items.forEach((s, p) => SIDE.forEach((c) => s.classList.toggle(c, p !== index)));
-        const real = (index - 1 + total) % total;
+        const real = (((index - CLONES) % total) + total) % total;
         dots.forEach((d, k) => {
             d.classList.remove(...(k === real ? DOT_OFF : DOT_ON));
             d.classList.add(...(k === real ? DOT_ON : DOT_OFF));
@@ -73,8 +77,13 @@ export default function carousel(el) {
         locked = true;
         move(i);
         setTimeout(() => {
-            if (index === total + 1) move(1, false);
-            else if (index === 0) move(total, false);
+            if (index < CLONES || index > total + CLONES - 1) {
+                // Loncat ke slide asli yang kembar, tanpa animasi dan tanpa transisi opacity/skala.
+                items.forEach((s) => (s.style.transition = 'none'));
+                move(index < CLONES ? index + total : index - total, false);
+                void track.offsetWidth; // paksa browser menerapkan posisi baru dulu
+                items.forEach((s) => (s.style.transition = ''));
+            }
             locked = false;
         }, DURATION + 20);
     };
@@ -127,6 +136,6 @@ export default function carousel(el) {
 
     window.addEventListener('resize', () => layout(false));
 
-    move(1, false);
+    move(CLONES, false);
     start();
 }
