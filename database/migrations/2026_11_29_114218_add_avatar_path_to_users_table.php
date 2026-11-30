@@ -11,7 +11,7 @@ return new class extends Migration {
     public function up(): void
     {
         Schema::table('users', function (Blueprint $table) {
-            $table->string('image_path', 255)
+            $table->string('avatar_path', 255)
                 ->nullable()
                 ->after('password');
         });
@@ -23,7 +23,7 @@ return new class extends Migration {
     public function down(): void
     {
         Schema::table('users', function (Blueprint $table) {
-            $table->dropColumn('image_path');
+            $table->dropColumn('avatar_path');
         });
     }
 };
