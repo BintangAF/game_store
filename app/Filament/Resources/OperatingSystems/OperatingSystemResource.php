@@ -28,7 +28,8 @@ class OperatingSystemResource extends Resource
             ->components([
                 TextInput::make('os_name')
                     ->required()
-                    ->maxLength(30),
+                    ->maxLength(30)
+                    ->trim(),
             ]);
     }
 
@@ -37,8 +38,7 @@ class OperatingSystemResource extends Resource
         return $table
             ->columns([
                 TextColumn::make('os_name')
-                    ->searchable()
-                    ->trim(),
+                    ->searchable(),
                 TextColumn::make('games_count')
                     ->label('Games')
                     ->counts('games')
