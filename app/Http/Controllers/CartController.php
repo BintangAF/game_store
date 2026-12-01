@@ -24,26 +24,26 @@ class CartController extends Controller
         $user = auth()->user();
 
         if (GameController::userOwns($user->user_id, $data['game_id'])) {
-            return back()->with('status', 'Kamu sudah memiliki game ini.');
+            return back()->with('status', 'You already own this game.');
         }
 
         Cart::firstOrCreate(['user_id' => $user->user_id, 'game_id' => $data['game_id']]);
 
-        return back()->with('status', 'Ditambahkan ke keranjang.');
+        return back()->with('status', 'Added to cart.');
     }
 
     public function destroy(Game $game)
     {
         auth()->user()->cart()->where('game_id', $game->game_id)->delete();
 
-        return back()->with('status', 'Dihapus dari keranjang.');
+        return back()->with('status', 'Removed from cart.');
     }
 
     public function clear()
     {
         auth()->user()->cart()->delete();
 
-        return back()->with('status', 'Keranjang dikosongkan.');
+        return back()->with('status', 'Cart cleared.');
     }
 
     /** Total rupiah. Bila nanti ada discount_percent, hitung di sini. */

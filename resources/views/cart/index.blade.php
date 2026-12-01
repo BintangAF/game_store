@@ -1,10 +1,10 @@
 {{-- Keranjang ala Steam. Data: $items (tiap item punya ->game), $total. --}}
 @extends('layouts.app')
-@section('title', 'Keranjang')
+@section('title', 'Cart')
 @section('content')
-    <x-ui.breadcrumb :items="['Beranda' => route('home'), 'Keranjang ('.count($items).' game)']" />
+    <x-ui.breadcrumb :items="['Home' => route('home'), 'Cart ('.count($items).' '.Str::plural('game', count($items)).')']" />
 
-    <h1 class="mb-4 text-2xl font-black md:text-3xl">Keranjang Belanja ({{ count($items) }} game)</h1>
+    <h1 class="mb-4 text-2xl font-black md:text-3xl">Shopping Cart ({{ count($items) }} {{ Str::plural('game', count($items)) }})</h1>
 
     @if (count($items))
         <div class="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_20.25rem]">
@@ -16,13 +16,13 @@
                 </div>
 
                 <div class="mt-4 flex flex-wrap items-center gap-3">
-                    <x-ui.button :href="route('search')" variant="ghost">Lanjut belanja</x-ui.button>
-                    <x-ui.button :href="route('checkout.payment')">Lanjut ke pembayaran</x-ui.button>
+                    <x-ui.button :href="route('search')" variant="ghost">Continue shopping</x-ui.button>
+                    <x-ui.button :href="route('checkout.payment')">Proceed to payment</x-ui.button>
 
                     <form method="POST" action="{{ route('cart.clear') }}" class="ml-auto">
                         @csrf
                         @method('DELETE')
-                        <button type="submit" class="text-xs text-soft underline hover:text-fg">Hapus semua</button>
+                        <button type="submit" class="text-xs text-soft underline hover:text-fg">Remove all</button>
                     </form>
                 </div>
             </div>
@@ -30,6 +30,6 @@
             <x-cart.summary :items="$items" :total="$total" />
         </div>
     @else
-        <x-ui.empty-state title="Keranjang kosong" message="Tambahkan game dari halaman detail." :href="route('search')" action="Cari game" />
+        <x-ui.empty-state title="Your cart is empty" message="Add games from a game's detail page." :href="route('search')" action="Browse games" />
     @endif
 @endsection

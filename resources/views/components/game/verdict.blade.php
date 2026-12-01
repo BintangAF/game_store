@@ -4,16 +4,16 @@
 @php
     $count = (int) $count;
     [$label, $tone] = match (true) {
-        $count === 0 => ['Belum ada ulasan', 'text-soft'],
-        $average >= 4.5 => ['Sangat Positif', 'text-buy'],
-        $average >= 3.5 => ['Positif', 'text-buy'],
-        $average >= 2.5 => ['Beragam', 'text-star'],
-        default => ['Negatif', 'text-accent'],
+        $count === 0 => ['No reviews yet', 'text-soft'],
+        $average >= 4.5 => ['Very Positive', 'text-buy'],
+        $average >= 3.5 => ['Positive', 'text-buy'],
+        $average >= 2.5 => ['Mixed', 'text-star'],
+        default => ['Negative', 'text-accent'],
     };
 @endphp
 <span {{ $attributes }}>
     <span class="font-bold {{ $tone }}">{{ $label }}</span>
     @if ($count > 0)
-        <span class="text-soft">({{ number_format($count, 0, ',', '.') }} ulasan)</span>
+        <span class="text-soft">({{ number_format($count) }} {{ Str::plural('review', $count) }})</span>
     @endif
 </span>

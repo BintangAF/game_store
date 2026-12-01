@@ -20,12 +20,12 @@
         </div>
 
         <div class="flex items-center justify-end gap-3 text-xs text-soft">
-            <a href="{{ route('games.show', $game->game_id) }}" class="underline hover:text-fg">Lihat game</a>
+            <a href="{{ route('games.show', $game->game_id) }}" class="underline hover:text-fg">View game</a>
             <span aria-hidden="true">|</span>
             <form method="POST" action="{{ route('cart.destroy', $game->game_id) }}">
                 @csrf
                 @method('DELETE')
-                <button type="submit" class="underline hover:text-fg">Hapus</button>
+                <button type="submit" class="underline hover:text-fg">Remove</button>
             </form>
         </div>
     </div>

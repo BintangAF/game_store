@@ -3,7 +3,7 @@
     <x-ui.avatar :user="$user" class="size-20 text-3xl shadow-glow-pink" />
     <div class="min-w-0 flex-1">
         <h1 class="text-xl font-black">{{ $user->username ?? $user->name }}</h1>
-        <p class="text-sm text-soft">{{ $user->email }} &middot; Bergabung {{ $user->created_at?->format('d/m/Y') }}</p>
+        <p class="text-sm text-soft">{{ $user->email }} &middot; Joined {{ $user->created_at?->format('d M Y') }}</p>
     </div>
-    <x-ui.button :href="route('profile.edit')" variant="outline">Ubah profil</x-ui.button>
+    <x-ui.button :href="route('profile.edit')" variant="outline">Edit profile</x-ui.button>
 </x-ui.panel>

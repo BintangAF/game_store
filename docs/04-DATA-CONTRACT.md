@@ -82,7 +82,7 @@ Contoh nilainya ada di `routes/preview.php`.
 | `register.store` | POST | field: `username`, `email`, `password`, `password_confirmation` |
 | `logout` | POST | |
 | `cart.store` | POST | field: `game_id` |
-| `cart.destroy` | DELETE | `/keranjang/{game}` |
+| `cart.destroy` | DELETE | `/cart/{game}` |
 | `wishlist` | GET | `/wishlist` |
 | `wishlist.store` | POST | field: `game_id` |
 | `wishlist.destroy` | DELETE | `/wishlist/{game}` |

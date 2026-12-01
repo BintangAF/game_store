@@ -55,7 +55,7 @@ class ExportStoreData extends Command
         $users = fn () => DB::table('users')->where('email', 'like', '%@'.$domain)->select('user_id');
         $orders = fn () => DB::table('orders')->whereIn('user_id', $users())->select('order_id');
 
-        return [
+        $data = [
             'users' => $this->rows(DB::table('users')->whereIn('user_id', $users()), 'users'),
             'orders' => $this->rows(DB::table('orders')->whereIn('user_id', $users()), 'orders'),
             'order_items' => $this->rows(DB::table('order_items')->whereIn('order_id', $orders()), 'order_items'),
@@ -63,6 +63,13 @@ class ExportStoreData extends Command
             'wishlists' => $this->rows(DB::table('wishlists')->whereIn('user_id', $users()), 'wishlists'),
             'carts' => $this->rows(DB::table('carts')->whereIn('user_id', $users()), 'carts'),
         ];
+
+        // Tabel libraries baru ada di versi terbaru; dilewati bila database ini belum memilikinya.
+        if (Schema::hasTable('libraries')) {
+            $data['libraries'] = $this->rows(DB::table('libraries')->whereIn('user_id', $users()), 'libraries');
+        }
+
+        return $data;
     }
 
     /** Diurutkan menurut kolom pertama (kunci utama) supaya hasil export stabil dan rapi di git diff. */

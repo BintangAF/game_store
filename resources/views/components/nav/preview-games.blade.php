@@ -13,6 +13,6 @@
             @endforeach
         </div>
     @else
-        <p class="text-sm text-soft">Belum ada game.</p>
+        <p class="text-sm text-soft">No games yet.</p>
     @endif
 </div>

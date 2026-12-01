@@ -34,14 +34,14 @@
                         <form method="POST" action="{{ route('wishlist.store') }}">
                             @csrf
                             <input type="hidden" name="game_id" value="{{ $game->game_id }}">
-                            <button type="submit" aria-label="Tambah ke wishlist"
+                            <button type="submit" aria-label="Add to wishlist"
                                     class="grid size-11 place-items-center rounded-sm border border-line-accent bg-deep/60 text-lg backdrop-blur transition hover:border-accent hover:bg-accent"><x-ui.icon name="favorite" class="size-5" /></button>
                         </form>
 
                         <form method="POST" action="{{ route('cart.store') }}">
                             @csrf
                             <input type="hidden" name="game_id" value="{{ $game->game_id }}">
-                            <x-ui.button type="submit" size="lg">Tambah ke keranjang</x-ui.button>
+                            <x-ui.button type="submit" size="lg">Add to cart</x-ui.button>
                         </form>
                     </div>
                 </div>

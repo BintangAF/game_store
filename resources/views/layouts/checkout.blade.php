@@ -1,6 +1,6 @@
 {{-- Kerangka checkout: header atas saja, konten lebih sempit. --}}
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
     @include('partials.head')
 </head>

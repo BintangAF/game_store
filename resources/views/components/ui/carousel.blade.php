@@ -14,7 +14,7 @@
 
         {{-- Titik penanda di kanan atas, panah di tengah kiri/kanan, supaya tidak menimpa harga dan tombol beli di kanan bawah. --}}
     <div data-carousel-dots class="absolute bottom-2 left-1/2 z-20 flex -translate-x-1/2 items-center gap-1"></div>
-        <button type="button" data-carousel-prev aria-label="Sebelumnya"
+        <button type="button" data-carousel-prev aria-label="Previous"
             class="absolute left-3 top-1/2 z-20 hidden size-10 -translate-y-1/2 place-items-center text-white md:grid">
         <svg aria-hidden="true" viewBox="0 0 24 24"
             class="size-10 drop-shadow-[0_1px_4px_rgb(0_0_0/0.8)]"
@@ -24,7 +24,7 @@
         </svg>
     </button>
 
-    <button type="button" data-carousel-next aria-label="Berikutnya"
+    <button type="button" data-carousel-next aria-label="Next"
             class="absolute right-3 top-1/2 z-20 hidden size-10 -translate-y-1/2 place-items-center text-white md:grid">
         <svg aria-hidden="true" viewBox="0 0 24 24"
             class="size-10 drop-shadow-[0_1px_4px_rgb(0_0_0/0.8)]"

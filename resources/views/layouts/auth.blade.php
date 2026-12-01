@@ -1,6 +1,6 @@
 {{-- Kerangka halaman masuk dan daftar: kotak form di tengah, tanpa navbar. --}}
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
     @include('partials.head')
 </head>

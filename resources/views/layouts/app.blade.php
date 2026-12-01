@@ -1,6 +1,6 @@
 {{-- Kerangka utama toko: head, header (2 baris), menu samping mobile, konten, footer. --}}
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
     @include('partials.head')
 </head>

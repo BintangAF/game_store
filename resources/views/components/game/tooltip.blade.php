@@ -7,16 +7,16 @@
     $average = $game->reviews_avg_star ?? null;
     $count = $game->reviews_count ?? 0;
     $verdict = match (true) {
-        $count === 0 => 'Belum ada ulasan',
-        $average >= 4.5 => 'Sangat Positif',
-        $average >= 3.5 => 'Positif',
-        $average >= 2.5 => 'Beragam',
-        default => 'Negatif',
+        $count === 0 => 'No reviews yet',
+        $average >= 4.5 => 'Very Positive',
+        $average >= 3.5 => 'Positive',
+        $average >= 2.5 => 'Mixed',
+        default => 'Negative',
     };
 @endphp
 <template data-game-tip-content>
     <h4 class="text-fg font-extrabold">{{ $game->game_title }}</h4>
-    <p class="text-xs text-soft">Dirilis: {{ \Illuminate\Support\Carbon::parse($game->release_date)->format('d/m/Y') }}</p>
+    <p class="text-xs text-soft">Released: {{ \Illuminate\Support\Carbon::parse($game->release_date)->format('d M Y') }}</p>
     {{-- Bingkai video pratinjau (path dari kolom games.preview_video_path). Kosong -> pakai gambar sampul. --}}
     <div class="mt-3 aspect-video overflow-hidden rounded-sm border border-line bg-base">
         @if ($game->preview_video_path)
@@ -30,10 +30,10 @@
         @endif
     </div>
     <div class="mt-3 rounded-sm border border-line bg-fg/5 p-2.5 text-sm">
-        <p class="text-xs text-soft">Ulasan Umum Pengguna</p>
-        <p><span class="font-bold text-accent-2">{{ $verdict }}</span> @if ($count > 0)<span class="text-soft">({{ $count }} ulasan)</span>@endif</p>
+        <p class="text-xs text-soft">Overall User Reviews</p>
+        <p><span class="font-bold text-accent-2">{{ $verdict }}</span> @if ($count > 0)<span class="text-soft">({{ $count }} {{ Str::plural('review', $count) }})</span>@endif</p>
     </div>
-    <p class="mt-3 text-xs text-soft">Tag pengguna:</p>
+    <p class="mt-3 text-xs text-soft">User tags:</p>
     <div class="mt-1 flex flex-wrap gap-1.5">
         @foreach (($game->categories ?? collect())->take(2) as $category)
             <x-ui.chip>{{ $category->category_name }}</x-ui.chip>

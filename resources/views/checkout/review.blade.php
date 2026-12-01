@@ -8,8 +8,8 @@
   CATATAN : Field: payment_method (hidden), agree. Tambahkan @csrf. POST ini membuat order pending dan memulai pembayaran gateway.
 --}}
 @extends('layouts.checkout')
-@section('title', 'Checkout: Tinjau + Beli')
+@section('title', 'Checkout: Review + Buy')
 @section('content')
-    <x-ui.breadcrumb :items="['Beranda' => route('home'), 'Keranjang' => route('cart'), 'Tinjau pesanan']" />
+    <x-ui.breadcrumb :items="['Home' => route('home'), 'Cart' => route('cart'), 'Review order']" />
     <x-ui.todo name="checkout.review" />
 @endsection

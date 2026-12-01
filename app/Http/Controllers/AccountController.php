@@ -20,12 +20,12 @@ class AccountController extends Controller
             'current_password' => ['required', 'current_password'],
             'password' => ['required', 'confirmed', Password::min(8), 'different:current_password'],
         ], [
-            'current_password.current_password' => 'Sandi saat ini salah.',
-            'password.different' => 'Sandi baru harus berbeda dari sandi saat ini.',
+            'current_password.current_password' => 'The current password is incorrect.',
+            'password.different' => 'The new password must be different from the current password.',
         ]);
 
         auth()->user()->update(['password' => $data['password']]); // di-hash otomatis oleh cast 'hashed'
 
-        return redirect()->route('account')->with('status', 'Sandi berhasil diganti.');
+        return redirect()->route('account')->with('status', 'Password changed successfully.');
     }
 }

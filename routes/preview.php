@@ -17,10 +17,10 @@ require_once __DIR__.'/preview-data.php';
 View::share([
     'cartCount' => 2,
     'headerNotices' => [
-        ['label' => 'Populer', 'tone' => 'green', 'text' => '128 orang sudah memiliki Game 1', 'href' => '/game/1'],
-        ['label' => 'Segera', 'tone' => 'accent', 'text' => 'Game 7 rilis dalam 5 hari (30/11/2026)', 'href' => '/game/7'],
-        ['label' => 'Populer', 'tone' => 'green', 'text' => '86 orang sudah memiliki Game 3', 'href' => '/game/3'],
-        ['label' => 'Segera', 'tone' => 'accent', 'text' => 'Game 8 rilis besok (26/11/2026)', 'href' => '/game/8'],
+        ['label' => 'Popular', 'tone' => 'green', 'text' => '128 people own Game 1', 'href' => '/game/1'],
+        ['label' => 'Soon', 'tone' => 'accent', 'text' => 'Game 7 releases in 5 days (30 Nov 2026)', 'href' => '/game/7'],
+        ['label' => 'Popular', 'tone' => 'green', 'text' => '86 people own Game 3', 'href' => '/game/3'],
+        ['label' => 'Soon', 'tone' => 'accent', 'text' => 'Game 8 releases tomorrow (26 Nov 2026)', 'href' => '/game/8'],
     ],
     'navCategories' => pv_categories(),
     'navMenu' => [
@@ -36,7 +36,7 @@ $paymentMethods = [
     'dana' => 'Dana',
     'ovo' => 'OVO',
     'gopay' => 'GoPay',
-    'bank_transfer' => 'Transfer Bank (Virtual Account)',
+    'bank_transfer' => 'Bank Transfer (Virtual Account)',
     'card' => 'Visa / MasterCard',
 ];
 
@@ -48,25 +48,25 @@ Route::get('/', fn () => view('home.index', [
     'becauseOf' => pv_game(2),
     'becauseOfGames' => pv_games(7, 4),
     'tagBlocks' => collect([
-        (object) ['id' => 1, 'name' => 'Kategori 1', 'games' => pv_games(1, 4)],
-        (object) ['id' => 2, 'name' => 'Kategori 2', 'games' => pv_games(5, 4)],
+        (object) ['id' => 1, 'name' => 'Category 1', 'games' => pv_games(1, 4)],
+        (object) ['id' => 2, 'name' => 'Category 2', 'games' => pv_games(5, 4)],
     ]),
     'newReleases' => pv_games(3, 4),
     'tabs' => [
-        'newest' => ['label' => 'Rilisan terbaru', 'games' => pv_games(1, 8)],
-        'bestsellers' => ['label' => 'Terlaris', 'games' => pv_games(4, 8)],
-        'upcoming' => ['label' => 'Populer dan mendatang', 'games' => pv_games(8, 8)],
+        'newest' => ['label' => 'New releases', 'games' => pv_games(1, 8)],
+        'bestsellers' => ['label' => 'Best sellers', 'games' => pv_games(4, 8)],
+        'upcoming' => ['label' => 'Popular and upcoming', 'games' => pv_games(8, 8)],
     ],
     'underPrice' => pv_games(4, 5),
 ]))->name('home');
 
-Route::get('/masuk', fn () => view('auth.login'))->name('login');
-Route::get('/daftar', fn () => view('auth.register'))->name('register');
-Route::get('/koleksi', fn () => view('collection.index', ['library' => pv_games(1, 6)]))->name('collection');
-Route::get('/tentang', fn () => view('about.index'))->name('about');
+Route::get('/login', fn () => view('auth.login'))->name('login');
+Route::get('/register', fn () => view('auth.register'))->name('register');
+Route::get('/collection', fn () => view('collection.index', ['library' => pv_games(1, 6)]))->name('collection');
+Route::get('/about', fn () => view('about.index'))->name('about');
 
-Route::get('/cari', fn () => view('search.index', [
-    'games' => new LengthAwarePaginator(pv_games(1, 9), 27, 9, 1, ['path' => url('/cari')]),
+Route::get('/search', fn () => view('search.index', [
+    'games' => new LengthAwarePaginator(pv_games(1, 9), 27, 9, 1, ['path' => url('/search')]),
     'query' => request('q'),
     'filters' => request()->only(['q', 'category', 'os', 'max_price', 'sort']),
     'categories' => pv_categories(),
@@ -78,7 +78,7 @@ Route::get('/game/{id}', function ($id) {
     // Untuk melihat tampilan berisi: /game/1?contoh_ulasan=25
     // Untuk melihat status penulis ulasan: ?akses=guest | must_buy | allowed | reviewed
     $all = pv_reviews(max(0, (int) request('contoh_ulasan', 0)));
-    $page = max(1, (int) request('ulasan', 1));
+    $page = max(1, (int) request('reviews', 1));
 
     $game = pv_game((int) $id);
     $game->reviews_count = $all->count();
@@ -86,11 +86,11 @@ Route::get('/game/{id}', function ($id) {
 
     return view('games.show', [
         'game' => $game,
-        // Bentuk yang sama dengan hasil ->paginate(5, ['*'], 'ulasan') dari controller.
+        // Bentuk yang sama dengan hasil ->paginate(5, ['*'], 'reviews') dari controller.
         'reviews' => (new LengthAwarePaginator($all->forPage($page, 5)->values(), $all->count(), 5, $page, [
             'path' => url()->current(),
-            'pageName' => 'ulasan',
-        ]))->fragment('ulasan'),
+            'pageName' => 'reviews',
+        ]))->fragment('reviews'),
         'ratingBreakdown' => collect([5, 4, 3, 2, 1])->mapWithKeys(fn ($s) => [$s => $all->where('star', $s)->count()])->all(),
         'reviewAccess' => request('akses', 'must_buy'),
         'owned' => false,
@@ -100,19 +100,19 @@ Route::get('/game/{id}', function ($id) {
     ]);
 })->name('games.show');
 
-Route::get('/keranjang', fn () => view('cart.index', [
+Route::get('/cart', fn () => view('cart.index', [
     'items' => pv_cart_items(),
     'total' => 970000,
 ]))->name('cart');
 
 Route::get('/wishlist', fn () => view('wishlist.index', ['wishlist' => pv_games(3, 4)]))->name('wishlist');
 
-Route::get('/checkout/pembayaran', fn () => view('checkout.payment', [
+Route::get('/checkout/payment', fn () => view('checkout.payment', [
     'paymentMethods' => $paymentMethods,
     'buyer' => (object) ['name' => 'Username', 'email' => 'email@contoh.com'],
 ]))->name('checkout.payment');
 
-Route::get('/checkout/tinjau', function () use ($paymentMethods) {
+Route::get('/checkout/review', function () use ($paymentMethods) {
     $code = array_key_exists(request('payment_method'), $paymentMethods) ? request('payment_method') : 'qris';
 
     return view('checkout.review', [
@@ -126,24 +126,24 @@ Route::get('/checkout/status', fn () => view('checkout.status', [
     'order' => (object) ['order_id' => 1001, 'status' => request('status', 'pending'), 'total_amount' => 970000, 'payment_method' => 'QRIS'],
 ]))->name('checkout.status');
 
-Route::get('/profil', fn () => view('profile.show', [
+Route::get('/profile', fn () => view('profile.show', [
     'user' => pv_user(),
     'library' => pv_games(1, 4),
     'orders' => pv_orders(),
 ]))->name('profile');
 
-Route::get('/profil/ubah', fn () => view('profile.edit', ['user' => pv_user()]))->name('profile.edit');
+Route::get('/profile/edit', fn () => view('profile.edit', ['user' => pv_user()]))->name('profile.edit');
 
 // ---------- Aksi (POST/PUT/DELETE): hanya menjawab kembali, backend yang mengisi ----------
-$stub = fn () => back()->with('status', 'Ini route sementara untuk preview.');
+$stub = fn () => back()->with('status', 'This is a temporary route for preview.');
 
-Route::post('/masuk', $stub)->name('login.store');
-Route::post('/daftar', $stub)->name('register.store');
-Route::post('/keluar', $stub)->name('logout');
-Route::post('/keranjang', $stub)->name('cart.store');
-Route::delete('/keranjang/{game}', $stub)->name('cart.destroy');
+Route::post('/login', $stub)->name('login.store');
+Route::post('/register', $stub)->name('register.store');
+Route::post('/logout', $stub)->name('logout');
+Route::post('/cart', $stub)->name('cart.store');
+Route::delete('/cart/{game}', $stub)->name('cart.destroy');
 Route::post('/wishlist', $stub)->name('wishlist.store');
 Route::delete('/wishlist/{game}', $stub)->name('wishlist.destroy');
 Route::post('/checkout', fn () => redirect()->route('checkout.status'))->name('checkout.store');
-Route::post('/ulasan', $stub)->name('reviews.store');
-Route::put('/profil', $stub)->name('profile.update');
+Route::post('/reviews', $stub)->name('reviews.store');
+Route::put('/profile', $stub)->name('profile.update');

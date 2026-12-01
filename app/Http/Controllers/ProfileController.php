@@ -49,6 +49,6 @@ class ProfileController extends Controller
         unset($data['avatar']);
         $user->update($data);
 
-        return redirect()->route('profile')->with('status', 'Profil diperbarui.');
+        return redirect()->route('profile')->with('status', 'Profile updated.');
     }
 }

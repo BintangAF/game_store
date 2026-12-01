@@ -4,25 +4,24 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-return new class extends Migration
-{
+return new class extends Migration {
     /**
-     * Kolom slug sudah dibuat di create_tags_table. Migration ini dipertahankan agar daftar
-     * migration sama dengan database MySQL, dan hanya menambah kolom bila belum ada.
+     * Run the migrations.
      */
     public function up(): void
     {
-        if (Schema::hasColumn('tags', 'slug')) {
-            return;
-        }
-
         Schema::table('tags', function (Blueprint $table) {
-            $table->string('slug', 50)->nullable()->unique();
+            $table->string('slug', 50)->unique()->after('tag_name');
         });
     }
 
+    /**
+     * Reverse the migrations.
+     */
     public function down(): void
     {
-        // sengaja kosong: kolom slug dimiliki oleh migration create_tags_table
+        Schema::table('tags', function (Blueprint $table) {
+            $table->dropColumn('slug');
+        });
     }
 };

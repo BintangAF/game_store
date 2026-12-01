@@ -87,9 +87,9 @@ class HomeController extends Controller
             'tagBlocks' => $tagBlocks,
             'newReleases' => $newReleases,
             'tabs' => [
-                'newest' => ['label' => 'Rilisan terbaru', 'games' => static::storeGames()->where('release_date', '<=', now())->latest('release_date')->take(8)->get()],
-                'bestsellers' => ['label' => 'Terlaris', 'games' => $bestsellers],
-                'upcoming' => ['label' => 'Populer dan mendatang', 'games' => $upcoming],
+                'newest' => ['label' => 'New releases', 'games' => static::storeGames()->where('release_date', '<=', now())->latest('release_date')->take(8)->get()],
+                'bestsellers' => ['label' => 'Best sellers', 'games' => $bestsellers],
+                'upcoming' => ['label' => 'Popular and upcoming', 'games' => $upcoming],
             ],
             'underPrice' => $underPrice,
         ]);

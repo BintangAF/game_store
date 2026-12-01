@@ -6,7 +6,7 @@
 --}}
 @props(['items' => []])
 @if (count($items))
-    <div data-js="ticker" data-interval="4000" role="region" aria-label="Pemberitahuan"
+    <div data-js="ticker" data-interval="4000" role="region" aria-label="Notifications"
          {{ $attributes->merge(['class' => 'relative h-9 overflow-hidden rounded-full border border-line-accent bg-accent-2/10']) }}>
         @foreach ($items as $item)
             {{-- Item pertama tampil dulu. Sisanya menunggu di bawah. JS yang mengatur giliran. --}}

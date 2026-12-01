@@ -12,7 +12,7 @@ use Illuminate\Support\Facades\Cache;
  * Dua jenis: game yang banyak dimiliki orang, dan game yang segera rilis.
  *
  * Bentuk tiap item (dibaca view lewat $headerNotices):
- *   ['label' => 'Populer', 'tone' => 'green', 'text' => '12 orang sudah memiliki Game 1', 'href' => url]
+ *   ['label' => 'Popular', 'tone' => 'green', 'text' => '12 people own Game 1', 'href' => url]
  */
 class HeaderNotices
 {
@@ -59,9 +59,9 @@ class HeaderNotices
             }
 
             $notices[] = [
-                'label' => 'Populer',
+                'label' => 'Popular',
                 'tone' => 'green',
-                'text' => number_format($row->buyers, 0, ',', '.').' orang sudah memiliki '.$game->game_title,
+                'text' => number_format($row->buyers).' '.($row->buyers == 1 ? 'person owns ' : 'people own ').$game->game_title,
                 'game_id' => $game->game_id,
             ];
         }
@@ -81,12 +81,12 @@ class HeaderNotices
             ->get()
             ->map(function (Game $game) use ($today) {
                 $days = (int) abs($today->diffInDays($game->release_date->startOfDay()));
-                $when = $days <= 1 ? 'besok' : "dalam {$days} hari";
+                $when = $days <= 1 ? 'tomorrow' : "in {$days} days";
 
                 return [
-                    'label' => 'Segera',
+                    'label' => 'Soon',
                     'tone' => 'accent',
-                    'text' => "{$game->game_title} rilis {$when} ({$game->release_date->format('d/m/Y')})",
+                    'text' => "{$game->game_title} releases {$when} ({$game->release_date->format('d M Y')})",
                     'game_id' => $game->game_id,
                 ];
             })

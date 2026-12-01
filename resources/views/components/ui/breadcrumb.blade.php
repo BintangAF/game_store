@@ -11,7 +11,7 @@
         $crumbs[] = is_string($key) ? ['label' => $key, 'url' => $value] : ['label' => $value, 'url' => null];
     }
 @endphp
-<nav aria-label="Jejak halaman" {{ $attributes->merge(['class' => 'mb-2 text-sm text-soft']) }}>
+<nav aria-label="Breadcrumb" {{ $attributes->merge(['class' => 'mb-2 text-sm text-soft']) }}>
     @foreach ($crumbs as $crumb)
         @if ($loop->last || ! $crumb['url'])
             <span @if ($loop->last) aria-current="page" @endif class="break-words">{{ $crumb['label'] }}</span>

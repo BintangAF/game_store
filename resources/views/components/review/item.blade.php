@@ -15,7 +15,7 @@
         <div class="min-w-0 flex-1">
             <div class="flex items-center justify-between gap-2 text-sm">
                 <span class="truncate font-bold">{{ $review->user->username ?? $review->user->name }}</span>
-                <span class="shrink-0 text-soft">{{ $review->created_at?->format('d/m/Y') }}@if ($edited) &middot; diedit @endif</span>
+                <span class="shrink-0 text-soft">{{ $review->created_at?->format('d M Y') }}@if ($edited) &middot; edited @endif</span>
             </div>
             <p class="text-sm text-star">{{ str_repeat('★', $review->star) }}{{ str_repeat('☆', 5 - $review->star) }}</p>
         </div>
@@ -26,32 +26,32 @@
         <div class="mt-3 flex flex-wrap items-start gap-2">
             @if ($isOwner)
                 <details class="w-full" @if ($editing) open @endif>
-                    <summary class="inline-flex cursor-pointer list-none items-center rounded-sm bg-fg/8 px-3 py-1.5 text-xs font-bold text-fg transition hover:bg-fg/16 [&::-webkit-details-marker]:hidden"><x-ui.icon name="edit" class="mr-1 size-4" /> Ubah</summary>
+                    <summary class="inline-flex cursor-pointer list-none items-center rounded-sm bg-fg/8 px-3 py-1.5 text-xs font-bold text-fg transition hover:bg-fg/16 [&::-webkit-details-marker]:hidden"><x-ui.icon name="edit" class="mr-1 size-4" /> Edit</summary>
                     <form method="POST" action="{{ route('reviews.update', $review->review_id) }}" class="mt-3">
                         @csrf
                         @method('PUT')
                         <input type="hidden" name="editing" value="{{ $review->review_id }}">
 
-                        <p class="mb-1 text-xs font-bold text-accent-2">Nilai kamu</p>
+                        <p class="mb-1 text-xs font-bold text-accent-2">Your rating</p>
                         <x-review.star-input name="star" :idPrefix="'edit-'.$review->review_id" :selected="$editing ? old('star') : $review->star" />
                         @if ($editing)<x-form.field-error name="star" />@endif
 
                         <div class="mb-3">
-                            <label for="edit-body-{{ $review->review_id }}" class="mb-1 block text-xs font-bold text-accent-2">Ulasan (opsional)</label>
+                            <label for="edit-body-{{ $review->review_id }}" class="mb-1 block text-xs font-bold text-accent-2">Review (optional)</label>
                             <textarea id="edit-body-{{ $review->review_id }}" name="body" rows="4"
                                       class="min-h-24 w-full resize-y rounded-sm border border-line bg-panel px-3 py-2.5 text-sm text-fg outline-none placeholder:text-soft focus:border-accent-2">{{ $editing ? old('body') : $review->body }}</textarea>
                             @if ($editing)<x-form.field-error name="body" />@endif
                         </div>
-                        <x-ui.button type="submit" size="sm">Simpan perubahan</x-ui.button>
+                        <x-ui.button type="submit" size="sm">Save changes</x-ui.button>
                     </form>
                 </details>
             @endif
 
             @if ($canDelete)
-                <form method="POST" action="{{ route('reviews.destroy', $review->review_id) }}" onsubmit="return confirm('Hapus ulasan ini?')">
+                <form method="POST" action="{{ route('reviews.destroy', $review->review_id) }}" onsubmit="return confirm('Delete this review?')">
                     @csrf
                     @method('DELETE')
-                    <x-ui.button type="submit" variant="danger" size="sm"><x-ui.icon name="delete" class="size-4" /> Hapus</x-ui.button>
+                    <x-ui.button type="submit" variant="danger" size="sm"><x-ui.icon name="delete" class="size-4" /> Delete</x-ui.button>
                 </form>
             @endif
         </div>

@@ -16,7 +16,7 @@ class CheckoutController extends Controller
 {
     private const METHODS = [
         'qris' => 'QRIS', 'dana' => 'Dana', 'ovo' => 'OVO', 'gopay' => 'GoPay',
-        'bank_transfer' => 'Transfer Bank (Virtual Account)', 'card' => 'Visa / MasterCard',
+        'bank_transfer' => 'Bank Transfer (Virtual Account)', 'card' => 'Visa / MasterCard',
     ];
 
     public function payment()
@@ -51,7 +51,7 @@ class CheckoutController extends Controller
         $items = $user->cart()->with('game')->get();
 
         if ($items->isEmpty()) {
-            return redirect()->route('cart')->with('status', 'Keranjang kosong.');
+            return redirect()->route('cart')->with('status', 'Your cart is empty.');
         }
 
         $order = DB::transaction(function () use ($user, $items, $data) {

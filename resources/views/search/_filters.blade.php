@@ -11,22 +11,22 @@
 <form method="GET" action="{{ route('search') }}" data-js="tag-filter">
     <x-ui.panel>
         <h2 class="mb-3 text-lg font-black">Filter</h2>
-        <x-form.input name="q" label="Kata kunci" :value="$filters['q'] ?? null" />
+        <x-form.input name="q" label="Keywords" :value="$filters['q'] ?? null" />
 
-        <x-form.select name="sort" label="Urutkan"
-                       :options="['relevant' => 'Paling relevan', 'popular' => 'Terpopuler', 'rating' => 'Rating tertinggi', 'newest' => 'Terbaru', 'cheapest' => 'Harga terendah', 'expensive' => 'Harga tertinggi']" :selected="$filters['sort'] ?? 'relevant'" />
+        <x-form.select name="sort" label="Sort by"
+                       :options="['relevant' => 'Most relevant', 'popular' => 'Most popular', 'rating' => 'Highest rated', 'newest' => 'Newest', 'cheapest' => 'Lowest price', 'expensive' => 'Highest price']" :selected="$filters['sort'] ?? 'relevant'" />
 
         {{-- Kategori & tag --}}
         <div class="mb-3">
-            <label for="tag-search" class="mb-1 block text-xs font-bold text-accent-2">Filter kategori &amp; tag</label>
-            <input id="tag-search" data-tag-search type="search" placeholder="Cari kategori/tag..."
+            <label for="tag-search" class="mb-1 block text-xs font-bold text-accent-2">Filter by category &amp; tag</label>
+            <input id="tag-search" data-tag-search type="search" placeholder="Search categories/tags..."
                    class="w-full border border-line bg-deep px-3 py-2 text-sm text-fg outline-none placeholder:text-soft focus:border-accent-2">
-            <p class="mt-1.5 text-[0.7rem] leading-snug text-soft">Klik sekali untuk menyertakan, dua kali untuk mengecualikan, tiga kali untuk menghapus.</p>
+            <p class="mt-1.5 text-[0.7rem] leading-snug text-soft">Click once to include, twice to exclude, three times to clear.</p>
         </div>
 
         <div class="mb-3 max-h-72 space-y-4 overflow-y-auto pr-1">
             <div>
-                <p class="{{ $head }}">Kategori</p>
+                <p class="{{ $head }}">Categories</p>
                 <div class="flex flex-wrap gap-1.5">
                     @foreach ($categories as $category)
                         <button type="button" data-tag-chip data-name="category" data-value="{{ $category->category_id }}" data-state="{{ $chipState('category', $category->category_id) }}" class="{{ $chip }}">{{ $category->category_name }}</button>
@@ -34,7 +34,7 @@
                 </div>
             </div>
             <div>
-                <p class="{{ $head }}">Tag</p>
+                <p class="{{ $head }}">Tags</p>
                 <div class="flex flex-wrap gap-1.5">
                     @foreach ($tags as $tag)
                         <button type="button" data-tag-chip data-name="tag" data-value="{{ $tag->tag_id }}" data-state="{{ $chipState('tag', $tag->tag_id) }}" class="{{ $chip }}">{{ $tag->tag_name }}</button>
@@ -43,16 +43,16 @@
             </div>
         </div>
 
-        <x-form.select name="match" label="Cocokkan yang disertakan" :options="['any' => 'Salah satu', 'all' => 'Semua']" :selected="$filters['match'] ?? 'any'" />
+        <x-form.select name="match" label="Match included" :options="['any' => 'Any', 'all' => 'All']" :selected="$filters['match'] ?? 'any'" />
 
-        <x-form.select name="os" label="Sistem operasi" placeholder="Semua"
+        <x-form.select name="os" label="Operating system" placeholder="All"
                        :options="$operatingSystems->pluck('os_name', 'os_id')->all()" :selected="$filters['os'] ?? null" />
-        <x-form.select name="min_rating" label="Rating minimal" placeholder="Semua rating"
-                       :options="['4.5' => '4,5 ke atas', '4' => '4 ke atas', '3.5' => '3,5 ke atas', '3' => '3 ke atas']" :selected="$filters['min_rating'] ?? null" />
-        <x-form.input name="max_price" label="Harga maksimum (Rp)" type="number" :value="$filters['max_price'] ?? null" />
+        <x-form.select name="min_rating" label="Minimum rating" placeholder="All ratings"
+                       :options="['4.5' => '4.5 and up', '4' => '4 and up', '3.5' => '3.5 and up', '3' => '3 and up']" :selected="$filters['min_rating'] ?? null" />
+        <x-form.input name="max_price" label="Maximum price (Rp)" type="number" :value="$filters['max_price'] ?? null" />
 
         <div class="flex gap-2">
-            <x-ui.button type="submit" class="flex-1">Cari</x-ui.button>
+            <x-ui.button type="submit" class="flex-1">Search</x-ui.button>
             <x-ui.button :href="route('search')" variant="ghost">Reset</x-ui.button>
         </div>
     </x-ui.panel>

@@ -63,7 +63,7 @@ export default function scroller(el) {
         dots = Array.from({ length: pages() }, (_, k) => {
             const dot = document.createElement('button');
             dot.type = 'button';
-            dot.setAttribute('aria-label', `Halaman ${k + 1}`);
+            dot.setAttribute('aria-label', `Page ${k + 1}`);
             dot.className = 'relative h-1 rounded-[1px] transition-all before:absolute before:-inset-y-2 before:inset-x-0 before:content-[\'\']';
             dot.addEventListener('click', () => {
                 // Ke halaman k lewat jalur terdekat dari posisi sekarang.

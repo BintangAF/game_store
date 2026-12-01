@@ -5,7 +5,7 @@
     @php $firstCategory = ($game->categories ?? collect())->first(); @endphp
 
     @php
-        $crumbs = ['Beranda' => route('home'), 'Semua game' => route('search')];
+        $crumbs = ['Home' => route('home'), 'All games' => route('search')];
         if ($firstCategory) {
             $crumbs[$firstCategory->category_name] = route('search', ['category' => $firstCategory->category_id]);
         }

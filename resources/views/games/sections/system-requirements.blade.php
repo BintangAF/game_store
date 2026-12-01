@@ -1,21 +1,21 @@
 {{--
-  Spesifikasi sistem ala Steam. Data: $game->system_requirements (teks, format di App\Support\SystemRequirements),
+  System requirements ala Steam. Data: $game->system_requirements (teks, format di App\Support\SystemRequirements),
   $game->operatingSystems. Teks dengan penanda Minimum dan Recommended tampil dua kolom, selain itu satu kolom.
 --}}
 @php
     $reqs = \App\Support\SystemRequirements::parse($game->system_requirements ?? null);
     $oses = $game->operatingSystems ?? collect();
     $columns = $reqs['split']
-        ? ['Minimum' => $reqs['minimum'], 'Direkomendasikan' => $reqs['recommended']]
+        ? ['Minimum' => $reqs['minimum'], 'Recommended' => $reqs['recommended']]
         : ['' => $reqs['minimum']];
     $hasRows = $reqs['minimum'] !== [] || $reqs['recommended'] !== [];
 @endphp
 <x-ui.panel>
-    <h2 class="mb-3 border-b border-line pb-2 text-lg font-black">Spesifikasi sistem</h2>
+    <h2 class="mb-3 border-b border-line pb-2 text-lg font-black">System requirements</h2>
 
     @if ($oses->isNotEmpty())
         <div class="mb-4 flex flex-wrap items-center gap-2">
-            <span class="text-sm text-soft">Sistem operasi:</span>
+            <span class="text-sm text-soft">Operating systems:</span>
             @foreach ($oses as $os)
                 <x-ui.chip tone="os">{{ $os->os_name }}</x-ui.chip>
             @endforeach
@@ -41,8 +41,8 @@
             @endforeach
         </div>
     @elseif ($oses->isEmpty())
-        <p class="text-sm text-soft">Belum ada info spesifikasi untuk game ini.</p>
+        <p class="text-sm text-soft">No system requirements info for this game yet.</p>
     @else
-        <p class="text-sm text-soft">Detail spesifikasi belum diisi.</p>
+        <p class="text-sm text-soft">System requirement details have not been filled in yet.</p>
     @endif
 </x-ui.panel>
