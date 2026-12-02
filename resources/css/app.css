@@ -3,10 +3,16 @@
   Urutan: tailwind, tema, dasar, komponen.
 */
 @import 'tailwindcss';
+@import '@fontsource/pixelify-sans/latin-400.css';
+@import '@fontsource/pixelify-sans/latin-500.css';
+@import '@fontsource/pixelify-sans/latin-700.css';
+@import '@fontsource-variable/orbitron';
+@import '@fontsource/sansation/latin-400.css';
 
 @import './theme.css';
 @import './base.css';
 @import './components/placeholder.css';
+@import './components/menu-fill.css';
 
 /* Sumber bawaan Laravel (jangan dihapus) */
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';

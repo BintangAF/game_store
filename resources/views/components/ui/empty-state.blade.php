@@ -1,5 +1,5 @@
 {{-- <x-ui.empty-state title="Keranjang kosong" message="..." :href="route('home')" action="Cari game" /> --}}
-@props(['title', 'message' => null, 'href' => null, 'action' => 'Kembali ke toko'])
+@props(['title', 'message' => null, 'href' => null, 'action' => 'Back to store'])
 <x-ui.panel class="py-10 text-center">
     <h2 class="text-lg font-black">{{ $title }}</h2>
     @if ($message)

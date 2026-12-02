@@ -37,7 +37,7 @@ class GameController extends Controller
 
         return view('games.show', [
             'game' => $game,
-            'reviews' => $game->reviews()->with('user')->latest()->paginate(5, ['*'], 'ulasan')->fragment('ulasan'),
+            'reviews' => $game->reviews()->with('user')->latest()->paginate(5, ['*'], 'reviews')->fragment('reviews'),
             'ratingBreakdown' => $ratingBreakdown,
             'reviewAccess' => $reviewAccess,
             'owned' => $owned,

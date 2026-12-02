@@ -1,12 +1,28 @@
 {{-- Hasil pencarian. Data: $games (paginate), $query, $filters, $categories, $operatingSystems. --}}
 @extends('layouts.app')
-@section('title', 'Pencarian')
+@section('title', 'Search')
 @section('content')
+    @php
+        $pickedCategory = (count($filters['category']) === 1 && ! count($filters['tag']))
+            ? $categories->firstWhere('category_id', (int) $filters['category'][0]) : null;
+        $pickedTag = (count($filters['tag']) === 1 && ! count($filters['category']))
+            ? $tags->firstWhere('tag_id', (int) $filters['tag'][0]) : null;
+        $crumbs = ['Home' => route('home'), 'Search games' => route('search')];
+        if ($query ?? null) {
+            $crumbs[] = '“'.$query.'”';
+        } elseif ($pickedCategory) {
+            $crumbs[] = $pickedCategory->category_name;
+        } elseif ($pickedTag) {
+            $crumbs[] = $pickedTag->tag_name;
+        }
+    @endphp
+    <x-ui.breadcrumb :items="$crumbs" />
+
     <h1 class="mb-4 text-2xl font-black">
         @if ($query ?? null)
-            Hasil pencarian untuk “{{ $query }}”
+            Search results for “{{ $query }}”
         @else
-            Semua game
+            All games
         @endif
     </h1>
 
@@ -27,7 +43,7 @@
                     {{ $games->links('partials.pagination') }}
                 @endif
             @else
-                <x-ui.empty-state title="Game tidak ditemukan" message="Coba kata kunci atau filter lain." :href="route('home')" />
+                <x-ui.empty-state title="No games found" message="Try a different keyword or filter." :href="route('home')" />
             @endif
         </div>
     </div>

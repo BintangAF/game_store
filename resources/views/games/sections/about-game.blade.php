@@ -1,13 +1,9 @@
-{{-- Deskripsi. Data: $game->game_desc, categories, tags. --}}
+{{-- Deskripsi. Data: $game->game_desc. Kategori dan tag tampil di kolom info (sections/summary). --}}
 <x-ui.panel>
-    <h2 class="mb-2 text-lg font-black">Tentang game ini</h2>
-    <p class="text-sm leading-relaxed text-muted">{{ $game->game_desc }}</p>
-    <div class="mt-4 flex flex-wrap gap-2">
-        @foreach (($game->categories ?? collect()) as $category)
-            <x-ui.chip :href="route('search', ['category' => $category->category_id])">{{ $category->category_name }}</x-ui.chip>
-        @endforeach
-        @foreach (($game->tags ?? collect()) as $tag)
-            <x-ui.chip tone="tag">{{ $tag->tag_name }}</x-ui.chip>
-        @endforeach
-    </div>
+    <h2 class="mb-3 border-b border-line pb-2 text-lg font-black">About this game</h2>
+    @if (filled($game->game_desc ?? null))
+        <p class="whitespace-pre-line break-words text-sm leading-relaxed text-muted">{{ $game->game_desc }}</p>
+    @else
+        <p class="text-sm text-soft">No description available for this game yet.</p>
+    @endif
 </x-ui.panel>

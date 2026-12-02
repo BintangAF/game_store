@@ -57,7 +57,6 @@ class GameForm
                 Textarea::make('system_requirements')
                     ->required()
                     ->minLength(10)
-                    ->maxLength(300)
                     ->columnSpanFull()
                     ->autosize()
                     ->trim(),

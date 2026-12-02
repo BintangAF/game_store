@@ -40,7 +40,7 @@ class AuthController extends Controller
 
                 if ($role_id == 1) {
                     return back()->withErrors([
-                        'login' => 'Email/username atau password salah',
+                        'login' => 'Incorrect email/username or password',
                     ])->onlyInput('login');
                 }
             }
@@ -60,7 +60,7 @@ class AuthController extends Controller
         }
 
         // jika Auth::attempt gagal (email / password salah)
-        return back()->withErrors(['login' => 'Email/username atau password salah'])->onlyInput('login');
+        return back()->withErrors(['login' => 'Incorrect email/username or password'])->onlyInput('login');
     }
 
     public function showRegister()
@@ -86,7 +86,7 @@ class AuthController extends Controller
         Auth::login($user);
         $request->session()->regenerate();
 
-        return redirect()->route('home')->with('status', 'Akun berhasil dibuat. Selamat datang!');
+        return redirect()->route('home')->with('status', 'Account created successfully. Welcome!');
     }
 
     public function logout(Request $request)

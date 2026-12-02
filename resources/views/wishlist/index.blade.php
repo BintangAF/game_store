@@ -2,8 +2,9 @@
 @extends('layouts.app')
 @section('title', 'Wishlist')
 @section('content')
+    <x-ui.breadcrumb :items="['Home' => route('home'), 'Wishlist']" />
     <h1 class="mb-1 text-2xl font-black">Wishlist</h1>
-    <p class="mb-4 text-sm text-muted">Game yang kamu simpan untuk dibeli nanti.</p>
+    <p class="mb-4 text-sm text-muted">Games you saved to buy later.</p>
 
     @if (count($wishlist))
         <div class="grid grid-cols-2 gap-3 md:grid-cols-4">
@@ -13,12 +14,12 @@
                     <form method="POST" action="{{ route('wishlist.destroy', $game->game_id) }}" class="mt-2">
                         @csrf
                         @method('DELETE')
-                        <x-ui.button type="submit" variant="danger" size="sm" block>Hapus dari wishlist</x-ui.button>
+                        <x-ui.button type="submit" variant="danger" size="sm" block>Remove from wishlist</x-ui.button>
                     </form>
                 </div>
             @endforeach
         </div>
     @else
-        <x-ui.empty-state title="Wishlist masih kosong" message="Tekan tombol wishlist di halaman detail game." :href="route('search')" action="Cari game" />
+        <x-ui.empty-state title="Your wishlist is empty" message="Use the wishlist button on a game's detail page." :href="route('search')" action="Browse games" />
     @endif
 @endsection

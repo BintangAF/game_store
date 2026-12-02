@@ -8,7 +8,8 @@
   CATATAN : Form GET ke route(checkout.review). Field: payment_method, buyer_name, buyer_email.
 --}}
 @extends('layouts.checkout')
-@section('title', 'Checkout: Info Pembayaran')
+@section('title', 'Checkout: Payment Info')
 @section('content')
+    <x-ui.breadcrumb :items="['Home' => route('home'), 'Cart' => route('cart'), 'Payment']" />
     <x-ui.todo name="checkout.payment" />
 @endsection

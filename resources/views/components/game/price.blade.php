@@ -4,11 +4,11 @@
     $price = (float) $game->game_price;
     $discount = $game->discount_percent ?? null;
     $final = $discount ? $price * (100 - $discount) / 100 : $price;
-    $format = fn ($value) => 'Rp '.number_format($value, 0, ',', '.');
+    $format = fn ($value) => 'Rp '.number_format($value, 0, '.', ',');
 @endphp
 <div {{ $attributes->merge(['class' => 'flex flex-wrap items-center gap-2']) }}>
     @if ($price == 0)
-        <span class="text-[1.08rem] font-black">Gratis</span>
+        <span class="text-[1.08rem] font-black">Free To Play</span>
     @else
         @if ($discount)
             <x-ui.badge>-{{ $discount }}%</x-ui.badge>
