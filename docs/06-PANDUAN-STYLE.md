@@ -2,7 +2,7 @@
 
 Halaman baru disusun dari komponen yang sudah ada, tanpa menulis gaya dari nol. Panduan ini berlaku untuk Lintar dan untuk Maul yang mengisi halaman checkout. Home adalah contoh yang sudah jadi: buka `views/home/` dan `views/components/` untuk melihat polanya.
 
-Gaya mengikuti `viret.html`: kaca transparan di atas latar ungu gelap, aksen teal dan merah, sudut membulat, bentuk pil untuk menu dan label, bayangan lembut. Semua itu sudah tertanam di komponen dan tema, jadi kamu cukup memanggil komponennya.
+Gaya mengikuti `viret.html`: kaca transparan di atas latar ungu gelap, aksen ungu dan pink, sudut membulat, bentuk pil untuk menu dan label, bayangan lembut. Semua itu sudah tertanam di komponen dan tema, jadi kamu cukup memanggil komponennya.
 
 ## 1. Cara menyusun halaman
 
@@ -49,14 +49,15 @@ Contoh form di dalam panel:
 
 | Komponen | Props | Fungsi |
 |---|---|---|
-| `<x-ui.button>` | `href`, `variant` (primary, teal, outline, ghost, danger), `size` (sm, md, lg), `block` | Semua tombol dan tautan tombol. Di dalam form, pakai `type="submit"`. |
+| `<x-ui.button>` | `href`, `variant` (primary, purple, outline, ghost, danger), `size` (sm, md, lg), `block` | Semua tombol dan tautan tombol. Di dalam form, pakai `type="submit"`. |
 | `<x-ui.panel>` | `class` | Kotak kaca (border tipis, blur, bayangan). |
-| `<x-ui.section-title>` | `title`, `eyebrow`, `subtitle`, `href`, `linkText` | Judul section dengan label kecil teal di atasnya dan tombol "Lihat semua". |
-| `<x-ui.chip>` | `href`, `tone` (teal, tag, os) | Label bentuk pil: kategori (teal), tag (netral), sistem operasi (merah). |
-| `<x-ui.badge>` | `tone` (accent, sage, muted) | Lencana kecil, misalnya "-30%". |
+| `<x-ui.section-title>` | `title`, `eyebrow`, `subtitle`, `href`, `linkText` | Judul section dengan label kecil ungu di atasnya dan tombol "Lihat semua". |
+| `<x-ui.chip>` | `href`, `tone` (purple, tag, os) | Label bentuk pil: kategori (ungu), tag (netral), sistem operasi (pink). |
+| `<x-ui.badge>` | `tone` (accent, green, muted) | Lencana kecil, misalnya "-30%". |
 | `<x-ui.tile>` | `category` | Kotak kategori. |
 | `<x-ui.horizontal-row>` | `cols` | Baris kartu: geser samping di HP, grid di desktop. Contoh `cols="lg:grid-cols-4"`. |
 | `<x-ui.scroller>` | - | Baris yang bisa digeser: 5 item di desktop, tombol kiri/kanan, titik halaman, swipe di HP. Dipakai untuk kotak kategori. |
+| `<x-ui.ticker>` | `items` | Pemberitahuan yang bergeser di header, satu per satu dan berputar. Data dari `$headerNotices`. |
 | `<x-ui.carousel>` | `autoplay` (ms, 0 untuk mematikan) | Carousel loop tanpa ujung dengan geser otomatis, slide samping terlihat sebagai preview (klik untuk pindah), titik, tombol, dan swipe. Isi = satu elemen per slide. |
 | `<x-ui.empty-state>` | `title`, `message`, `href`, `action` | Tampilan kosong. |
 | `<x-ui.placeholder>` | `hue`, `label` | Gambar pengganti netral. |
@@ -90,12 +91,12 @@ Semua warna datang dari `css/theme.css`. Pakai nama ini.
 | `bg-panel`, `bg-panel-2` | kaca transparan: kotak dan kartu, hover |
 | `text-fg` | teks utama |
 | `text-muted`, `text-soft` | teks pendukung, teks paling redup |
-| `border-line`, `border-line-teal` | garis tipis, garis teal untuk hover dan fokus |
-| `bg-accent`, `text-accent-soft` | merah: tombol utama, diskon, error |
-| `bg-accent-2`, `text-accent-2` | teal: tautan, label, menu aktif, fokus |
+| `border-line`, `border-line-accent` | garis tipis, garis tepi komponen untuk hover dan fokus |
+| `bg-accent`, `text-accent-soft` | pink: tombol utama, diskon, error |
+| `bg-accent-2`, `text-accent-2` | ungu: tautan, label, menu aktif, fokus |
 | `text-star` | bintang ulasan dan status menunggu |
 
-Tombol utama memakai teks krem di atas merah dengan huruf tebal. Kontrasnya sekitar 3,5:1, jadi jangan dipakai untuk teks kecil dan panjang. Pakai `<x-ui.button>` yang sudah mengatur ini.
+Tombol utama memakai teks krem di atas pink dengan huruf tebal. Kontrasnya sekitar 3,5:1, jadi jangan dipakai untuk teks kecil dan panjang. Pakai `<x-ui.button>` yang sudah mengatur ini.
 
 ## 4. Ukuran, sudut, dan jarak
 
@@ -125,7 +126,7 @@ Tombol utama memakai teks krem di atas merah dengan huruf tebal. Kontrasnya seki
 
 | Dilarang | Gantinya |
 |---|---|
-| Warna, gradasi, atau bayangan baru yang tidak ada di tema | token tema (`bg-accent`, `shadow-elev`, `shadow-glow-red`, `shadow-glow-teal`) |
+| Warna, gradasi, atau bayangan baru yang tidak ada di tema | token tema (`bg-accent`, `shadow-elev`, `shadow-glow-pink`, `shadow-glow-purple`) |
 | Kode warna langsung (`#fff`, `bg-red-500`) | kelas dari tabel warna |
 | `style="..."` | kelas Tailwind (kecuali `--ph-h` milik placeholder) |
 | `<script>` di dalam Blade | modul di `js/modules/` dan atribut `data-js` |

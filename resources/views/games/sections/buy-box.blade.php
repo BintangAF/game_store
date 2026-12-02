@@ -1,51 +1,53 @@
-{{-- Kotak beli. Data: $game, $owned, $inCart, $wishlisted. --}}
+{{-- Kotak beli ala Steam. Data: $game, $owned, $inCart, $wishlisted. --}}
 @php
-    $rows = [
-        'Pengembang' => $game->developer_name,
-        'Penerbit' => $game->publisher_name,
-        'Rilis' => \Illuminate\Support\Carbon::parse($game->release_date)->format('d/m/Y'),
-        'Kategori' => ($game->categories ?? collect())->pluck('category_name')->join(', '),
-    ];
+    $isOwned = $owned ?? false;
+    $downloadUrl = ($game->game_file_path ?? null) ? \Illuminate\Support\Facades\Storage::url($game->game_file_path) : null;
+    $downloadIcon = '<svg aria-hidden="true" viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>';
 @endphp
-<x-ui.panel class="lg:sticky lg:top-36">
-    <x-game.cover :game="$game" class="aspect-video w-full rounded-sm" />
+<x-ui.panel id="buy">
+    <h2 class="break-words text-xl font-black">{{ $isOwned ? 'You own '.$game->game_title : 'Buy '.$game->game_title }}</h2>
 
-    <dl class="mt-4 text-sm">
-        @foreach ($rows as $label => $value)
-            <div class="flex justify-between gap-4 border-b border-line py-2">
-                <dt class="font-semibold text-soft">{{ $label }}</dt>
-                <dd class="text-right">{{ $value }}</dd>
-            </div>
-        @endforeach
-    </dl>
+    <div class="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        {{-- Kiri: wishlist, hanya untuk game yang belum dimiliki --}}
+        <div class="sm:min-w-0">
+            @unless ($isOwned)
+                @if ($wishlisted ?? false)
+                    <form method="POST" action="{{ route('wishlist.destroy', $game->game_id) }}">
+                        @csrf
+                        @method('DELETE')
+                        <x-ui.button type="submit" variant="ghost" class="w-full sm:w-auto">Remove from wishlist</x-ui.button>
+                    </form>
+                @else
+                    <form method="POST" action="{{ route('wishlist.store') }}">
+                        @csrf
+                        <input type="hidden" name="game_id" value="{{ $game->game_id }}">
+                        <x-ui.button type="submit" variant="ghost" class="w-full sm:w-auto">Add to wishlist</x-ui.button>
+                    </form>
+                @endif
+            @endunless
+        </div>
 
-    <x-game.price :game="$game" class="mt-4 text-lg" />
+        {{-- Kanan: harga lalu aksi utama. Harga disembunyikan kalau game sudah dimiliki --}}
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
+            @unless ($isOwned)
+                <x-game.price :game="$game" class="rounded-sm bg-deep px-3 py-2 text-lg sm:justify-end" />
+            @endunless
 
-    <div class="mt-4 space-y-2">
-        @if ($owned ?? false)
-            <x-ui.button :href="route('collection')" variant="outline" block>Sudah dimiliki, buka koleksi</x-ui.button>
-        @elseif ($inCart ?? false)
-            <x-ui.button :href="route('cart')" variant="teal" block>Sudah di keranjang, lihat keranjang</x-ui.button>
-        @else
-            <form method="POST" action="{{ route('cart.store') }}">
-                @csrf
-                <input type="hidden" name="game_id" value="{{ $game->game_id }}">
-                <x-ui.button type="submit" block>Tambah ke keranjang</x-ui.button>
-            </form>
-        @endif
-
-        @if ($wishlisted ?? false)
-            <form method="POST" action="{{ route('wishlist.destroy', $game->game_id) }}">
-                @csrf
-                @method('DELETE')
-                <x-ui.button type="submit" variant="ghost" block>Hapus dari wishlist</x-ui.button>
-            </form>
-        @else
-            <form method="POST" action="{{ route('wishlist.store') }}">
-                @csrf
-                <input type="hidden" name="game_id" value="{{ $game->game_id }}">
-                <x-ui.button type="submit" variant="ghost" block>Tambah ke wishlist</x-ui.button>
-            </form>
-        @endif
+            @if ($isOwned)
+                @if ($downloadUrl)
+                    <x-ui.button :href="$downloadUrl" download variant="buy" class="w-full sm:w-auto">{!! $downloadIcon !!} Download</x-ui.button>
+                @else
+                    <x-ui.button type="button" disabled title="Game file not available yet" variant="buy" class="w-full sm:w-auto">{!! $downloadIcon !!} Download</x-ui.button>
+                @endif
+            @elseif ($inCart ?? false)
+                <x-ui.button :href="route('cart')" variant="outline" class="w-full sm:w-auto">In cart, view cart</x-ui.button>
+            @else
+                <form method="POST" action="{{ route('cart.store') }}">
+                    @csrf
+                    <input type="hidden" name="game_id" value="{{ $game->game_id }}">
+                    <x-ui.button type="submit" variant="buy" class="w-full sm:w-auto">Add to cart</x-ui.button>
+                </form>
+            @endif
+        </div>
     </div>
 </x-ui.panel>

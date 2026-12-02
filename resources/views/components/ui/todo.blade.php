@@ -2,6 +2,6 @@
 @props(['name'])
 @if (app()->isLocal())
     <div class="my-3 rounded-sm border border-dashed border-accent/50 p-4 text-sm text-soft">
-        {{ $name }} (belum diisi)
+        {{ $name }} (not filled in yet)
     </div>
 @endif

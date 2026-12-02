@@ -1,5 +1,5 @@
 @extends('layouts.app')
-@section('title', 'Halaman tidak ditemukan')
+@section('title', 'Page not found')
 @section('content')
-    <x-ui.empty-state title="Halaman tidak ditemukan" message="Alamat yang kamu buka tidak ada atau sudah dipindahkan." :href="route('home')" action="Ke beranda" />
+    <x-ui.empty-state title="Page not found" message="The address you opened does not exist or has been moved." :href="route('home')" action="Go to home" />
 @endsection

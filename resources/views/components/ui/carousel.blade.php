@@ -12,14 +12,25 @@
         </div>
     </div>
 
-    {{-- Kontrol di pojok kanan bawah slide aktif supaya tidak menimpa teks di sisi kiri. --}}
-    <div class="absolute bottom-5 right-5 z-20 flex items-center gap-3">
-        <div data-carousel-dots class="flex items-center gap-1.5"></div>
-        <div class="hidden gap-2 md:flex">
-            <button type="button" data-carousel-prev aria-label="Sebelumnya"
-                    class="grid size-10 place-items-center rounded-full border border-line-teal bg-deep/80 text-xl backdrop-blur transition hover:bg-accent-2/20">&lsaquo;</button>
-            <button type="button" data-carousel-next aria-label="Berikutnya"
-                    class="grid size-10 place-items-center rounded-full border border-line-teal bg-deep/80 text-xl backdrop-blur transition hover:bg-accent-2/20">&rsaquo;</button>
-        </div>
-    </div>
+        {{-- Titik penanda di kanan atas, panah di tengah kiri/kanan, supaya tidak menimpa harga dan tombol beli di kanan bawah. --}}
+    <div data-carousel-dots class="absolute bottom-2 left-1/2 z-20 flex -translate-x-1/2 items-center gap-1"></div>
+        <button type="button" data-carousel-prev aria-label="Previous"
+            class="absolute left-3 top-1/2 z-20 hidden size-10 -translate-y-1/2 place-items-center text-white md:grid">
+        <svg aria-hidden="true" viewBox="0 0 24 24"
+            class="size-10 drop-shadow-[0_1px_4px_rgb(0_0_0/0.8)]"
+            fill="none" stroke="currentColor" stroke-width="5"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="m15 5-7 7 7 7"/>
+        </svg>
+    </button>
+
+    <button type="button" data-carousel-next aria-label="Next"
+            class="absolute right-3 top-1/2 z-20 hidden size-10 -translate-y-1/2 place-items-center text-white md:grid">
+        <svg aria-hidden="true" viewBox="0 0 24 24"
+            class="size-10 drop-shadow-[0_1px_4px_rgb(0_0_0/0.8)]"
+            fill="none" stroke="currentColor" stroke-width="5"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="m9 5 7 7-7 7"/>
+        </svg>
+    </button>
 </div>

@@ -1,0 +1,984 @@
+diff -ruN -x '*.json' a/app/Console/Commands/ExportStoreData.php b/app/Console/Commands/ExportStoreData.php
+--- a/app/Console/Commands/ExportStoreData.php	2026-11-30 18:45:44.000000000 +0000
++++ b/app/Console/Commands/ExportStoreData.php	2026-11-30 23:24:36.513065599 +0000
+@@ -5,42 +5,90 @@
+ use Illuminate\Console\Command;
+ use Illuminate\Support\Facades\DB;
+ use Illuminate\Support\Facades\File;
++use Illuminate\Support\Facades\Schema;
+ 
+ /**
+- * Menyimpan data toko (game, kategori, tag, OS, gambar, relasi) dari database yang sedang dipakai
+- * ke database/seeders/data/store.json. File itu dibaca StoreDataSeeder, sehingga siapa pun yang
+- * menjalankan `php artisan migrate:fresh --seed` (SQLite maupun MySQL) mendapat data yang sama.
++ * Menyimpan data toko dari database yang sedang dipakai (MySQL/phpMyAdmin) ke file JSON di
++ * database/seeders/data/. File itu dibaca StoreDataSeeder, sehingga siapa pun yang menjalankan
++ * `php artisan migrate:fresh --seed` (SQLite maupun MySQL) mendapat data yang sama.
+  *
+- * Pakai: php artisan store:export
++ *   php artisan store:export           katalog saja            -> store.json
++ *   php artisan store:export --demo    katalog + data contoh   -> store.json + demo.json
+  */
+ class ExportStoreData extends Command
+ {
+-    protected $signature = 'store:export';
++    protected $signature = 'store:export
++        {--demo : Ekspor juga user, pesanan, ulasan, wishlist, dan keranjang ke demo.json}
++        {--demo-domain=mail.com : Hanya user dengan email berakhiran domain ini yang masuk demo.json}';
+ 
+-    protected $description = 'Ekspor data toko ke database/seeders/data/store.json';
++    protected $description = 'Ekspor data toko ke database/seeders/data/*.json';
+ 
+     /** Urutan penting: tabel induk dulu, baru tabel relasi. */
+     public const TABLES = [
+-        'categories', 'tags', 'operating_systems', 'games',
++        'roles', 'categories', 'tags', 'operating_systems', 'games',
+         'game_category', 'game_tag', 'game_os', 'game_images',
+     ];
+ 
+     public function handle(): int
+     {
+-        $data = [];
++        $store = [];
+         foreach (self::TABLES as $table) {
+-            $data[$table] = DB::table($table)->get()->map(fn ($row) => (array) $row)->all();
+-            $this->line(sprintf('%-18s %d baris', $table, count($data[$table])));
++            $store[$table] = $this->rows(DB::table($table), $table);
+         }
++        $this->write('store.json', $store);
+ 
++        if ($this->option('demo')) {
++            $this->write('demo.json', $this->demoData());
++        }
++
++        return self::SUCCESS;
++    }
++
++    /**
++     * Data contoh hanya mengambil user dengan email berdomain demo (bawaan mail.com), lalu pesanan,
++     * ulasan, dll. milik user itu saja. Akun asli (gmail, dll.) tidak ikut terbawa ke repo.
++     */
++    private function demoData(): array
++    {
++        $domain = ltrim((string) $this->option('demo-domain'), '@');
++
++        $users = fn () => DB::table('users')->where('email', 'like', '%@'.$domain)->select('user_id');
++        $orders = fn () => DB::table('orders')->whereIn('user_id', $users())->select('order_id');
++
++        $data = [
++            'users' => $this->rows(DB::table('users')->whereIn('user_id', $users()), 'users'),
++            'orders' => $this->rows(DB::table('orders')->whereIn('user_id', $users()), 'orders'),
++            'order_items' => $this->rows(DB::table('order_items')->whereIn('order_id', $orders()), 'order_items'),
++            'reviews' => $this->rows(DB::table('reviews')->whereIn('user_id', $users()), 'reviews'),
++            'wishlists' => $this->rows(DB::table('wishlists')->whereIn('user_id', $users()), 'wishlists'),
++            'carts' => $this->rows(DB::table('carts')->whereIn('user_id', $users()), 'carts'),
++        ];
++
++        // Tabel libraries baru ada di versi terbaru; dilewati bila database ini belum memilikinya.
++        if (Schema::hasTable('libraries')) {
++            $data['libraries'] = $this->rows(DB::table('libraries')->whereIn('user_id', $users()), 'libraries');
++        }
++
++        return $data;
++    }
++
++    /** Diurutkan menurut kolom pertama (kunci utama) supaya hasil export stabil dan rapi di git diff. */
++    private function rows($query, string $table): array
++    {
++        $rows = $query->orderBy(Schema::getColumnListing($table)[0])->get()->map(fn ($row) => (array) $row)->all();
++        $this->line(sprintf('%-18s %d baris', $table, count($rows)));
++
++        return $rows;
++    }
++
++    private function write(string $file, array $data): void
++    {
+         File::ensureDirectoryExists(database_path('seeders/data'));
+         File::put(
+-            database_path('seeders/data/store.json'),
++            database_path("seeders/data/{$file}"),
+             json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)
+         );
+ 
+-        $this->info('Tersimpan di database/seeders/data/store.json');
+-
+-        return self::SUCCESS;
++        $this->info("Tersimpan di database/seeders/data/{$file}");
+     }
+ }
+diff -ruN -x '*.json' a/app/Http/Controllers/AccountController.php b/app/Http/Controllers/AccountController.php
+--- a/app/Http/Controllers/AccountController.php	2026-11-30 18:45:44.000000000 +0000
++++ b/app/Http/Controllers/AccountController.php	2026-12-01 12:45:19.681407344 +0000
+@@ -20,12 +20,12 @@
+             'current_password' => ['required', 'current_password'],
+             'password' => ['required', 'confirmed', Password::min(8), 'different:current_password'],
+         ], [
+-            'current_password.current_password' => 'Sandi saat ini salah.',
+-            'password.different' => 'Sandi baru harus berbeda dari sandi saat ini.',
++            'current_password.current_password' => 'The current password is incorrect.',
++            'password.different' => 'The new password must be different from the current password.',
+         ]);
+ 
+         auth()->user()->update(['password' => $data['password']]); // di-hash otomatis oleh cast 'hashed'
+ 
+-        return redirect()->route('account')->with('status', 'Sandi berhasil diganti.');
++        return redirect()->route('account')->with('status', 'Password changed successfully.');
+     }
+ }
+diff -ruN -x '*.json' a/app/Http/Controllers/AuthController.php b/app/Http/Controllers/AuthController.php
+--- a/app/Http/Controllers/AuthController.php	2026-11-30 18:45:44.000000000 +0000
++++ b/app/Http/Controllers/AuthController.php	2026-12-01 12:45:19.681230819 +0000
+@@ -40,7 +40,7 @@
+ 
+                 if ($role_id == 1) {
+                     return back()->withErrors([
+-                        'login' => 'Email/username atau password salah',
++                        'login' => 'Incorrect email/username or password',
+                     ])->onlyInput('login');
+                 }
+             }
+@@ -60,7 +60,7 @@
+         }
+ 
+         // jika Auth::attempt gagal (email / password salah)
+-        return back()->withErrors(['login' => 'Email/username atau password salah'])->onlyInput('login');
++        return back()->withErrors(['login' => 'Incorrect email/username or password'])->onlyInput('login');
+     }
+ 
+     public function showRegister()
+@@ -86,7 +86,7 @@
+         Auth::login($user);
+         $request->session()->regenerate();
+ 
+-        return redirect()->route('home')->with('status', 'Akun berhasil dibuat. Selamat datang!');
++        return redirect()->route('home')->with('status', 'Account created successfully. Welcome!');
+     }
+ 
+     public function logout(Request $request)
+diff -ruN -x '*.json' a/app/Http/Controllers/CartController.php b/app/Http/Controllers/CartController.php
+--- a/app/Http/Controllers/CartController.php	2026-11-30 18:45:44.000000000 +0000
++++ b/app/Http/Controllers/CartController.php	2026-12-01 12:45:19.681155016 +0000
+@@ -24,19 +24,26 @@
+         $user = auth()->user();
+ 
+         if (GameController::userOwns($user->user_id, $data['game_id'])) {
+-            return back()->with('status', 'Kamu sudah memiliki game ini.');
++            return back()->with('status', 'You already own this game.');
+         }
+ 
+         Cart::firstOrCreate(['user_id' => $user->user_id, 'game_id' => $data['game_id']]);
+ 
+-        return back()->with('status', 'Ditambahkan ke keranjang.');
++        return back()->with('status', 'Added to cart.');
+     }
+ 
+     public function destroy(Game $game)
+     {
+         auth()->user()->cart()->where('game_id', $game->game_id)->delete();
+ 
+-        return back()->with('status', 'Dihapus dari keranjang.');
++        return back()->with('status', 'Removed from cart.');
++    }
++
++    public function clear()
++    {
++        auth()->user()->cart()->delete();
++
++        return back()->with('status', 'Cart cleared.');
+     }
+ 
+     /** Total rupiah. Bila nanti ada discount_percent, hitung di sini. */
+diff -ruN -x '*.json' a/app/Http/Controllers/CheckoutController.php b/app/Http/Controllers/CheckoutController.php
+--- a/app/Http/Controllers/CheckoutController.php	2026-11-30 18:45:44.000000000 +0000
++++ b/app/Http/Controllers/CheckoutController.php	2026-12-01 12:45:19.681332847 +0000
+@@ -16,7 +16,7 @@
+ {
+     private const METHODS = [
+         'qris' => 'QRIS', 'dana' => 'Dana', 'ovo' => 'OVO', 'gopay' => 'GoPay',
+-        'bank_transfer' => 'Transfer Bank (Virtual Account)', 'card' => 'Visa / MasterCard',
++        'bank_transfer' => 'Bank Transfer (Virtual Account)', 'card' => 'Visa / MasterCard',
+     ];
+ 
+     public function payment()
+@@ -51,7 +51,7 @@
+         $items = $user->cart()->with('game')->get();
+ 
+         if ($items->isEmpty()) {
+-            return redirect()->route('cart')->with('status', 'Keranjang kosong.');
++            return redirect()->route('cart')->with('status', 'Your cart is empty.');
+         }
+ 
+         $order = DB::transaction(function () use ($user, $items, $data) {
+diff -ruN -x '*.json' a/app/Http/Controllers/GameController.php b/app/Http/Controllers/GameController.php
+--- a/app/Http/Controllers/GameController.php	2026-11-30 18:45:44.000000000 +0000
++++ b/app/Http/Controllers/GameController.php	2026-12-01 12:45:19.681075918 +0000
+@@ -37,7 +37,7 @@
+ 
+         return view('games.show', [
+             'game' => $game,
+-            'reviews' => $game->reviews()->with('user')->latest()->paginate(5, ['*'], 'ulasan')->fragment('ulasan'),
++            'reviews' => $game->reviews()->with('user')->latest()->paginate(5, ['*'], 'reviews')->fragment('reviews'),
+             'ratingBreakdown' => $ratingBreakdown,
+             'reviewAccess' => $reviewAccess,
+             'owned' => $owned,
+diff -ruN -x '*.json' a/app/Http/Controllers/HomeController.php b/app/Http/Controllers/HomeController.php
+--- a/app/Http/Controllers/HomeController.php	2026-11-30 18:45:44.000000000 +0000
++++ b/app/Http/Controllers/HomeController.php	2026-12-01 12:45:19.681497700 +0000
+@@ -87,9 +87,9 @@
+             'tagBlocks' => $tagBlocks,
+             'newReleases' => $newReleases,
+             'tabs' => [
+-                'newest' => ['label' => 'Rilisan terbaru', 'games' => static::storeGames()->where('release_date', '<=', now())->latest('release_date')->take(8)->get()],
+-                'bestsellers' => ['label' => 'Terlaris', 'games' => $bestsellers],
+-                'upcoming' => ['label' => 'Populer dan mendatang', 'games' => $upcoming],
++                'newest' => ['label' => 'New releases', 'games' => static::storeGames()->where('release_date', '<=', now())->latest('release_date')->take(8)->get()],
++                'bestsellers' => ['label' => 'Best sellers', 'games' => $bestsellers],
++                'upcoming' => ['label' => 'Popular and upcoming', 'games' => $upcoming],
+             ],
+             'underPrice' => $underPrice,
+         ]);
+diff -ruN -x '*.json' a/app/Http/Controllers/ProfileController.php b/app/Http/Controllers/ProfileController.php
+--- a/app/Http/Controllers/ProfileController.php	2026-11-30 18:45:44.000000000 +0000
++++ b/app/Http/Controllers/ProfileController.php	2026-12-01 12:45:19.681582276 +0000
+@@ -49,6 +49,6 @@
+         unset($data['avatar']);
+         $user->update($data);
+ 
+-        return redirect()->route('profile')->with('status', 'Profil diperbarui.');
++        return redirect()->route('profile')->with('status', 'Profile updated.');
+     }
+ }
+diff -ruN -x '*.json' a/app/Http/Controllers/ReviewController.php b/app/Http/Controllers/ReviewController.php
+--- a/app/Http/Controllers/ReviewController.php	2026-11-30 18:45:44.000000000 +0000
++++ b/app/Http/Controllers/ReviewController.php	2026-12-01 12:45:19.680914072 +0000
+@@ -17,10 +17,10 @@
+         $user = auth()->user();
+ 
+         // Aturan ada di backend: hanya pembeli (order paid), satu ulasan per game
+-        abort_unless(GameController::userOwns($user->user_id, $data['game_id']), 403, 'Beli game ini dulu untuk menulis ulasan.');
++        abort_unless(GameController::userOwns($user->user_id, $data['game_id']), 403, 'Buy this game first to write a review.');
+ 
+         if (Review::where('user_id', $user->user_id)->where('game_id', $data['game_id'])->exists()) {
+-            return back()->with('status', 'Kamu sudah menulis ulasan untuk game ini.');
++            return back()->with('status', 'You have already reviewed this game.');
+         }
+ 
+         Review::create([
+@@ -30,13 +30,13 @@
+             'body' => $data['body'] ?? null,
+         ]);
+ 
+-        return back()->with('status', 'Terima kasih, ulasanmu tersimpan.');
++        return back()->with('status', 'Thanks, your review has been saved.');
+     }
+ 
+     /** Ubah ulasan. Hanya pemilik ulasan. */
+     public function update(Request $request, Review $review)
+     {
+-        abort_unless($review->user_id === auth()->user()->user_id, 403, 'Kamu hanya bisa mengubah ulasanmu sendiri.');
++        abort_unless($review->user_id === auth()->user()->user_id, 403, 'You can only edit your own review.');
+ 
+         $data = $request->validate([
+             'star' => ['required', 'integer', 'between:1,5'],
+@@ -48,18 +48,18 @@
+             'body' => $data['body'] ?? null,
+         ]);
+ 
+-        return redirect()->to(route('games.show', $review->game_id).'#ulasan')->with('status', 'Ulasanmu diperbarui.');
++        return redirect()->to(route('games.show', $review->game_id).'#reviews')->with('status', 'Your review has been updated.');
+     }
+ 
+     /** Hapus ulasan. Pemilik ulasan, atau admin (role_id 1). */
+     public function destroy(Review $review)
+     {
+         $user = auth()->user();
+-        abort_unless($review->user_id === $user->user_id || $user->role_id === 1, 403, 'Kamu tidak boleh menghapus ulasan ini.');
++        abort_unless($review->user_id === $user->user_id || $user->role_id === 1, 403, 'You are not allowed to delete this review.');
+ 
+         $gameId = $review->game_id;
+         $review->delete();
+ 
+-        return redirect()->to(route('games.show', $gameId).'#ulasan')->with('status', 'Ulasan dihapus.');
++        return redirect()->to(route('games.show', $gameId).'#reviews')->with('status', 'Review deleted.');
+     }
+ }
+diff -ruN -x '*.json' a/app/Http/Controllers/WishlistController.php b/app/Http/Controllers/WishlistController.php
+--- a/app/Http/Controllers/WishlistController.php	2026-11-30 18:45:44.000000000 +0000
++++ b/app/Http/Controllers/WishlistController.php	2026-12-01 12:45:19.680984433 +0000
+@@ -24,13 +24,13 @@
+ 
+         Wishlist::firstOrCreate(['user_id' => auth()->user()->user_id, 'game_id' => $data['game_id']]);
+ 
+-        return back()->with('status', 'Ditambahkan ke wishlist.');
++        return back()->with('status', 'Added to wishlist.');
+     }
+ 
+     public function destroy(Game $game)
+     {
+         auth()->user()->wishlist()->where('game_id', $game->game_id)->delete();
+ 
+-        return back()->with('status', 'Dihapus dari wishlist.');
++        return back()->with('status', 'Removed from wishlist.');
+     }
+ }
+diff -ruN -x '*.json' a/app/Providers/AppServiceProvider.php b/app/Providers/AppServiceProvider.php
+--- a/app/Providers/AppServiceProvider.php	2026-11-30 18:45:44.000000000 +0000
++++ b/app/Providers/AppServiceProvider.php	2026-11-30 22:45:37.000000000 +0000
+@@ -5,6 +5,7 @@
+ use Illuminate\Database\Eloquent\Model;
+ use App\Models\Category;
+ use App\Support\HeaderNotices;
++use App\Support\NavMenu;
+ use Illuminate\Support\Facades\View;
+ use Illuminate\Support\ServiceProvider;
+ 
+@@ -34,6 +35,7 @@
+                     'cartCount' => auth()->check() ? auth()->user()->cart()->count() : 0,
+                     'navCategories' => Category::orderBy('category_name')->get(),
+                     'headerNotices' => HeaderNotices::get(),
++                    'navMenu' => NavMenu::get(),
+                 ]);
+             }
+ 
+diff -ruN -x '*.json' a/app/Support/HeaderNotices.php b/app/Support/HeaderNotices.php
+--- a/app/Support/HeaderNotices.php	2026-11-30 18:45:44.000000000 +0000
++++ b/app/Support/HeaderNotices.php	2026-12-01 12:45:19.683963655 +0000
+@@ -12,7 +12,7 @@
+  * Dua jenis: game yang banyak dimiliki orang, dan game yang segera rilis.
+  *
+  * Bentuk tiap item (dibaca view lewat $headerNotices):
+- *   ['label' => 'Populer', 'tone' => 'green', 'text' => '12 orang sudah memiliki Game 1', 'href' => url]
++ *   ['label' => 'Popular', 'tone' => 'green', 'text' => '12 orang sudah memiliki Game 1', 'href' => url]
+  */
+ class HeaderNotices
+ {
+@@ -59,9 +59,9 @@
+             }
+ 
+             $notices[] = [
+-                'label' => 'Populer',
++                'label' => 'Popular',
+                 'tone' => 'green',
+-                'text' => number_format($row->buyers, 0, ',', '.').' orang sudah memiliki '.$game->game_title,
++                'text' => number_format($row->buyers).' '.($row->buyers == 1 ? 'person owns ' : 'people own ').$game->game_title,
+                 'game_id' => $game->game_id,
+             ];
+         }
+@@ -81,12 +81,12 @@
+             ->get()
+             ->map(function (Game $game) use ($today) {
+                 $days = (int) abs($today->diffInDays($game->release_date->startOfDay()));
+-                $when = $days <= 1 ? 'besok' : "dalam {$days} hari";
++                $when = $days <= 1 ? 'tomorrow' : "in {$days} days";
+ 
+                 return [
+-                    'label' => 'Segera',
++                    'label' => 'Soon',
+                     'tone' => 'accent',
+-                    'text' => "{$game->game_title} rilis {$when} ({$game->release_date->format('d/m/Y')})",
++                    'text' => "{$game->game_title} releases {$when} ({$game->release_date->format('d M Y')})",
+                     'game_id' => $game->game_id,
+                 ];
+             })
+diff -ruN -x '*.json' a/app/Support/NavMenu.php b/app/Support/NavMenu.php
+--- a/app/Support/NavMenu.php	1970-01-01 00:00:00.000000000 +0000
++++ b/app/Support/NavMenu.php	2026-11-30 22:45:37.000000000 +0000
+@@ -0,0 +1,94 @@
++<?php
++
++namespace App\Support;
++
++use App\Models\Category;
++use App\Models\Game;
++use App\Models\Tag;
++use Illuminate\Support\Facades\Cache;
++
++/**
++ * Isi panel dropdown lebar di header (Telusuri, Rekomendasi, Kategori).
++ * Dibaca view lewat $navMenu:
++ *   'newest'     => 4 game rilis terbaru       (objek: game_id, game_title, game_price, cover_image_path)
++ *   'popular'    => 4 game terlaris/terpopuler (bentuk sama)
++ *   'categories' => 6 kategori teratas         (objek: category_id, category_name, cover_image_path)
++ *   'tags'       => 12 tag teratas             (objek: tag_id, tag_name)
++ *
++ * Hanya kolom yang perlu yang disimpan di cache, dihitung ulang tiap 10 menit (bukan di setiap halaman).
++ */
++class NavMenu
++{
++    private const CACHE_KEY = 'nav_menu';
++    private const CACHE_SECONDS = 600;
++
++    public static function get(): array
++    {
++        $raw = Cache::remember(self::CACHE_KEY, self::CACHE_SECONDS, fn () => self::build());
++
++        return array_map(fn (array $rows) => array_map(fn (array $row) => (object) $row, $rows), $raw);
++    }
++
++    private static function build(): array
++    {
++        return [
++            'newest' => self::newest(),
++            'popular' => self::popular(),
++            'categories' => self::categories(),
++            'tags' => self::tags(),
++        ];
++    }
++
++    private const GAME_FIELDS = ['game_id', 'game_title', 'game_price', 'cover_image_path'];
++
++    private static function newest(): array
++    {
++        return Game::active()
++            ->where('release_date', '<=', now())
++            ->latest('release_date')
++            ->take(4)->get()
++            ->map(fn (Game $g) => $g->only(self::GAME_FIELDS))->all();
++    }
++
++    /** Paling banyak dibeli (pesanan paid), lalu paling banyak diulas. */
++    private static function popular(): array
++    {
++        return Game::active()
++            ->withCount(['orderItems as sold_count' => fn ($q) => $q->whereHas('order', fn ($o) => $o->where('status', 'paid'))])
++            ->withCount('reviews')
++            ->orderByDesc('sold_count')->orderByDesc('reviews_count')
++            ->take(4)->get()
++            ->map(fn (Game $g) => $g->only(self::GAME_FIELDS))->all();
++    }
++
++    /** Kategori dengan game aktif terbanyak. Gambar kartu = cover game terbaru di kategori itu. */
++    private static function categories(): array
++    {
++        return Category::query()
++            ->withCount(['games' => fn ($q) => $q->active()])
++            ->orderByDesc('games_count')
++            ->take(6)->get()
++            ->filter(fn (Category $c) => $c->games_count > 0)
++            ->map(fn (Category $c) => [
++                'category_id' => $c->category_id,
++                'category_name' => $c->category_name,
++                'cover_image_path' => Game::active()
++                    ->whereNotNull('cover_image_path')
++                    ->whereHas('categories', fn ($q) => $q->where('categories.category_id', $c->category_id))
++                    ->latest('release_date')
++                    ->value('cover_image_path'),
++            ])
++            ->values()->all();
++    }
++
++    private static function tags(): array
++    {
++        return Tag::query()
++            ->withCount(['games' => fn ($q) => $q->active()])
++            ->orderByDesc('games_count')
++            ->take(12)->get()
++            ->filter(fn (Tag $t) => $t->games_count > 0)
++            ->map(fn (Tag $t) => ['tag_id' => $t->tag_id, 'tag_name' => $t->tag_name])
++            ->values()->all();
++    }
++}
+diff -ruN -x '*.json' a/app/Support/SystemRequirements.php b/app/Support/SystemRequirements.php
+--- a/app/Support/SystemRequirements.php	1970-01-01 00:00:00.000000000 +0000
++++ b/app/Support/SystemRequirements.php	2026-11-30 22:45:37.000000000 +0000
+@@ -0,0 +1,70 @@
++<?php
++
++namespace App\Support;
++
++/**
++ * Memecah teks games.system_requirements menjadi baris "label: nilai" untuk kolom
++ * Minimum dan Direkomendasikan. Kolom di database tetap satu teks bebas.
++ *
++ * Format yang dikenali (huruf besar kecil bebas):
++ *
++ *   Minimum:
++ *   OS: Win10 64-bit
++ *   RAM: 8 GB
++ *   Recommended:
++ *   OS: Win10 64-bit
++ *   RAM: 16 GB
++ *
++ * Penanda kolom: Minimum, Minimal, Recommended, Rekomendasi, Direkomendasikan.
++ * Baris tanpa titik dua disambung ke nilai baris sebelumnya.
++ * Tanpa penanda, semua baris masuk satu kolom ('split' => false).
++ */
++class SystemRequirements
++{
++    private const RECOMMENDED = ['recommended', 'rekomendasi', 'direkomendasikan'];
++
++    /**
++     * @return array{minimum: list<array{label: string, value: string}>, recommended: list<array{label: string, value: string}>, split: bool}
++     */
++    public static function parse(?string $text): array
++    {
++        $columns = ['minimum' => [], 'recommended' => []];
++        $hasHeader = false;
++        $current = 'minimum';
++        $last = null; // indeks baris terakhir di kolom aktif, untuk nilai yang turun baris
++
++        $header = '/^(minimum|minimal|recommended|rekomendasi|direkomendasikan)\s*(?::\s*(.*))?$/iu';
++
++        foreach (preg_split('/\R/u', trim((string) $text)) as $line) {
++            $line = trim($line);
++            if ($line === '') {
++                continue;
++            }
++
++            if (preg_match($header, $line, $m)) {
++                $hasHeader = true;
++                $current = in_array(mb_strtolower($m[1]), self::RECOMMENDED, true) ? 'recommended' : 'minimum';
++                $last = null;
++                $line = trim($m[2] ?? '');
++                if ($line === '') {
++                    continue;
++                }
++            }
++
++            if (preg_match('/^([^:]{1,40}):\s*(.*)$/u', $line, $m)) {
++                $columns[$current][] = ['label' => trim($m[1]), 'value' => trim($m[2])];
++                $last = count($columns[$current]) - 1;
++            } elseif ($last !== null) {
++                $columns[$current][$last]['value'] = trim($columns[$current][$last]['value'].' '.$line);
++            } else {
++                $columns[$current][] = ['label' => '', 'value' => $line];
++            }
++        }
++
++        return [
++            'minimum' => $columns['minimum'],
++            'recommended' => $columns['recommended'],
++            'split' => $hasHeader && $columns['recommended'] !== [],
++        ];
++    }
++}
+diff -ruN -x '*.json' a/routes/preview-data.php b/routes/preview-data.php
+--- a/routes/preview-data.php	2026-11-30 18:45:44.000000000 +0000
++++ b/routes/preview-data.php	2026-12-01 12:45:50.571433914 +0000
+@@ -10,14 +10,14 @@
+ if (! function_exists('pv_game')) {
+     function pv_game(int $i): object
+     {
+-        $category = fn (int $n) => (object) ['category_id' => $n, 'category_name' => 'Kategori '.$n];
++        $category = fn (int $n) => (object) ['category_id' => $n, 'category_name' => 'Category '.$n];
+ 
+         return (object) [
+             'game_id' => $i,
+             'game_title' => 'Game '.$i,
+             'game_price' => $i % 5 === 0 ? 0 : (($i % 9) + 2) * 45000 + 4999,
+             'discount_percent' => $i % 3 === 0 ? 20 + ($i % 4) * 10 : null,
+-            'game_desc' => 'Deskripsi placeholder untuk Game '.$i.'. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
++            'game_desc' => 'Placeholder description for Game '.$i.'. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+             'cover_image_path' => null,
+             'release_date' => Carbon::now()->subDays($i * 3)->toDateString(),
+             'system_requirements' => "OS: -\nRAM: -\nGPU: -\nPenyimpanan: -",
+@@ -39,7 +39,7 @@
+ 
+     function pv_categories()
+     {
+-        return collect(range(1, 6))->map(fn ($n) => (object) ['category_id' => $n, 'category_name' => 'Kategori '.$n]);
++        return collect(range(1, 6))->map(fn ($n) => (object) ['category_id' => $n, 'category_name' => 'Category '.$n]);
+     }
+ 
+     function pv_os()
+@@ -55,9 +55,9 @@
+ 
+         $stars = [5, 4, 5, 3, 4, 5, 2, 4];
+         $bodies = [
+-            'Ulasan singkat.',
+-            'Ulasan placeholder dengan isi yang lebih panjang, supaya tampilan teks yang membungkus ke beberapa baris bisa dicek.',
+-            'Ulasan placeholder. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.',
++            'Short review.',
++            'Placeholder review with longer content, so text that wraps across several lines can be checked.',
++            'Placeholder review. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.',
+         ];
+ 
+         return collect(range(1, $count))->map(fn ($k) => (object) [
+diff -ruN -x '*.json' a/routes/preview.php b/routes/preview.php
+--- a/routes/preview.php	2026-11-30 18:45:44.000000000 +0000
++++ b/routes/preview.php	2026-12-01 12:45:50.571943936 +0000
+@@ -17,12 +17,18 @@
+ View::share([
+     'cartCount' => 2,
+     'headerNotices' => [
+-        ['label' => 'Populer', 'tone' => 'green', 'text' => '128 orang sudah memiliki Game 1', 'href' => '/game/1'],
+-        ['label' => 'Segera', 'tone' => 'accent', 'text' => 'Game 7 rilis dalam 5 hari (30/11/2026)', 'href' => '/game/7'],
+-        ['label' => 'Populer', 'tone' => 'green', 'text' => '86 orang sudah memiliki Game 3', 'href' => '/game/3'],
+-        ['label' => 'Segera', 'tone' => 'accent', 'text' => 'Game 8 rilis besok (26/11/2026)', 'href' => '/game/8'],
++        ['label' => 'Popular', 'tone' => 'green', 'text' => '128 people own Game 1', 'href' => '/game/1'],
++        ['label' => 'Soon', 'tone' => 'accent', 'text' => 'Game 7 releases in 5 days (30 Nov 2026)', 'href' => '/game/7'],
++        ['label' => 'Popular', 'tone' => 'green', 'text' => '86 people own Game 3', 'href' => '/game/3'],
++        ['label' => 'Soon', 'tone' => 'accent', 'text' => 'Game 8 releases tomorrow (26 Nov 2026)', 'href' => '/game/8'],
+     ],
+     'navCategories' => pv_categories(),
++    'navMenu' => [
++        'newest' => pv_games(1, 4)->all(),
++        'popular' => pv_games(5, 4)->all(),
++        'categories' => pv_categories()->all(),
++        'tags' => collect(range(1, 8))->map(fn ($n) => (object) ['tag_id' => $n, 'tag_name' => 'Tag '.$n])->all(),
++    ],
+ ]);
+ 
+ $paymentMethods = [
+@@ -30,7 +36,7 @@
+     'dana' => 'Dana',
+     'ovo' => 'OVO',
+     'gopay' => 'GoPay',
+-    'bank_transfer' => 'Transfer Bank (Virtual Account)',
++    'bank_transfer' => 'Bank Transfer (Virtual Account)',
+     'card' => 'Visa / MasterCard',
+ ];
+ 
+@@ -42,25 +48,25 @@
+     'becauseOf' => pv_game(2),
+     'becauseOfGames' => pv_games(7, 4),
+     'tagBlocks' => collect([
+-        (object) ['id' => 1, 'name' => 'Kategori 1', 'games' => pv_games(1, 4)],
+-        (object) ['id' => 2, 'name' => 'Kategori 2', 'games' => pv_games(5, 4)],
++        (object) ['id' => 1, 'name' => 'Category 1', 'games' => pv_games(1, 4)],
++        (object) ['id' => 2, 'name' => 'Category 2', 'games' => pv_games(5, 4)],
+     ]),
+     'newReleases' => pv_games(3, 4),
+     'tabs' => [
+-        'newest' => ['label' => 'Rilisan terbaru', 'games' => pv_games(1, 8)],
+-        'bestsellers' => ['label' => 'Terlaris', 'games' => pv_games(4, 8)],
+-        'upcoming' => ['label' => 'Populer dan mendatang', 'games' => pv_games(8, 8)],
++        'newest' => ['label' => 'New releases', 'games' => pv_games(1, 8)],
++        'bestsellers' => ['label' => 'Best sellers', 'games' => pv_games(4, 8)],
++        'upcoming' => ['label' => 'Popular and upcoming', 'games' => pv_games(8, 8)],
+     ],
+     'underPrice' => pv_games(4, 5),
+ ]))->name('home');
+ 
+-Route::get('/masuk', fn () => view('auth.login'))->name('login');
+-Route::get('/daftar', fn () => view('auth.register'))->name('register');
+-Route::get('/koleksi', fn () => view('collection.index', ['library' => pv_games(1, 6)]))->name('collection');
+-Route::get('/tentang', fn () => view('about.index'))->name('about');
++Route::get('/login', fn () => view('auth.login'))->name('login');
++Route::get('/register', fn () => view('auth.register'))->name('register');
++Route::get('/collection', fn () => view('collection.index', ['library' => pv_games(1, 6)]))->name('collection');
++Route::get('/about', fn () => view('about.index'))->name('about');
+ 
+-Route::get('/cari', fn () => view('search.index', [
+-    'games' => new LengthAwarePaginator(pv_games(1, 9), 27, 9, 1, ['path' => url('/cari')]),
++Route::get('/search', fn () => view('search.index', [
++    'games' => new LengthAwarePaginator(pv_games(1, 9), 27, 9, 1, ['path' => url('/search')]),
+     'query' => request('q'),
+     'filters' => request()->only(['q', 'category', 'os', 'max_price', 'sort']),
+     'categories' => pv_categories(),
+@@ -72,7 +78,7 @@
+     // Untuk melihat tampilan berisi: /game/1?contoh_ulasan=25
+     // Untuk melihat status penulis ulasan: ?akses=guest | must_buy | allowed | reviewed
+     $all = pv_reviews(max(0, (int) request('contoh_ulasan', 0)));
+-    $page = max(1, (int) request('ulasan', 1));
++    $page = max(1, (int) request('reviews', 1));
+ 
+     $game = pv_game((int) $id);
+     $game->reviews_count = $all->count();
+@@ -80,11 +86,11 @@
+ 
+     return view('games.show', [
+         'game' => $game,
+-        // Bentuk yang sama dengan hasil ->paginate(5, ['*'], 'ulasan') dari controller.
++        // Bentuk yang sama dengan hasil ->paginate(5, ['*'], 'reviews') dari controller.
+         'reviews' => (new LengthAwarePaginator($all->forPage($page, 5)->values(), $all->count(), 5, $page, [
+             'path' => url()->current(),
+-            'pageName' => 'ulasan',
+-        ]))->fragment('ulasan'),
++            'pageName' => 'reviews',
++        ]))->fragment('reviews'),
+         'ratingBreakdown' => collect([5, 4, 3, 2, 1])->mapWithKeys(fn ($s) => [$s => $all->where('star', $s)->count()])->all(),
+         'reviewAccess' => request('akses', 'must_buy'),
+         'owned' => false,
+@@ -94,19 +100,19 @@
+     ]);
+ })->name('games.show');
+ 
+-Route::get('/keranjang', fn () => view('cart.index', [
++Route::get('/cart', fn () => view('cart.index', [
+     'items' => pv_cart_items(),
+     'total' => 970000,
+ ]))->name('cart');
+ 
+ Route::get('/wishlist', fn () => view('wishlist.index', ['wishlist' => pv_games(3, 4)]))->name('wishlist');
+ 
+-Route::get('/checkout/pembayaran', fn () => view('checkout.payment', [
++Route::get('/checkout/payment', fn () => view('checkout.payment', [
+     'paymentMethods' => $paymentMethods,
+     'buyer' => (object) ['name' => 'Username', 'email' => 'email@contoh.com'],
+ ]))->name('checkout.payment');
+ 
+-Route::get('/checkout/tinjau', function () use ($paymentMethods) {
++Route::get('/checkout/review', function () use ($paymentMethods) {
+     $code = array_key_exists(request('payment_method'), $paymentMethods) ? request('payment_method') : 'qris';
+ 
+     return view('checkout.review', [
+@@ -120,24 +126,24 @@
+     'order' => (object) ['order_id' => 1001, 'status' => request('status', 'pending'), 'total_amount' => 970000, 'payment_method' => 'QRIS'],
+ ]))->name('checkout.status');
+ 
+-Route::get('/profil', fn () => view('profile.show', [
++Route::get('/profile', fn () => view('profile.show', [
+     'user' => pv_user(),
+     'library' => pv_games(1, 4),
+     'orders' => pv_orders(),
+ ]))->name('profile');
+ 
+-Route::get('/profil/ubah', fn () => view('profile.edit', ['user' => pv_user()]))->name('profile.edit');
++Route::get('/profile/edit', fn () => view('profile.edit', ['user' => pv_user()]))->name('profile.edit');
+ 
+ // ---------- Aksi (POST/PUT/DELETE): hanya menjawab kembali, backend yang mengisi ----------
+-$stub = fn () => back()->with('status', 'Ini route sementara untuk preview.');
++$stub = fn () => back()->with('status', 'This is a temporary route for preview.');
+ 
+-Route::post('/masuk', $stub)->name('login.store');
+-Route::post('/daftar', $stub)->name('register.store');
+-Route::post('/keluar', $stub)->name('logout');
+-Route::post('/keranjang', $stub)->name('cart.store');
+-Route::delete('/keranjang/{game}', $stub)->name('cart.destroy');
++Route::post('/login', $stub)->name('login.store');
++Route::post('/register', $stub)->name('register.store');
++Route::post('/logout', $stub)->name('logout');
++Route::post('/cart', $stub)->name('cart.store');
++Route::delete('/cart/{game}', $stub)->name('cart.destroy');
+ Route::post('/wishlist', $stub)->name('wishlist.store');
+ Route::delete('/wishlist/{game}', $stub)->name('wishlist.destroy');
+ Route::post('/checkout', fn () => redirect()->route('checkout.status'))->name('checkout.store');
+-Route::post('/ulasan', $stub)->name('reviews.store');
+-Route::put('/profil', $stub)->name('profile.update');
++Route::post('/reviews', $stub)->name('reviews.store');
++Route::put('/profile', $stub)->name('profile.update');
+diff -ruN -x '*.json' a/routes/web.php b/routes/web.php
+--- a/routes/web.php	2026-11-30 18:45:44.000000000 +0000
++++ b/routes/web.php	2026-12-01 12:45:19.681924461 +0000
+@@ -21,48 +21,49 @@
+ 
+ // ---------- Publik ----------
+ Route::get('/', [HomeController::class, 'index'])->name('home');
+-Route::get('/cari', [SearchController::class, 'index'])->name('search');
++Route::get('/search', [SearchController::class, 'index'])->name('search');
+ Route::get('/game/{id}', [GameController::class, 'show'])->name('games.show');
+-Route::get('/tentang', [PageController::class, 'about'])->name('about');
++Route::get('/about', [PageController::class, 'about'])->name('about');
+ 
+ // ---------- Tamu (belum login) ----------
+ Route::middleware('guest')->group(function () {
+-    Route::get('/masuk', [AuthController::class, 'showLogin'])->name('login');
+-    Route::post('/masuk', [AuthController::class, 'login'])->name('login.store');
+-    Route::get('/daftar', [AuthController::class, 'showRegister'])->name('register');
+-    Route::post('/daftar', [AuthController::class, 'register'])->name('register.store');
++    Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
++    Route::post('/login', [AuthController::class, 'login'])->name('login.store');
++    Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
++    Route::post('/register', [AuthController::class, 'register'])->name('register.store');
+ });
+ 
+ // ---------- Harus login ----------
+ Route::middleware('auth')->group(function () {
+-    Route::post('/keluar', [AuthController::class, 'logout'])->name('logout');
++    Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+ 
+-    Route::get('/keranjang', [CartController::class, 'index'])->name('cart');
+-    Route::post('/keranjang', [CartController::class, 'store'])->name('cart.store');
+-    Route::delete('/keranjang/{game}', [CartController::class, 'destroy'])->name('cart.destroy');
++    Route::get('/cart', [CartController::class, 'index'])->name('cart');
++    Route::post('/cart', [CartController::class, 'store'])->name('cart.store');
++    Route::delete('/cart', [CartController::class, 'clear'])->name('cart.clear');
++    Route::delete('/cart/{game}', [CartController::class, 'destroy'])->name('cart.destroy');
+ 
+     Route::get('/wishlist', [WishlistController::class, 'index'])->name('wishlist');
+     Route::post('/wishlist', [WishlistController::class, 'store'])->name('wishlist.store');
+     Route::delete('/wishlist/{game}', [WishlistController::class, 'destroy'])->name('wishlist.destroy');
+ 
+-    Route::get('/koleksi', [LibraryController::class, 'index'])->name('collection');
++    Route::get('/collection', [LibraryController::class, 'index'])->name('collection');
+ 
+-    Route::post('/ulasan', [ReviewController::class, 'store'])->name('reviews.store');
+-    Route::put('/ulasan/{review}', [ReviewController::class, 'update'])->name('reviews.update');
+-    Route::delete('/ulasan/{review}', [ReviewController::class, 'destroy'])->name('reviews.destroy');
+-
+-    Route::get('/profil', [ProfileController::class, 'show'])->name('profile');
+-    Route::get('/profil/ubah', [ProfileController::class, 'edit'])->name('profile.edit');
+-    Route::put('/profil', [ProfileController::class, 'update'])->name('profile.update');
++    Route::post('/reviews', [ReviewController::class, 'store'])->name('reviews.store');
++    Route::put('/reviews/{review}', [ReviewController::class, 'update'])->name('reviews.update');
++    Route::delete('/reviews/{review}', [ReviewController::class, 'destroy'])->name('reviews.destroy');
++
++    Route::get('/profile', [ProfileController::class, 'show'])->name('profile');
++    Route::get('/profile/edit', [ProfileController::class, 'edit'])->name('profile.edit');
++    Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');
+ 
+     // Detail akun / keamanan
+-    Route::get('/akun', [AccountController::class, 'show'])->name('account');
+-    Route::put('/akun/sandi', [AccountController::class, 'updatePassword'])->name('account.password');
++    Route::get('/account', [AccountController::class, 'show'])->name('account');
++    Route::put('/account/password', [AccountController::class, 'updatePassword'])->name('account.password');
+ 
+ 
+     // Checkout (view-nya dikerjakan Maul)
+-    Route::get('/checkout/pembayaran', [CheckoutController::class, 'payment'])->name('checkout.payment');
+-    Route::get('/checkout/tinjau', [CheckoutController::class, 'review'])->name('checkout.review');
++    Route::get('/checkout/payment', [CheckoutController::class, 'payment'])->name('checkout.payment');
++    Route::get('/checkout/review', [CheckoutController::class, 'review'])->name('checkout.review');
+     Route::post('/checkout', [CheckoutController::class, 'store'])->name('checkout.store');
+     Route::get('/checkout/status', [CheckoutController::class, 'status'])->name('checkout.status');
+ });
+diff -ruN -x '*.json' a/database/migrations/2026_11_30_000000_add_video_paths_to_games_table.php b/database/migrations/2026_11_30_000000_add_video_paths_to_games_table.php
+--- a/database/migrations/2026_11_30_000000_add_video_paths_to_games_table.php	1970-01-01 00:00:00.000000000 +0000
++++ b/database/migrations/2026_11_30_000000_add_video_paths_to_games_table.php	2026-11-30 23:24:36.517382870 +0000
+@@ -0,0 +1,36 @@
++<?php
++
++use Illuminate\Database\Migrations\Migration;
++use Illuminate\Database\Schema\Blueprint;
++use Illuminate\Support\Facades\Schema;
++
++return new class extends Migration
++{
++    /**
++     * Kolom video dipakai galeri dan carousel (Game::$fillable, view gallery/featured-carousel) tetapi
++     * belum dibuat oleh migration mana pun. Aman dijalankan di database yang kolomnya sudah ada.
++     */
++    public function up(): void
++    {
++        Schema::table('games', function (Blueprint $table) {
++            if (! Schema::hasColumn('games', 'preview_video_path')) {
++                $table->string('preview_video_path', 255)->nullable()->after('cover_image_path');
++            }
++            if (! Schema::hasColumn('games', 'banner_video_path')) {
++                $table->string('banner_video_path', 255)->nullable()->after('preview_video_path');
++            }
++        });
++    }
++
++    public function down(): void
++    {
++        Schema::table('games', function (Blueprint $table) {
++            if (Schema::hasColumn('games', 'banner_video_path')) {
++                $table->dropColumn('banner_video_path');
++            }
++            if (Schema::hasColumn('games', 'preview_video_path')) {
++                $table->dropColumn('preview_video_path');
++            }
++        });
++    }
++};
+diff -ruN -x '*.json' a/database/seeders/DatabaseSeeder.php b/database/seeders/DatabaseSeeder.php
+--- a/database/seeders/DatabaseSeeder.php	2026-11-30 18:45:44.000000000 +0000
++++ b/database/seeders/DatabaseSeeder.php	2026-11-30 23:24:36.513320351 +0000
+@@ -22,6 +22,14 @@
+      */
+     public function run(): void
+     {
++        // Bila database/seeders/data/store.json ada (hasil `php artisan store:export`), pakai data itu
++        // dan lewati data factory di bawah. Hapus blok ini untuk kembali ke data factory.
++        if (is_file(database_path('seeders/data/store.json'))) {
++            $this->call(StoreDataSeeder::class);
++
++            return;
++        }
++
+         $this->call([
+             CategorySeeder::class,
+             OperatingSystemSeeder::class,
+diff -ruN -x '*.json' a/database/seeders/StoreDataSeeder.php b/database/seeders/StoreDataSeeder.php
+--- a/database/seeders/StoreDataSeeder.php	1970-01-01 00:00:00.000000000 +0000
++++ b/database/seeders/StoreDataSeeder.php	2026-11-30 23:24:35.869382832 +0000
+@@ -0,0 +1,97 @@
++<?php
++
++namespace Database\Seeders;
++
++use Illuminate\Database\Seeder;
++use Illuminate\Support\Facades\DB;
++use Illuminate\Support\Facades\File;
++use Illuminate\Support\Facades\Schema;
++
++/**
++ * Mengisi database dari file JSON di database/seeders/data/:
++ *   store.json  katalog (role, kategori, tag, OS, game, gambar, relasi)
++ *   demo.json   data contoh (user, pesanan, ulasan, wishlist, keranjang); dilewati bila SEED_DEMO=false
++ *
++ * Aman dijalankan di SQLite maupun MySQL, dan aman diulang: baris yang id-nya sudah ada diperbarui,
++ * bukan digandakan. File JSON dibuat oleh `php artisan store:export`.
++ */
++class StoreDataSeeder extends Seeder
++{
++    /** Kolom kunci tiap tabel. Tabel yang tidak tercantum memakai "id". */
++    private const KEYS = [
++        'roles' => 'role_id',
++        'categories' => 'category_id',
++        'tags' => 'tag_id',
++        'operating_systems' => 'os_id',
++        'games' => 'game_id',
++        'users' => 'user_id',
++        'orders' => 'order_id',
++        'reviews' => 'review_id',
++        'wishlists' => 'wishlist_id',
++        'carts' => 'cart_id',
++    ];
++
++    public function run(): void
++    {
++        $this->load('store.json');
++
++        if (filter_var(env('SEED_DEMO', true), FILTER_VALIDATE_BOOLEAN)) {
++            $this->load('demo.json');
++        }
++    }
++
++    private function load(string $file): void
++    {
++        $path = database_path("seeders/data/{$file}");
++
++        if (! File::exists($path)) {
++            $this->command?->warn("{$file} tidak ditemukan, dilewati.");
++
++            return;
++        }
++
++        $data = json_decode(File::get($path), true, 512, JSON_THROW_ON_ERROR);
++
++        // Urutan tabel di dalam file sudah benar (induk dulu, baru relasi), jadi foreign key aman.
++        foreach ($data as $table => $rows) {
++            if ($rows === []) {
++                continue;
++            }
++
++            if (! Schema::hasTable($table)) {
++                $this->command?->warn("Tabel {$table} belum ada. Jalankan php artisan migrate dulu.");
++
++                continue;
++            }
++
++            // Hanya kolom yang ada di database ini yang diisi, supaya skema yang sedikit berbeda tidak membuat error.
++            $columns = Schema::getColumnListing($table);
++            $key = self::KEYS[$table] ?? 'id';
++
++            if (! in_array($key, $columns, true)) {
++                $this->command?->warn("Tabel {$table} tidak punya kolom {$key}, dilewati.");
++
++                continue;
++            }
++
++            $unknown = array_diff(array_keys($rows[0]), $columns);
++            if ($unknown !== []) {
++                $this->command?->warn("Tabel {$table}: kolom ".implode(', ', $unknown).' tidak ada di database ini, diabaikan. Jalankan migration terbaru.');
++            }
++
++            $rows = array_map(fn (array $row) => array_intersect_key($row, array_flip($columns)), $rows);
++            $update = array_values(array_diff(array_keys($rows[0]), [$key]));
++
++            // Batas jumlah parameter per query SQLite memaksa data dipotong per kelompok.
++            $chunk = max(1, intdiv(900, count($rows[0])));
++
++            DB::transaction(function () use ($table, $rows, $key, $update, $chunk) {
++                foreach (array_chunk($rows, $chunk) as $part) {
++                    DB::table($table)->upsert($part, [$key], $update);
++                }
++            });
++
++            $this->command?->line(sprintf('%-18s %d baris', $table, count($rows)));
++        }
++    }
++}

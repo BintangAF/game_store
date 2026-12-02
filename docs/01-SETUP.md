@@ -61,7 +61,7 @@ npm run dev          # terminal 1: biarkan jalan (Vite + Tailwind)
 php artisan serve    # terminal 2
 ```
 
-Buka http://127.0.0.1:8000. Kamu melihat halaman Home dengan banner, kategori, dan baris game contoh (Game 1, Game 2, dan seterusnya). Halaman checkout masih kerangka karena dikerjakan Maul. Cek juga `/masuk`, `/game/1`, `/keranjang`, `/checkout/pembayaran`, `/profil`.
+Buka http://127.0.0.1:8000. Kamu melihat halaman Home dengan banner, kategori, dan baris game contoh (Game 1, Game 2, dan seterusnya). Halaman checkout masih kerangka karena dikerjakan Maul. Cek juga `/login`, `/game/1`, `/cart`, `/checkout/payment`, `/profile`.
 
 ## 5. Setelan sekali saja
 
