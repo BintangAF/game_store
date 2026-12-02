@@ -22,6 +22,14 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
+        // Bila database/seeders/data/store.json ada (hasil `php artisan store:export`), pakai data itu
+        // dan lewati data factory di bawah. Hapus blok ini untuk kembali ke data factory.
+        if (is_file(database_path('seeders/data/store.json'))) {
+            $this->call(StoreDataSeeder::class);
+
+            return;
+        }
+
         $this->call([
             CategorySeeder::class,
             OperatingSystemSeeder::class,

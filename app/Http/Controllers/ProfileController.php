@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 
 class ProfileController extends Controller
@@ -23,17 +25,30 @@ class ProfileController extends Controller
         return view('profile.edit', ['user' => auth()->user()]);
     }
 
+    /** Ubah username dan foto profil. (Email & sandi ada di AccountController.) */
     public function update(Request $request)
     {
         $user = auth()->user();
 
         $data = $request->validate([
             'username' => ['required', 'string', 'max:40', Rule::unique('users', 'username')->ignore($user->user_id, 'user_id')],
-            'email' => ['required', 'email', 'max:255', Rule::unique('users', 'email')->ignore($user->user_id, 'user_id')],
+            'avatar' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
         ]);
 
+        // Foto baru: simpan di storage/app/public/avatars, hapus foto lama
+        if ($request->hasFile('avatar')) {
+            if ($user->avatar_path) {
+                Storage::disk('public')->delete($user->avatar_path);
+            }
+            $data['avatar_path'] = $request->file('avatar')->store('avatars', 'public');
+        } elseif ($request->boolean('remove_avatar') && $user->avatar_path) {
+            Storage::disk('public')->delete($user->avatar_path);
+            $data['avatar_path'] = null;
+        }
+
+        unset($data['avatar']);
         $user->update($data);
 
-        return redirect()->route('profile')->with('status', 'Profil diperbarui.');
+        return redirect()->route('profile')->with('status', 'Profile updated.');
     }
 }

@@ -8,12 +8,12 @@
 @endphp
 <div class="grid items-center gap-5 sm:grid-cols-[11rem_1fr]">
     <div class="text-center sm:text-left">
-        <p class="text-5xl font-black leading-none">{{ number_format($average, 1, ',', '.') }}</p>
+        <p class="text-5xl font-black leading-none">{{ number_format($average, 1, '.', ',') }}</p>
         <div class="relative mt-2 inline-block text-xl leading-none" aria-hidden="true">
             <span class="text-fg/25">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
             <span class="absolute inset-y-0 left-0 overflow-hidden whitespace-nowrap text-star {{ $starFill }}">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
         </div>
-        <p class="mt-1 text-sm text-soft">{{ $count > 0 ? $count.' ulasan' : 'Belum ada ulasan' }}</p>
+        <p class="mt-1 text-sm text-soft">{{ $count > 0 ? $count.' '.Str::plural('review', $count) : 'No reviews yet' }}</p>
     </div>
 
     <div class="space-y-1.5">

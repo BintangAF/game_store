@@ -13,7 +13,8 @@ $game->game_price            decimal; 0 berarti gratis
 $game->game_desc
 $game->cover_image_path      path relatif; tampil lewat Storage::url()
 $game->release_date
-$game->system_requirements
+$game->system_requirements   teks; agar tampil dua kolom, awali dengan "Minimum:" dan "Recommended:", lalu satu baris "Label: nilai" per spesifikasi
+$game->preview_video_path    opsional; path video mp4, jadi slide pertama galeri bila terisi
 $game->developer_name
 $game->publisher_name
 $game->categories            koleksi -> category_name
@@ -33,6 +34,8 @@ Objek lain: `$review` (star, body, user->username, created_at), `$order` (order_
 | `auth()->user()` | pengguna login atau null |
 | `$cartCount` | jumlah item di keranjang (angka) |
 | `$navCategories` | daftar kategori untuk dropdown Kategori |
+| `$headerNotices` | pemberitahuan yang bergeser di header: tiap item `label`, `tone` (accent, green, muted), `text`, `href`. Kosong = tidak tampil | `App\Support\HeaderNotices::get()` (pembeli terbanyak dari pesanan `paid`, dan game dengan `release_date` di depan) |
+| `$navMenu` | isi panel dropdown lebar di header: `newest` dan `popular` (masing-masing 4 game: `game_id`, `game_title`, `game_price`, `cover_image_path`), `categories` (6 kategori teratas: `category_id`, `category_name`, `cover_image_path`), `tags` (12 tag teratas: `tag_id`, `tag_name`). Kosong = bagian itu tidak tampil | `App\Support\NavMenu::get()` (cache 10 menit) |
 
 ## 3. Variabel per halaman
 
@@ -79,7 +82,7 @@ Contoh nilainya ada di `routes/preview.php`.
 | `register.store` | POST | field: `username`, `email`, `password`, `password_confirmation` |
 | `logout` | POST | |
 | `cart.store` | POST | field: `game_id` |
-| `cart.destroy` | DELETE | `/keranjang/{game}` |
+| `cart.destroy` | DELETE | `/cart/{game}` |
 | `wishlist` | GET | `/wishlist` |
 | `wishlist.store` | POST | field: `game_id` |
 | `wishlist.destroy` | DELETE | `/wishlist/{game}` |

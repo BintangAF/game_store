@@ -1,5 +1,5 @@
 {{-- <x-ui.section-title title="..." eyebrow="..." subtitle="..." href="..." /> --}}
-@props(['title', 'eyebrow' => null, 'subtitle' => null, 'href' => null, 'linkText' => 'Lihat semua'])
+@props(['title', 'eyebrow' => null, 'subtitle' => null, 'href' => null, 'linkText' => 'View all'])
 <div class="mb-4 mt-10 flex flex-wrap items-end justify-between gap-3">
     <div>
         @if ($eyebrow)

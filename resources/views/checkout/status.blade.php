@@ -8,7 +8,8 @@
   CATATAN : Tiga tampilan: menunggu, berhasil, gagal. Coba lewat ?status=paid di preview. Halaman tujuan setelah kembali dari gateway.
 --}}
 @extends('layouts.checkout')
-@section('title', 'Checkout: Status Pembayaran')
+@section('title', 'Checkout: Payment Status')
 @section('content')
+    <x-ui.breadcrumb :items="['Home' => route('home'), 'Cart' => route('cart'), 'Order status']" />
     <x-ui.todo name="checkout.status" />
 @endsection

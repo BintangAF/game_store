@@ -24,13 +24,13 @@ class WishlistController extends Controller
 
         Wishlist::firstOrCreate(['user_id' => auth()->user()->user_id, 'game_id' => $data['game_id']]);
 
-        return back()->with('status', 'Ditambahkan ke wishlist.');
+        return back()->with('status', 'Added to wishlist.');
     }
 
     public function destroy(Game $game)
     {
         auth()->user()->wishlist()->where('game_id', $game->game_id)->delete();
 
-        return back()->with('status', 'Dihapus dari wishlist.');
+        return back()->with('status', 'Removed from wishlist.');
     }
 }

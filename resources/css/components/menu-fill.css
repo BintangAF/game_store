@@ -1,0 +1,26 @@
+/*
+  Efek hover item dropdown: warna ungu mengisi dari tengah ke kiri-kanan.
+  Pakai: tambahkan class "menu-fill" pada kotak yang membungkus link-link menu.
+  Ubah kecepatan di --menu-fill-speed, ubah warna di --menu-fill-color.
+*/
+.menu-fill :is(a, button) {
+    --menu-fill-color: color-mix(in oklab, var(--color-accent-2, #8E1EA2) 55%, transparent);
+    --menu-fill-speed: 280ms;
+
+    background-image: linear-gradient(var(--menu-fill-color), var(--menu-fill-color));
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 0% 100%;
+    transition: background-size var(--menu-fill-speed) ease-out, color 150ms ease-out;
+}
+
+.menu-fill :is(a, button):hover,
+.menu-fill :is(a, button):focus-visible {
+    background-size: 100% 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .menu-fill :is(a, button) {
+        transition: none;
+    }
+}

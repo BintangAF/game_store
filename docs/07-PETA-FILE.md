@@ -84,6 +84,7 @@ Tiap folder berisi file `.gitkeep` kosong supaya folder ikut tersimpan di Git.
 | `core/boot.js` | Pemasang modul. Mencari elemen ber-atribut `data-js="nama"` lalu menjalankan modul bernama itu. |
 | `modules/carousel.js` | Banner Home: loop tanpa ujung, geser otomatis, preview slide samping, titik, swipe. |
 | `modules/scroller.js` | Baris yang bisa digeser (kotak kategori): tombol, titik halaman, swipe. |
+| `modules/ticker.js` | Pemberitahuan di header: item naik bergantian, berputar tanpa ujung, berhenti saat kursor di atasnya. |
 | `modules/tabs.js` | Tab daftar game di Home. |
 | `modules/gallery.js` | Ganti gambar utama saat thumbnail diklik di halaman detail. |
 | `modules/game-tip.js` | Tooltip detail game saat kursor di atas kartu. |
@@ -105,7 +106,7 @@ Tiap folder berisi file `.gitkeep` kosong supaya folder ikut tersimpan di Git.
 | `flash.blade.php` | Pesan sukses dan daftar error validasi. |
 | `pagination.blade.php` | Tampilan nomor halaman bertema (dipakai pencarian dan ulasan). |
 | `header/top.blade.php` | Baris atas header: tombol menu mobile, logo, menu Home, Koleksi, Tentang, Profil. |
-| `header/store-nav.blade.php` | Baris toko: Telusuri, Rekomendasi, Kategori, pencarian, wishlist, masuk, keranjang. |
+| `header/store-nav.blade.php` | Baris toko: Telusuri, Rekomendasi, Kategori (panel lebar berisi pratinjau), pencarian, wishlist, masuk, keranjang. |
 | `header/search-form.blade.php` | Kolom pencarian. |
 | `header/auth-links.blade.php` | Tombol Masuk dan Daftar, atau nama pengguna dan Keluar saat sudah login. |
 | `header/cart-link.blade.php` | Tombol keranjang dengan jumlah item. |
@@ -116,7 +117,7 @@ Tiap folder berisi file `.gitkeep` kosong supaya folder ikut tersimpan di Git.
 | File | Fungsi |
 |---|---|
 | `ui/brand` | Logo LINTAR.STORE. |
-| `ui/button` | Semua tombol dan tautan tombol (varian primary, teal, outline, ghost, danger). |
+| `ui/button` | Semua tombol dan tautan tombol (varian primary, purple, outline, ghost, danger). |
 | `ui/panel` | Kotak kaca untuk konten. |
 | `ui/section-title` | Judul section dengan label kecil dan tombol "Lihat semua". |
 | `ui/badge` | Lencana kecil, misalnya "-30%". |
@@ -125,12 +126,14 @@ Tiap folder berisi file `.gitkeep` kosong supaya folder ikut tersimpan di Git.
 | `ui/placeholder` | Gambar pengganti netral. |
 | `ui/horizontal-row` | Baris kartu: geser samping di HP, grid di desktop. |
 | `ui/scroller` | Baris yang bisa digeser dengan tombol dan titik halaman. |
+| `ui/ticker` | Pemberitahuan bergeser di header (pembeli terbanyak, game segera rilis). |
 | `ui/carousel` | Pembungkus carousel Home. |
 | `ui/empty-state` | Tampilan kosong (keranjang kosong dan sejenisnya). |
 | `ui/todo` | Penanda bagian yang belum diisi (tampil hanya di mode lokal). |
 | `game/cover` | Cover game, atau placeholder bila gambar kosong. |
 | `game/price` | Harga, diskon, atau "Gratis". |
 | `game/rating` | Bintang rata-rata dan jumlah ulasan. |
+| `game/verdict` | Penilaian ulasan dalam kata (Sangat Positif, Positif, Beragam, Negatif). |
 | `game/card` | Kartu game lengkap: cover, rating, tombol wishlist, chip, harga. |
 | `game/capsule` | Kapsul ringkas: cover, judul, harga. |
 | `game/tag-card` | Kartu dengan deretan tag. |
@@ -166,10 +169,11 @@ Tiap folder berisi file `.gitkeep` kosong supaya folder ikut tersimpan di Git.
 | `home/sections/tabbed-list` | Daftar game dengan tab. |
 | `home/sections/under-price` | Game di bawah Rp 90.000. |
 | `games/show.blade.php` | Halaman detail game. Menyusun section di bawah. |
-| `games/sections/gallery` | Galeri gambar. |
-| `games/sections/buy-box` | Kotak beli: info, harga, tombol keranjang dan wishlist. |
-| `games/sections/about-game` | Deskripsi, kategori, tag. |
-| `games/sections/system-requirements` | Spesifikasi sistem dan sistem operasi. |
+| `games/sections/gallery` | Galeri ala Steam: video pratinjau (bila ada) dan gambar, dengan deretan thumbnail. |
+| `games/sections/summary` | Kolom info kanan: sampul, ringkasan, ulasan, rilis, pengembang, penerbit, kategori dan tag. |
+| `games/sections/buy-box` | Kotak beli: harga, tombol keranjang, wishlist, download. |
+| `games/sections/about-game` | Deskripsi game. |
+| `games/sections/system-requirements` | Spesifikasi sistem dua kolom (Minimum, Direkomendasikan) dan sistem operasi. |
 | `games/sections/reviews` | Rating, daftar ulasan, formulir untuk pembeli. |
 | `games/sections/similar-games` | Game serupa. |
 | `search/index.blade.php` | Hasil pencarian dengan paginasi. |

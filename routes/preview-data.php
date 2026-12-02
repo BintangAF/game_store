@@ -10,14 +10,14 @@ use Illuminate\Support\Carbon;
 if (! function_exists('pv_game')) {
     function pv_game(int $i): object
     {
-        $category = fn (int $n) => (object) ['category_id' => $n, 'category_name' => 'Kategori '.$n];
+        $category = fn (int $n) => (object) ['category_id' => $n, 'category_name' => 'Category '.$n];
 
         return (object) [
             'game_id' => $i,
             'game_title' => 'Game '.$i,
             'game_price' => $i % 5 === 0 ? 0 : (($i % 9) + 2) * 45000 + 4999,
             'discount_percent' => $i % 3 === 0 ? 20 + ($i % 4) * 10 : null,
-            'game_desc' => 'Deskripsi placeholder untuk Game '.$i.'. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+            'game_desc' => 'Placeholder description for Game '.$i.'. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
             'cover_image_path' => null,
             'release_date' => Carbon::now()->subDays($i * 3)->toDateString(),
             'system_requirements' => "OS: -\nRAM: -\nGPU: -\nPenyimpanan: -",
@@ -39,7 +39,7 @@ if (! function_exists('pv_game')) {
 
     function pv_categories()
     {
-        return collect(range(1, 6))->map(fn ($n) => (object) ['category_id' => $n, 'category_name' => 'Kategori '.$n]);
+        return collect(range(1, 6))->map(fn ($n) => (object) ['category_id' => $n, 'category_name' => 'Category '.$n]);
     }
 
     function pv_os()
@@ -55,9 +55,9 @@ if (! function_exists('pv_game')) {
 
         $stars = [5, 4, 5, 3, 4, 5, 2, 4];
         $bodies = [
-            'Ulasan singkat.',
-            'Ulasan placeholder dengan isi yang lebih panjang, supaya tampilan teks yang membungkus ke beberapa baris bisa dicek.',
-            'Ulasan placeholder. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.',
+            'Short review.',
+            'Placeholder review with longer content, so text that wraps across several lines can be checked.',
+            'Placeholder review. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.',
         ];
 
         return collect(range(1, $count))->map(fn ($k) => (object) [
