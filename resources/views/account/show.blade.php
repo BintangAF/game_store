@@ -39,17 +39,17 @@
                             @csrf
                             @method('PUT')
                             <div class="mb-3">
-                                <label for="current_password" class="mb-1 block text-xs font-bold text-accent-2">Current password</label>
+                                <label for="current_password" class="mb-1 block text-xs font-bold text-fg">Current password</label>
                                 <input id="current_password" name="current_password" type="password" autocomplete="current-password" class="{{ $input }}">
                                 @if ($passBag->has('current_password'))<p class="mt-1 text-xs text-accent-soft">{{ $passBag->first('current_password') }}</p>@endif
                             </div>
                             <div class="mb-3">
-                                <label for="password" class="mb-1 block text-xs font-bold text-accent-2">New password</label>
+                                <label for="password" class="mb-1 block text-xs font-bold text-fg">New password</label>
                                 <input id="password" name="password" type="password" autocomplete="new-password" class="{{ $input }}">
                                 @if ($passBag->has('password'))<p class="mt-1 text-xs text-accent-soft">{{ $passBag->first('password') }}</p>@endif
                             </div>
                             <div class="mb-3">
-                                <label for="password_confirmation" class="mb-1 block text-xs font-bold text-accent-2">Confirm new password</label>
+                                <label for="password_confirmation" class="mb-1 block text-xs font-bold text-fg">Confirm new password</label>
                                 <input id="password_confirmation" name="password_confirmation" type="password" autocomplete="new-password" class="{{ $input }}">
                             </div>
                             <x-ui.button type="submit" variant="purple" size="sm">Save password</x-ui.button>

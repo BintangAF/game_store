@@ -1,0 +1,36 @@
+/*
+  Garis bawah pink di bawah teks menu, sama seperti menu navbar desktop.
+  Pakai: bungkus teksnya dengan <span class="nav-underline">Teks</span> di dalam link / summary / label.
+  Muncul saat kursor/fokus di atasnya, atau saat bagian <details> itu terbuka, atau saat panel Menu mobile terbuka.
+*/
+.nav-underline {
+    position: relative;
+    display: inline-block;
+}
+
+.nav-underline::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -4px;
+    height: 2px;
+    border-radius: 9999px;
+    background: var(--color-accent, #FF5FCF);
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform 200ms ease;
+}
+
+:is(a, summary, label):hover .nav-underline::after,
+:is(a, summary, label):focus-visible .nav-underline::after,
+details[open] > summary .nav-underline::after,
+#mnav-toggle:checked ~ div > label .nav-underline::after {
+    transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .nav-underline::after {
+        transition: none;
+    }
+}

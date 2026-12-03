@@ -32,7 +32,7 @@
         @elseif ($access === 'must_buy')
             <p class="text-sm text-soft">Buy this game to write a review and rate it.</p>
         @else
-            <p class="text-sm text-soft">Log in and buy this game to write a review. <a href="{{ route('login') }}" class="text-accent-2 hover:underline">Log in</a></p>
+            <p class="text-sm text-soft">Log in and buy this game to write a review. <a href="{{ route('login') }}" class="text-fg hover:underline">Log in</a></p>
         @endif
     </div>
 </x-ui.panel>

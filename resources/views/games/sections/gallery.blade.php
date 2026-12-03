@@ -52,7 +52,7 @@
                 @foreach ($slides as $i => $slide)
                     <button type="button" data-gallery-thumb="{{ $i }}" aria-pressed="false"
                             aria-label="{{ $slide['type'] === 'video' ? 'Preview video' : 'Image '.($i + 1) }}"
-                            class="relative aspect-video w-32 shrink-0 overflow-hidden rounded-sm border-2 border-transparent opacity-70 transition hover:opacity-100">
+                            class="relative aspect-video w-24 sm:w-32 shrink-0 overflow-hidden rounded-sm border-2 border-transparent opacity-70 transition hover:opacity-100">
                         @if ($slide['type'] === 'video')
                             @if ($poster)
                                 <img src="{{ $poster }}" alt="" width="128" height="72" loading="lazy" class="size-full object-cover">
