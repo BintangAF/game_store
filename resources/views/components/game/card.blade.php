@@ -5,7 +5,7 @@
 --}}
 @props(['game', 'wish' => true, 'owned' => false])
 <div data-game-tip class="group flex h-full flex-col transition duration-300 hover:-translate-y-1.5">
-    <article class="flex flex-1 flex-col overflow-hidden rounded-md border border-line bg-panel shadow-elev backdrop-blur-md transition duration-300 group-hover:border-line-accent">
+    <article class="flex flex-1 flex-col overflow-hidden rounded-none border border-line bg-panel shadow-elev backdrop-blur-md transition duration-300 group-hover:border-line-accent">
         <div class="relative aspect-video overflow-hidden">
             <a href="{{ route('games.show', $game->game_id) }}" class="block h-full" aria-label="{{ $game->game_title }}">
                 <x-game.cover :game="$game" class="h-full w-full transition duration-500 group-hover:scale-105 max-md:text-[0px]" />
