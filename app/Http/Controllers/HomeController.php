@@ -97,7 +97,6 @@ class HomeController extends Controller
 
     private function ownedGameIds(int $userId)
     {
-        return \App\Models\OrderItem::whereHas('order', fn ($q) => $q->where('user_id', $userId)->where('status', 'paid'))
-            ->pluck('game_id')->unique()->values();
+        return \App\Models\Library::where('user_id', $userId)->pluck('game_id')->unique()->values();
     }
 }

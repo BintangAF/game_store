@@ -38,11 +38,19 @@
                                     class="grid size-11 max-md:size-9 place-items-center rounded-sm border border-line-accent bg-deep/60 text-lg backdrop-blur transition hover:border-accent hover:bg-accent"><x-ui.icon name="favorite" class="size-5" /></button>
                         </form>
 
-                        <form method="POST" action="{{ route('cart.store') }}">
-                            @csrf
-                            <input type="hidden" name="game_id" value="{{ $game->game_id }}">
-                            <x-ui.button type="submit" size="lg" class="max-md:!px-4 max-md:!py-2 max-md:!text-sm">Add to cart</x-ui.button>
-                        </form>
+                        @if (\App\Http\Controllers\CartController::unitPrice($game) <= 0)
+                            <form method="POST" action="{{ route('games.claim') }}">
+                                @csrf
+                                <input type="hidden" name="game_id" value="{{ $game->game_id }}">
+                                <x-ui.button type="submit" variant="buy" size="lg" class="max-md:!px-4 max-md:!py-2 max-md:!text-sm">Claim</x-ui.button>
+                            </form>
+                        @else
+                            <form method="POST" action="{{ route('cart.store') }}">
+                                @csrf
+                                <input type="hidden" name="game_id" value="{{ $game->game_id }}">
+                                <x-ui.button type="submit" size="lg" class="max-md:!px-4 max-md:!py-2 max-md:!text-sm">Add to cart</x-ui.button>
+                            </form>
+                        @endif
                     </div>
                 </div>
             </div>

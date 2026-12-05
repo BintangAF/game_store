@@ -49,8 +49,7 @@ class GameController extends Controller
 
     public static function userOwns(int $userId, int $gameId): bool
     {
-        return OrderItem::where('game_id', $gameId)
-            ->whereHas('order', fn ($q) => $q->where('user_id', $userId)->where('status', 'paid'))
-            ->exists();
+        // Kepemilikan = ada di library (diisi saat order paid atau klaim game gratis)
+        return \App\Models\Library::where('user_id', $userId)->where('game_id', $gameId)->exists();
     }
 }
