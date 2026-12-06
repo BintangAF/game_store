@@ -48,7 +48,7 @@ class ReviewController extends Controller
             'body' => $data['body'] ?? null,
         ]);
 
-        return redirect()->to(route('games.show', $review->game_id).'#reviews')->with('status', 'Your review has been updated.');
+        return redirect()->to(route('games.show', $review->game->slug).'#reviews')->with('status', 'Your review has been updated.');
     }
 
     /** Hapus ulasan. Pemilik ulasan, atau admin (role_id 1). */
@@ -57,9 +57,9 @@ class ReviewController extends Controller
         $user = auth()->user();
         abort_unless($review->user_id === $user->user_id || $user->role_id === 1, 403, 'You are not allowed to delete this review.');
 
-        $gameId = $review->game_id;
+        $gameSlug = $review->game->slug;
         $review->delete();
 
-        return redirect()->to(route('games.show', $gameId).'#reviews')->with('status', 'Review deleted.');
+        return redirect()->to(route('games.show', $gameSlug).'#reviews')->with('status', 'Review deleted.');
     }
 }

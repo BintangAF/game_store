@@ -1,7 +1,8 @@
 {{-- Kotak beli ala Steam. Data: $game, $owned, $inCart, $wishlisted. --}}
 @php
     $isOwned = $owned ?? false;
-    $downloadUrl = ($game->game_file_path ?? null) ? \Illuminate\Support\Facades\Storage::url($game->game_file_path) : null;
+    $isFree = $game->game_price < 1;
+    // $downloadUrl = ($game->game_file_path ?? null) ? \Illuminate\Support\Facades\Storage::url($game->game_file_path) : null;
     $downloadIcon = '<svg aria-hidden="true" viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>';
 @endphp
 <x-ui.panel id="buy">
@@ -33,12 +34,16 @@
                 <x-game.price :game="$game" class="rounded-sm bg-deep px-3 py-2 text-lg sm:justify-end" />
             @endunless
 
-            @if ($isOwned)
-                @if ($downloadUrl)
-                    <x-ui.button :href="$downloadUrl" download variant="buy" class="w-full sm:w-auto">{!! $downloadIcon !!} Download</x-ui.button>
+            @if (($isOwned || (Auth::check() && $isFree)) || (!Auth::check() && $isFree))
+                <form method="GET" action="{{ route('download', $game->slug) }}">
+                    @csrf
+                    <x-ui.button type="submit" variant="buy" class="w-full sm:w-auto">{!! $downloadIcon !!} Download</x-ui.button>
+                </form>
+                {{-- @if ($downloadUrl)
+                  <x-ui.button :href="$downloadUrl" download variant="buy" class="w-full sm:w-auto">{!! $downloadIcon !!} Download</x-ui.button>
                 @else
                     <x-ui.button type="button" disabled title="Game file not available yet" variant="buy" class="w-full sm:w-auto">{!! $downloadIcon !!} Download</x-ui.button>
-                @endif
+                @endif --}}
             @elseif ($inCart ?? false)
                 <x-ui.button :href="route('cart')" variant="outline" class="w-full sm:w-auto">In cart, view cart</x-ui.button>
             @else

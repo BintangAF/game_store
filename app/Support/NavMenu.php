@@ -39,7 +39,7 @@ class NavMenu
         ];
     }
 
-    private const GAME_FIELDS = ['game_id', 'game_title', 'game_price', 'cover_image_path'];
+    private const GAME_FIELDS = ['game_id', 'slug', 'game_title', 'game_price', 'cover_image_path'];
 
     private static function newest(): array
     {

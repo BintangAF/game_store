@@ -7,7 +7,7 @@
 <div data-game-tip class="group flex h-full flex-col transition duration-300 hover:-translate-y-1.5">
     <article class="flex flex-1 flex-col overflow-hidden rounded-md border border-line bg-panel shadow-elev backdrop-blur-md transition duration-300 group-hover:border-line-accent">
         <div class="relative aspect-video overflow-hidden">
-            <a href="{{ route('games.show', $game->game_id) }}" class="block h-full" aria-label="{{ $game->game_title }}">
+            <a href="{{ route('games.show', $game->slug) }}" class="block h-full" aria-label="{{ $game->game_title }}">
                 <x-game.cover :game="$game" class="h-full w-full transition duration-500 group-hover:scale-105" />
             </a>
             <div class="pointer-events-none absolute inset-0 bg-linear-to-t from-deep/70 to-transparent to-45%"></div>
@@ -33,7 +33,7 @@
         @endphp
         <div class="flex flex-1 flex-wrap content-start gap-1.5 p-3">
             <h3 class="min-h-10 w-full line-clamp-2 font-display text-base font-black leading-tight text-fg">
-                <a href="{{ route('games.show', $game->game_id) }}" class="text-fg hover:text-accent-2">{{ $game->game_title }}</a>
+                <a href="{{ route('games.show', $game->slug) }}" class="text-fg hover:text-accent-2">{{ $game->game_title }}</a>
             </h3>
             @foreach ($cardCategories as $category)
                 <x-ui.chip kind="category" :id="$category->category_id">{{ $category->category_name }}</x-ui.chip>
@@ -45,7 +45,7 @@
     </article>
 
     {{-- Tombol harga di bawah kartu --}}
-    <a href="{{ route('games.show', $game->game_id) }}"
+    <a href="{{ route('games.show', $game->slug) }}"
        class="mt-1.5 flex items-center justify-end self-end rounded-sm px-2 py-1 transition {{ $owned ? 'bg-buy text-deep hover:brightness-110' : 'bg-header-top hover:bg-header-top hover:ring-1 hover:ring-line-accent' }}">
         @if ($owned)
             <span class="inline-flex items-center gap-1.5 text-sm font-bold">

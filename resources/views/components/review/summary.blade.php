@@ -1,7 +1,7 @@
 {{-- Ringkasan rating: rata-rata, bintang, jumlah ulasan, dan sebaran 5 sampai 1 bintang. --}}
 @props(['average' => 0, 'count' => 0, 'breakdown' => []])
 @php
-    $average = (float) $average;
+    $average = max(0, min(5, (float) $average));
     $steps = ['w-0', 'w-[10%]', 'w-[20%]', 'w-[30%]', 'w-[40%]', 'w-[50%]', 'w-[60%]', 'w-[70%]', 'w-[80%]', 'w-[90%]', 'w-full'];
     $starFill = $steps[(int) round($average / 5 * 10)]; // pembulatan ke setengah bintang
     $total = max(1, (int) $count);
