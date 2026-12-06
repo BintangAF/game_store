@@ -1,4 +1,4 @@
-{{-- Dua blok kategori, masing-masing 4 game. Data: $tagBlocks (id, name, games). --}}
+{{-- Dua blok kategori, masing-masing 4 game. Data: $tagBlocks (slug, name, games). --}}
 <div class="mt-10 grid items-start gap-8 md:grid-cols-2">
     @foreach ($tagBlocks as $block)
         <div>
@@ -15,7 +15,7 @@
             </div>
 
             <div class="mt-4 text-right">
-                <x-ui.button :href="route('search', ['category' => $block->id])" variant="outline" size="sm">See more</x-ui.button>
+                <x-ui.button :href="route('search', ['category' => $block->slug])" variant="outline" size="sm">See more</x-ui.button>
             </div>
         </div>
     @endforeach

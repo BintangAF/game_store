@@ -26,20 +26,20 @@
 
         @php
             // Di halaman pencarian: kategori/tag yang sedang dipilih di filter ditampilkan lebih dulu
-            $pickedCategories = array_map('intval', \Illuminate\Support\Arr::wrap(request('category')));
-            $pickedTags = array_map('intval', \Illuminate\Support\Arr::wrap(request('tag')));
-            $cardCategories = ($game->categories ?? collect())->sortByDesc(fn ($c) => in_array($c->category_id, $pickedCategories))->take(2);
-            $cardTags = ($game->tags ?? collect())->sortByDesc(fn ($t) => in_array($t->tag_id, $pickedTags))->take(2);
+            $pickedCategories = \Illuminate\Support\Arr::wrap(request('category'));
+            $pickedTags = \Illuminate\Support\Arr::wrap(request('tag'));
+            $cardCategories = ($game->categories ?? collect())->sortByDesc(fn ($c) => in_array($c->slug, $pickedCategories))->take(2);
+            $cardTags = ($game->tags ?? collect())->sortByDesc(fn ($t) => in_array($t->slug, $pickedTags))->take(2);
         @endphp
         <div class="flex flex-1 flex-wrap content-start gap-1.5 p-3">
             <h3 class="min-h-10 w-full line-clamp-2 font-display text-base font-black leading-tight text-fg">
                 <a href="{{ route('games.show', $game->slug) }}" class="text-fg hover:text-accent-2">{{ $game->game_title }}</a>
             </h3>
             @foreach ($cardCategories as $category)
-                <x-ui.chip kind="category" :id="$category->category_id">{{ $category->category_name }}</x-ui.chip>
+                <x-ui.chip kind="category" :slug="$category->slug">{{ $category->category_name }}</x-ui.chip>
             @endforeach
             @foreach ($cardTags as $tag)
-                <x-ui.chip kind="tag" :id="$tag->tag_id">{{ $tag->tag_name }}</x-ui.chip>
+                <x-ui.chip kind="tag" :slug="$tag->slug">{{ $tag->tag_name }}</x-ui.chip>
             @endforeach
         </div>
     </article>

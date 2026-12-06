@@ -12,7 +12,7 @@
                 <a href="{{ route('games.show', $game->slug) }}" class="break-words text-lg font-black hover:text-accent-2">{{ $game->game_title }}</a>
                 <div class="mt-2 flex flex-wrap gap-1.5">
                     @foreach (($game->categories ?? collect())->take(3) as $category)
-                        <x-ui.chip kind="category" :id="$category->category_id">{{ $category->category_name }}</x-ui.chip>
+                        <x-ui.chip kind="category" :slug="$category->slug">{{ $category->category_name }}</x-ui.chip>
                     @endforeach
                 </div>
             </div>
