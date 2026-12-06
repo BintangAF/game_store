@@ -29,7 +29,7 @@
                     <p class="mb-3 text-xs font-extrabold uppercase tracking-[2px] text-soft">Top categories</p>
                     <div class="mb-4 grid grid-cols-3 gap-3 lg:grid-cols-6">
                         @foreach ($navMenu['categories'] as $cat)
-                            <a href="{{ route('search', ['category' => $cat->category_id]) }}" class="relative block aspect-video overflow-hidden rounded-lg transition duration-150 hover:scale-[0.97]">
+                            <a href="{{ route('search', ['category' => $cat->slug]) }}" class="relative block aspect-video overflow-hidden rounded-lg transition duration-150 hover:scale-[0.97]">
                                 @if ($cat->cover_image_path)
                                     <img src="{{ Storage::url($cat->cover_image_path) }}" alt="" loading="lazy" class="absolute inset-0 size-full object-cover">
                                 @else
@@ -47,7 +47,7 @@
                 @if (! empty($navMenu['tags']))
                     <div class="mb-5 flex flex-wrap items-center gap-1.5">
                         @foreach ($navMenu['tags'] as $tag)
-                            <x-ui.chip kind="tag" :id="$tag->tag_id">{{ $tag->tag_name }}</x-ui.chip>
+                            <x-ui.chip kind="tag" :slug="$tag->slug">{{ $tag->tag_name }}</x-ui.chip>
                         @endforeach
                         <a href="{{ route('search') }}" class="ml-auto text-xs font-bold text-accent hover:underline">View all games &rsaquo;</a>
                     </div>
@@ -56,7 +56,7 @@
                 <p class="mb-2 text-xs font-extrabold uppercase tracking-[2px] text-soft">All categories</p>
                 <div class="columns-2 gap-x-6 md:columns-4 lg:columns-6">
                     @foreach ($navCategories ?? [] as $category)
-                        <a href="{{ route('search', ['category' => $category->category_id]) }}" class="block break-inside-avoid py-1 text-sm text-muted transition hover:text-fg">{{ $category->category_name }}</a>
+                        <a href="{{ route('search', ['category' => $category->slug]) }}" class="block break-inside-avoid py-1 text-sm text-muted transition hover:text-fg">{{ $category->category_name }}</a>
                     @endforeach
                 </div>
             </x-nav.mega>

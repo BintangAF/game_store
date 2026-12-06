@@ -4,9 +4,9 @@
 @section('content')
     @php
         $pickedCategory = (count($filters['category']) === 1 && ! count($filters['tag']))
-            ? $categories->firstWhere('category_id', (int) $filters['category'][0]) : null;
+            ? $categories->firstWhere('slug', $filters['category'][0]) : null;
         $pickedTag = (count($filters['tag']) === 1 && ! count($filters['category']))
-            ? $tags->firstWhere('tag_id', (int) $filters['tag'][0]) : null;
+            ? $tags->firstWhere('slug', $filters['tag'][0]) : null;
         $crumbs = ['Home' => route('home'), 'Search games' => route('search')];
         if ($query ?? null) {
             $crumbs[] = '“'.$query.'”';

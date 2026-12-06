@@ -20,7 +20,7 @@
         <a href="{{ route('profile') }}">Profile</a>
         <p class="px-3 pb-1 pt-4 text-xs font-extrabold uppercase tracking-[2px] text-accent-2">Categories</p>
         @foreach ($navCategories ?? [] as $category)
-            <a href="{{ route('search', ['category' => $category->category_id]) }}">{{ $category->category_name }}</a>
+            <a href="{{ route('search', ['category' => $category->slug]) }}">{{ $category->category_name }}</a>
         @endforeach
     </nav>
 </aside>

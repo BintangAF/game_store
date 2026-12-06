@@ -29,7 +29,7 @@
                 <p class="{{ $head }}">Categories</p>
                 <div class="flex flex-wrap gap-1.5">
                     @foreach ($categories as $category)
-                        <button type="button" data-tag-chip data-name="category" data-value="{{ $category->category_id }}" data-state="{{ $chipState('category', $category->category_id) }}" class="{{ $chip }}">{{ $category->category_name }}</button>
+                        <button type="button" data-tag-chip data-name="category" data-value="{{ $category->slug }}" data-state="{{ $chipState('category', $category->slug) }}" class="{{ $chip }}">{{ $category->category_name }}</button>
                     @endforeach
                 </div>
             </div>
@@ -37,7 +37,7 @@
                 <p class="{{ $head }}">Tags</p>
                 <div class="flex flex-wrap gap-1.5">
                     @foreach ($tags as $tag)
-                        <button type="button" data-tag-chip data-name="tag" data-value="{{ $tag->tag_id }}" data-state="{{ $chipState('tag', $tag->tag_id) }}" class="{{ $chip }}">{{ $tag->tag_name }}</button>
+                        <button type="button" data-tag-chip data-name="tag" data-value="{{ $tag->slug }}" data-state="{{ $chipState('tag', $tag->slug) }}" class="{{ $chip }}">{{ $tag->tag_name }}</button>
                     @endforeach
                 </div>
             </div>

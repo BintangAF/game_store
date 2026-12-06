@@ -22,8 +22,12 @@ use Illuminate\Support\Facades\Route;
 // ---------- Publik ----------
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/search', [SearchController::class, 'index'])->name('search');
-Route::get('/game/{id}', [GameController::class, 'show'])->name('games.show');
+Route::get('/game/{game:slug}', [GameController::class, 'show'])->name('games.show');
 Route::get('/about', [PageController::class, 'about'])->name('about');
+Route::get('/game/{game:slug}/download', [GameController::class, 'download'])
+    ->middleware('throttle:10,1') // max 10 download per menit
+    ->name('download');
+
 
 // ---------- Tamu (belum login) ----------
 Route::middleware('guest')->group(function () {
@@ -40,11 +44,11 @@ Route::middleware('auth')->group(function () {
     Route::get('/cart', [CartController::class, 'index'])->name('cart');
     Route::post('/cart', [CartController::class, 'store'])->name('cart.store');
     Route::delete('/cart', [CartController::class, 'clear'])->name('cart.clear');
-    Route::delete('/cart/{game}', [CartController::class, 'destroy'])->name('cart.destroy');
+    Route::delete('/cart/{game:slug}', [CartController::class, 'destroy'])->name('cart.destroy');
 
     Route::get('/wishlist', [WishlistController::class, 'index'])->name('wishlist');
     Route::post('/wishlist', [WishlistController::class, 'store'])->name('wishlist.store');
-    Route::delete('/wishlist/{game}', [WishlistController::class, 'destroy'])->name('wishlist.destroy');
+    Route::delete('/wishlist/{game:slug}', [WishlistController::class, 'destroy'])->name('wishlist.destroy');
 
     Route::get('/collection', [LibraryController::class, 'index'])->name('collection');
 

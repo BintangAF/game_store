@@ -20,7 +20,7 @@
 
             <div class="relative z-10 flex w-full flex-col gap-4 p-5 [text-shadow:0_1px_3px_rgb(0_0_0/0.85),0_2px_14px_rgb(0_0_0/0.6)] md:p-7">
                 <h3 class="text-2xl font-black leading-tight [text-shadow:0_2px_16px_rgb(0_0_0/0.6)] md:text-[2rem]">
-                    <a href="{{ route('games.show', $game->game_id) }}" class="hover:text-buy">{{ $game->game_title }}</a>
+                    <a href="{{ route('games.show', $game->slug) }}" class="hover:text-buy">{{ $game->game_title }}</a>
                 </h3>
 
                 <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
