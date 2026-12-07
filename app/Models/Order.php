@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 #[Table(key: 'order_id')]
-#[Fillable(['user_id', 'total_amount', 'status', 'payment_method'])]
+#[Fillable(['user_id', 'total_amount', 'status', 'payment_method', 'payment_ref', 'snap_token', 'paid_at'])]
 #[Guarded(['order_id'])]
 class Order extends Model
 {
@@ -17,7 +17,7 @@ class Order extends Model
 
     protected function casts()
     {
-        return ['total_amount' => 'decimal:2'];
+        return ['total_amount' => 'decimal:2', 'paid_at' => 'datetime'];
     }
 
     // relasi many to one

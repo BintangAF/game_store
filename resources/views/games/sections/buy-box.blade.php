@@ -1,6 +1,8 @@
 {{-- Kotak beli ala Steam. Data: $game, $owned, $inCart, $wishlisted. --}}
 @php
     $isOwned = $owned ?? false;
+    $isFree = \App\Http\Controllers\CartController::unitPrice($game) <= 0;
+    $claimIcon = '<svg aria-hidden="true" viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>';
     $downloadUrl = ($game->game_file_path ?? null) ? \Illuminate\Support\Facades\Storage::url($game->game_file_path) : null;
     $downloadIcon = '<svg aria-hidden="true" viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>';
 @endphp
@@ -39,6 +41,13 @@
                 @else
                     <x-ui.button type="button" disabled title="Game file not available yet" variant="buy" class="w-full sm:w-auto">{!! $downloadIcon !!} Download</x-ui.button>
                 @endif
+            @elseif ($isFree)
+                {{-- Game gratis: tidak lewat keranjang/pembayaran, langsung masuk library & koleksi --}}
+                <form method="POST" action="{{ route('games.claim') }}">
+                    @csrf
+                    <input type="hidden" name="game_id" value="{{ $game->game_id }}">
+                    <x-ui.button type="submit" variant="buy" class="w-full sm:w-auto">{!! $claimIcon !!} Claim</x-ui.button>
+                </form>
             @elseif ($inCart ?? false)
                 <x-ui.button :href="route('cart')" variant="outline" class="w-full sm:w-auto">In cart, view cart</x-ui.button>
             @else
