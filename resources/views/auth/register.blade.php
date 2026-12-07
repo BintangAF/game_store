@@ -12,6 +12,6 @@
             <x-form.input name="password_confirmation" label="Confirm password" type="password" autocomplete="new-password" />
             <x-ui.button type="submit" block>Create account</x-ui.button>
         </form>
-        <p class="mt-4 text-center text-sm text-muted">Already have an account? <a href="{{ route('login') }}" class="text-accent-2 hover:underline">Log in</a></p>
+        <p class="mt-4 text-center text-sm text-muted">Already have an account? <a href="{{ route('login') }}" class="text-fg hover:underline">Log in</a></p>
     </x-ui.panel>
 @endsection
