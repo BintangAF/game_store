@@ -1,9 +1,9 @@
 {{-- Dua blok kategori, masing-masing 4 game. Data: $tagBlocks (id, name, games). --}}
-<div class="mt-10 grid items-start gap-8 md:grid-cols-2">
+<div class="mt-7 md:mt-10 grid items-start gap-8 md:grid-cols-2">
     @foreach ($tagBlocks as $block)
         <div>
             <p class="text-[0.72rem] font-extrabold uppercase tracking-[2px] text-accent-2">You might like</p>
-            <h2 class="mb-4 text-[1.4rem] font-black tracking-tight">{{ $block->name }}</h2>
+            <h2 class="mb-3 md:mb-4 text-xl md:text-[1.4rem] font-black tracking-tight">{{ $block->name }}</h2>
 
             {{-- Kotak berlatar palet header navbar --}}
             <div class="bg-header-nav/40 p-4 shadow-elev">

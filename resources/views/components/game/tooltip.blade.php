@@ -6,12 +6,13 @@
 @php
     $average = $game->reviews_avg_star ?? null;
     $count = $game->reviews_count ?? 0;
-    $verdict = match (true) {
-        $count === 0 => 'No reviews yet',
-        $average >= 4.5 => 'Very Positive',
-        $average >= 3.5 => 'Positive',
-        $average >= 2.5 => 'Mixed',
-        default => 'Negative',
+    // Warna sama dengan x-game.verdict: hijau = positif, kuning = beragam, pink = negatif.
+    [$verdict, $verdictTone] = match (true) {
+        $count === 0 => ['No reviews yet', 'text-soft'],
+        $average >= 4.5 => ['Very Positive', 'text-buy'],
+        $average >= 3.5 => ['Positive', 'text-buy'],
+        $average >= 2.5 => ['Mixed', 'text-star'],
+        default => ['Negative', 'text-accent'],
     };
 @endphp
 <template data-game-tip-content>
@@ -31,7 +32,7 @@
     </div>
     <div class="mt-3 rounded-sm border border-line bg-fg/5 p-2.5 text-sm">
         <p class="text-xs text-soft">Overall User Reviews</p>
-        <p><span class="font-bold text-accent-2">{{ $verdict }}</span> @if ($count > 0)<span class="text-soft">({{ $count }} {{ Str::plural('review', $count) }})</span>@endif</p>
+        <p><span class="font-bold {{ $verdictTone }}">{{ $verdict }}</span> @if ($count > 0)<span class="text-soft">({{ $count }} {{ Str::plural('review', $count) }})</span>@endif</p>
     </div>
     <p class="mt-3 text-xs text-soft">User tags:</p>
     <div class="mt-1 flex flex-wrap gap-1.5">

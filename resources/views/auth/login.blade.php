@@ -11,6 +11,6 @@
             <x-form.checkbox name="remember" label="Remember me" />
             <x-ui.button type="submit" block>Log in</x-ui.button>
         </form>
-        <p class="mt-4 text-center text-sm text-muted">Don't have an account? <a href="{{ route('register') }}" class="text-accent-2 hover:underline">Sign up</a></p>
+        <p class="mt-4 text-center text-sm text-muted">Don't have an account? <a href="{{ route('register') }}" class="text-fg hover:underline">Sign up</a></p>
     </x-ui.panel>
 @endsection
