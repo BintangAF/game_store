@@ -8,7 +8,9 @@ use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
+use Filament\Forms\Components\Repeater;
 use Filament\Schemas\Schema;
+use Filament\Schemas\Components\Section;
 
 class GameForm
 {
@@ -68,15 +70,47 @@ class GameForm
                     ->columnSpanFull()
                     ->autosize()
                     ->trim(),
-                FileUpload::make('cover_image_path')
+                    FileUpload::make('cover_image_path')
                     ->label('Cover image')
+                    ->helperText('16:9, maks. 4 MB. Klik X untuk menghapus, atau unggah file baru untuk mengganti.')
                     ->disk('public')
                     ->directory('games/covers')
                     ->visibility('public')
                     ->image()
                     ->imageAspectRatio('16:9')
                     ->automaticallyOpenImageEditorForAspectRatio()
-                    ->maxSize(4096), // 4 MB
+                    ->imagePreviewHeight('180')
+                    ->deletable()
+                    ->openable()
+                    ->maxSize(4096) // 4 MB
+                    ->columnSpanFull(),
+                Section::make('Screenshots')
+                    ->description('Tampil di galeri halaman game, sesuai urutan di sini.')
+                    ->columnSpanFull()
+                    ->schema([
+                        Repeater::make('gameImages')
+                            ->hiddenLabel()
+                            ->relationship('gameImages')
+                            ->orderColumn('sort_order')
+                            ->reorderable()
+                            ->grid(['default' => 1, 'md' => 2, 'xl' => 3])
+                            ->addActionLabel('Add screenshot')
+                            ->maxItems(20)
+                            ->schema([
+                                FileUpload::make('image_path')
+                                    ->hiddenLabel()
+                                    ->required()
+                                    ->disk('public')
+                                    ->directory('games/screenshots')
+                                    ->visibility('public')
+                                    ->image()
+                                    ->imageAspectRatio('16:9')
+                                    ->automaticallyOpenImageEditorForAspectRatio()
+                                    ->imagePreviewHeight('140')
+                                    ->openable()
+                                    ->maxSize(4096),
+                            ]),
+                    ]),
                 FileUpload::make('game_file_path')
                     ->label('Game file')
                     ->directory('games/files')

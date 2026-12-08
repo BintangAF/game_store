@@ -15,6 +15,18 @@ class OrderItem extends Model
 {
     use HasFactory;
 
+    protected static function booted(): void
+    {
+        $recalculate = function (OrderItem $item) {
+            $order = $item->order;
+
+            $order?->update(['total_amount' => $order->items()->sum('price_at_purchase')]);
+        };
+
+        static::saved($recalculate);
+        static::deleted($recalculate);
+    }
+
     protected function casts()
     {
         return ['price_at_purchase' => 'decimal:2'];

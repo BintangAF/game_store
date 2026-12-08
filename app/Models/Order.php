@@ -15,6 +15,20 @@ class Order extends Model
 {
     use HasFactory;
 
+    public const STATUSES = [
+        'pending' => 'Pending',
+        'paid' => 'Paid',
+        'failed' => 'Failed',
+        'refunded' => 'Refunded',
+    ];
+
+    public const STATUS_COLORS = [
+        'pending' => 'warning',
+        'paid' => 'success',
+        'failed' => 'danger',
+        'refunded' => 'gray',
+    ];
+
     protected function casts()
     {
         return ['total_amount' => 'decimal:2'];
