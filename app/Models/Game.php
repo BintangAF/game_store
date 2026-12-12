@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Guarded;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Support\Str;
+use App\Support\PublicImage;
 
 #[Table(key: 'game_id')]
 #[Fillable([
@@ -54,6 +55,20 @@ class Game extends Model
             if ($game->isDirty('game_title')) {
                 $game->slug = static::createUniqueSlug($game->game_title, $game->game_id);
             }
+        });
+
+                static::updated(function (Game $game) {
+            if ($game->wasChanged('cover_image_path')) {
+                PublicImage::deleteIfUnused($game->getOriginal('cover_image_path'));
+            }
+        });
+
+        static::deleting(function (Game $game) {
+            $game->gameImages()->get()->each->delete();
+        });
+
+        static::deleted(function (Game $game) {
+            PublicImage::deleteIfUnused($game->cover_image_path);
         });
     }
 

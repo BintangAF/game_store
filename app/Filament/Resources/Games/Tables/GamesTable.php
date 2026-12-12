@@ -10,6 +10,7 @@ use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Table;
 
 class GamesTable
@@ -18,6 +19,11 @@ class GamesTable
     {
         return $table
             ->columns([
+                ImageColumn::make('cover_image_path')
+                    ->label('Cover')
+                    ->disk('public')
+                    ->imageHeight(50)
+                    ->extraImgAttributes(['class' => 'rounded object-cover aspect-video w-auto']),
                 TextColumn::make('game_title')
                     ->label('Title')
                     ->searchable()
