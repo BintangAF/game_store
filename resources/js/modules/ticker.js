@@ -1,59 +1,59 @@
-// Pemberitahuan bergeser di header: item aktif naik keluar, item berikutnya naik dari bawah.
-// Berhenti saat kursor atau fokus ada di atasnya dan saat tab tersembunyi.
-// Tidak berputar bila pengguna meminta gerakan dikurangi.
-// HTML: <div data-js="ticker" data-interval="4000"> <a data-ticker-item>...</a> ... </div>
-const STATE = {
-    idle: ['translate-y-full', 'opacity-0'],
-    active: ['translate-y-0', 'opacity-100'],
-    exit: ['-translate-y-full', 'opacity-0'],
-};
-const ALL = [...new Set(Object.values(STATE).flat())];
-
+// Pemberitahuan berjalan di header: label di kiri DIAM, teks di kanan bergerak menyamping (marquee).
+// Gerakannya dibuat CSS (css/components/ticker.css). Modul ini:
+//   1) mengulang item sampai satu grup lebih lebar dari layar, supaya putarannya tidak menyisakan ruang kosong
+//   2) mengatur durasi putaran dari kecepatan (data-speed = piksel per detik)
+//   3) mengganti label yang terlihat di kiri (POPULAR / SOON) sesuai teks yang sedang masuk di tepi kiri
+// HTML: lihat views/components/ui/ticker.blade.php
 export default function ticker(el) {
-    const items = [...el.querySelectorAll('[data-ticker-item]')];
-    if (items.length < 2) return; // satu item saja: tampil tetap
+    const groups = el.querySelectorAll('[data-ticker-group]');
+    if (groups.length < 2) return;
 
-    const interval = Number(el.dataset.interval ?? 4000);
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let current = 0;
-    let timer = null;
+    const viewport = el.querySelector('.ticker-viewport');
+    const badges = [...el.querySelectorAll('[data-ticker-badge]')];
+    const [first, second] = groups;
+    const speed = Number(el.dataset.speed ?? 45);
+    const originals = [...first.children].map((node) => node.cloneNode(true));
 
-    const setState = (item, state) => {
-        item.classList.remove(...ALL);
-        item.classList.add(...STATE[state]);
+    const copyOf = (node) => {
+        const copy = node.cloneNode(true);
+        copy.setAttribute('aria-hidden', 'true');
+        copy.tabIndex = -1;
+        return copy;
     };
 
-    const next = () => {
-        const target = (current + 1) % items.length;
-        const incoming = items[target];
-
-        // Taruh item masuk di bawah tanpa animasi, supaya selalu naik dari bawah.
-        incoming.classList.add('transition-none');
-        setState(incoming, 'idle');
-        void incoming.offsetHeight; // paksa browser menerapkan posisi awal
-        incoming.classList.remove('transition-none');
-
-        setState(items[current], 'exit');
-        setState(incoming, 'active');
-        current = target;
+    const showBadge = (label) => {
+        badges.forEach((b) => b.classList.toggle('invisible', b.dataset.tickerBadge !== label));
     };
 
-    const start = () => {
-        if (reduced || timer) return;
-        timer = setInterval(next, interval);
+    // Teks yang baru masuk di jalur sempit tepi kiri menentukan label yang tampil.
+    const inStrip = new Set();
+    const observer = new IntersectionObserver(
+        (entries) => {
+            entries.forEach((e) => (e.isIntersecting ? inStrip.add(e.target) : inStrip.delete(e.target)));
+            if (!inStrip.size) return;
+            const newest = [...inStrip].reduce((a, b) => (a.getBoundingClientRect().left > b.getBoundingClientRect().left ? a : b));
+            showBadge(newest.dataset.label);
+        },
+        { root: viewport, rootMargin: '0px -88% 0px 0px' },
+    );
+
+    const build = () => {
+        observer.disconnect();
+        inStrip.clear();
+
+        first.replaceChildren(...originals.map((node) => node.cloneNode(true)));
+
+        let guard = 0;
+        while (first.offsetWidth < window.innerWidth && guard++ < 12) {
+            originals.forEach((node) => first.appendChild(copyOf(node)));
+        }
+
+        second.replaceChildren(...[...first.children].map(copyOf));
+        el.style.setProperty('--ticker-duration', `${first.offsetWidth / speed}s`);
+
+        el.querySelectorAll('[data-ticker-item]').forEach((item) => observer.observe(item));
     };
-    const stop = () => {
-        clearInterval(timer);
-        timer = null;
-    };
 
-    items.forEach((item, i) => setState(item, i === 0 ? 'active' : 'idle'));
-
-    el.addEventListener('mouseenter', stop);
-    el.addEventListener('mouseleave', start);
-    el.addEventListener('focusin', stop);
-    el.addEventListener('focusout', start);
-    document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
-
-    start();
+    build();
+    document.fonts?.ready.then(build); // ukur ulang setelah font termuat, lebar teks bisa berubah
 }

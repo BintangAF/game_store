@@ -13,6 +13,9 @@
 @import './base.css';
 @import './components/placeholder.css';
 @import './components/menu-fill.css';
+@import './components/nav-underline.css';
+@import './components/toast.css';
+@import './components/ticker.css';
 
 /* Sumber bawaan Laravel (jangan dihapus) */
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';

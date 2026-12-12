@@ -27,6 +27,10 @@
             <x-nav.mega label="Categories" :href="route('search')">
                 @if (! empty($navMenu['categories']))
                     <p class="mb-3 text-xs font-extrabold uppercase tracking-[2px] text-soft">Top categories</p>
+                    @php
+                        // Warna ubin bergantian: merah, oranye, kuning, hijau, tosca, biru, ungu, pink (token cat-1 ... cat-8 di theme.css)
+                        $catTints = ['from-cat-1/60', 'from-cat-2/60', 'from-cat-3/60', 'from-cat-4/60', 'from-cat-5/60', 'from-cat-6/60', 'from-cat-7/60', 'from-cat-8/60'];
+                    @endphp
                     <div class="mb-4 grid grid-cols-3 gap-3 lg:grid-cols-6">
                         @foreach ($navMenu['categories'] as $cat)
                             <a href="{{ route('search', ['category' => $cat->category_id]) }}" class="relative block aspect-video overflow-hidden rounded-lg transition duration-150 hover:scale-[0.97]">
@@ -35,7 +39,7 @@
                                 @else
                                     <x-ui.placeholder :hue="($cat->category_id * 47) % 360" class="absolute inset-0" />
                                 @endif
-                                <span class="absolute inset-0 bg-linear-to-br from-accent-2/50 to-deep/60"></span>
+                                <span class="absolute inset-0 bg-linear-to-br {{ $catTints[$loop->index % count($catTints)] }} to-deep/60"></span>
                                 <span class="absolute inset-0 flex items-center justify-center p-2">
                                     <span class="max-w-full truncate rounded-sm bg-fg px-2.5 py-1 text-xs font-extrabold uppercase text-deep">{{ $cat->category_name }}</span>
                                 </span>

@@ -7,6 +7,7 @@ use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\GameController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\LibraryController;
+use App\Http\Controllers\MidtransWebhookController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ReviewController;
@@ -61,9 +62,18 @@ Route::middleware('auth')->group(function () {
     Route::put('/account/password', [AccountController::class, 'updatePassword'])->name('account.password');
 
 
-    // Checkout (view-nya dikerjakan Maul)
+    // Klaim game gratis: langsung masuk library/koleksi tanpa pembayaran
+    Route::post('/claim', [LibraryController::class, 'claim'])->name('games.claim');
+
+    // Checkout + pembayaran Midtrans
     Route::get('/checkout/payment', [CheckoutController::class, 'payment'])->name('checkout.payment');
     Route::get('/checkout/review', [CheckoutController::class, 'review'])->name('checkout.review');
     Route::post('/checkout', [CheckoutController::class, 'store'])->name('checkout.store');
     Route::get('/checkout/status', [CheckoutController::class, 'status'])->name('checkout.status');
+    Route::get('/checkout/sync', [CheckoutController::class, 'sync'])->name('checkout.sync');
+    Route::post('/checkout/cancel', [CheckoutController::class, 'cancel'])->name('checkout.cancel');
 });
+
+// Notifikasi (webhook) dari server Midtrans: publik, tanpa login. Diamankan dengan signature_key.
+// Daftarkan URL-nya di dashboard Midtrans: Settings > Configuration > Payment Notification URL.
+Route::post('/midtrans/notification', MidtransWebhookController::class)->name('midtrans.notification');

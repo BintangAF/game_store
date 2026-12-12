@@ -9,7 +9,14 @@
     purple   #8E1EA2  aksen sekunder (ungu)
     pink     #FF5FCF  aksen utama (pink)
     green    #08CB00  tombol keranjang (hijau)
+    red      #E5484D  merah  (induk warna pelangi)
+    orange   #F5851F  oranye (induk warna pelangi)
+    yellow   #F6C453  kuning (induk warna pelangi)
+    teal     #14B8C4  tosca  (induk warna pelangi)
+    blue     #3B82F6  biru   (induk warna pelangi)
   Nama semantik di bawah (accent, accent-2, buy, ...) menyebut PERAN, jadi tinggal diarahkan ke warna dasar.
+  Warna pelangi: induknya (red, orange, yellow, teal, blue + green, purple, pink) ada di @theme pertama,
+  anaknya cat-1 ... cat-8 ada di @theme inline. Dipakai ubin kategori di mega menu (partials/header/store-nav).
 */
 /* Font judul/menu: Block Craft (hanya satu tebal, jadi jangan dipasangkan dengan font-bold). */
 
@@ -17,9 +24,14 @@
 @theme {
     --color-semidark: #1A1A1D;
     --color-cream: #fdf7f2;
-    --color-purple: #8E1EA2;
+    --color-purple: #A100FF;
     --color-pink: #FF5FCF;
     --color-green: #08CB00;
+    --color-red: #E5484D;
+    --color-orange: #F5851F;
+    --color-yellow: #F6C453;
+    --color-teal: #14B8C4;
+    --color-blue: #3B82F6;
 
     --font-display: 'Pixelify Sans', 'Inter', ui-sans-serif, system-ui, sans-serif;
     --font-sansation: 'Sansation', 'Inter', ui-sans-serif, system-ui, sans-serif;
@@ -49,5 +61,14 @@
     --color-header-top: #000000;
     --color-header-nav: #222831;
     --color-buy: var(--color-green);
+    /* Anak warna pelangi untuk ubin kategori. Urutan = urutan ubin. Ganti tujuannya untuk menukar warna. */
+    --color-cat-1: var(--color-red);
+    --color-cat-2: var(--color-orange);
+    --color-cat-3: var(--color-yellow);
+    --color-cat-4: var(--color-green);
+    --color-cat-5: var(--color-teal);
+    --color-cat-6: var(--color-blue);
+    --color-cat-7: var(--color-purple);
+    --color-cat-8: var(--color-pink);
     --drop-shadow-arrow: 0 1px 4px rgb(0 0 0 / 0.8);
 }
