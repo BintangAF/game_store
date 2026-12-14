@@ -1,6 +1,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>@yield('title', config('app.name')) | vIRRATE</title>
+<title>@yield('title', config('app.name')) | VIRRATE</title>
 @php
     // Muat font lebih awal agar teks tidak sempat tampil dengan font cadangan lalu berpindah.
     $preloadFonts = [

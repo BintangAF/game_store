@@ -33,6 +33,10 @@ class UsersTable
                 //     ->isoDateTimeTooltip()
                 //     ->sortable(),
                 TextColumn::make('role.role_name'),
+                TextColumn::make('orders_count')
+                    ->label('Orders')
+                    ->counts('orders')
+                    ->sortable(),
                 TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()

@@ -1,0 +1,44 @@
+/*
+  Notifikasi pop-up (toast): jatuh dari atas tengah dengan sedikit memantul, lalu terangkat lagi saat ditutup.
+  Markup ada di views/partials/flash.blade.php, perilaku (hilang otomatis, tombol tutup) di js/modules/toast.js.
+*/
+@keyframes toast-in {
+    from { transform: translateY(-160%); opacity: 0; }
+    to   { transform: translateY(0);     opacity: 1; }
+}
+
+@keyframes toast-out {
+    from { transform: translateY(0);     opacity: 1; }
+    to   { transform: translateY(-160%); opacity: 0; }
+}
+
+@keyframes toast-bar {
+    from { transform: scaleX(1); }
+    to   { transform: scaleX(0); }
+}
+
+.toast {
+    animation: toast-in 520ms cubic-bezier(0.22, 1.25, 0.36, 1) both; /* angka 1.25 = memantul sedikit */
+}
+
+.toast[data-leaving] {
+    animation: toast-out 320ms ease-in both;
+}
+
+/* Garis kecil di bawah yang menyusut sesuai sisa waktu; berhenti saat kursor di atas notifikasi */
+.toast-bar {
+    transform-origin: left;
+    animation: toast-bar linear both;
+}
+
+.toast:hover .toast-bar {
+    animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .toast,
+    .toast[data-leaving],
+    .toast-bar {
+        animation: none;
+    }
+}

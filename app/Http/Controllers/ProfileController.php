@@ -13,10 +13,17 @@ class ProfileController extends Controller
     {
         $user = auth()->user();
 
+        // Order pending yang tak pernah dibayar ditandai gagal sebelum riwayat ditampilkan
+        \App\Services\OrderFulfillment::expireStale($user->user_id);
+
         return view('profile.show', [
             'user' => $user,
             'library' => LibraryController::libraryFor($user->user_id),
-            'orders' => \App\Models\Order::with('items.game')->where('user_id', $user->user_id)->latest()->get(),
+            'orders' => \App\Models\Order::with('items.game')
+                ->where('user_id', $user->user_id)
+                ->latest('created_at')->latest('order_id')
+                ->paginate(5, ['*'], 'orders_page')
+                ->fragment('orders'),
         ]);
     }
 

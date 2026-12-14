@@ -1,0 +1,36 @@
+/*
+  Teks berjalan di header (label di kiri diam, hanya area teks yang bergerak).
+  Track berisi dua grup yang sama; digeser -50% lalu diulang, jadi tampak tanpa ujung.
+  Durasi (--ticker-duration) diisi js/modules/ticker.js dari kecepatan. Berhenti saat kursor atau fokus di atasnya.
+  Markup: views/components/ui/ticker.blade.php
+*/
+@keyframes ticker-scroll {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+}
+
+.ticker-viewport {
+    /* Tepi kiri-kanan area teks memudar supaya teks masuk dan keluar dengan halus */
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+}
+
+.ticker-track {
+    animation: ticker-scroll var(--ticker-duration, 40s) linear infinite;
+}
+
+.ticker:hover .ticker-track,
+.ticker:focus-within .ticker-track {
+    animation-play-state: paused;
+}
+
+/* Pengguna memilih gerakan dikurangi: diam, hanya grup pertama yang tampil */
+@media (prefers-reduced-motion: reduce) {
+    .ticker-track {
+        animation: none;
+    }
+
+    .ticker-track > [data-ticker-group]:nth-child(2) {
+        display: none;
+    }
+}

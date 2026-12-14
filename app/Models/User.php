@@ -72,4 +72,14 @@ class User extends Authenticatable implements FilamentUser, HasName
     {
         return $this->hasMany(Library::class, 'user_id');
     }
+
+    public function orders()
+    {
+        return $this->hasMany(Order::class, 'user_id');
+    }
+
+    public function orderItems()
+    {
+        return $this->hasManyThrough(OrderItem::class, Order::class, 'user_id', 'order_id', 'user_id', 'order_id');
+    }
 }

@@ -32,12 +32,12 @@
                         @method('PUT')
                         <input type="hidden" name="editing" value="{{ $review->review_id }}">
 
-                        <p class="mb-1 text-xs font-bold text-accent-2">Your rating</p>
+                        <p class="mb-1 text-xs font-bold text-fg">Your rating</p>
                         <x-review.star-input name="star" :idPrefix="'edit-'.$review->review_id" :selected="$editing ? old('star') : $review->star" />
                         @if ($editing)<x-form.field-error name="star" />@endif
 
                         <div class="mb-3">
-                            <label for="edit-body-{{ $review->review_id }}" class="mb-1 block text-xs font-bold text-accent-2">Review (optional)</label>
+                            <label for="edit-body-{{ $review->review_id }}" class="mb-1 block text-xs font-bold text-fg">Review (optional)</label>
                             <textarea id="edit-body-{{ $review->review_id }}" name="body" rows="4"
                                       class="min-h-24 w-full resize-y rounded-sm border border-line bg-panel px-3 py-2.5 text-sm text-fg outline-none placeholder:text-soft focus:border-accent-2">{{ $editing ? old('body') : $review->body }}</textarea>
                             @if ($editing)<x-form.field-error name="body" />@endif

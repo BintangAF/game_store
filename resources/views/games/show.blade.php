@@ -13,7 +13,7 @@
     @endphp
     <x-ui.breadcrumb :items="$crumbs" />
 
-    <h1 class="mb-4 break-words text-2xl font-black md:text-3xl">{{ $game->game_title }}</h1>
+    <h1 class="mb-4 break-words text-xl font-black sm:text-2xl md:text-3xl">{{ $game->game_title }}</h1>
 
     {{-- Mobile: galeri, info, lalu sisanya. Desktop: info menempel di kanan selama konten kiri digulir. --}}
     <div class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_20.25rem]">

@@ -1,0 +1,40 @@
+PEMBAYARAN MIDTRANS + LIBRARY + CLAIM GAME GRATIS
+=================================================
+
+1. Ekstrak zip ini, salin ISINYA ke folder proyek game_store (timpa file yang sama).
+   Catatan: file disusun dari game_store-backup (3).zip. Bila sejak itu kamu mengubah file yang ikut ditimpa
+   (lihat daftar di bawah), gabungkan manual.
+
+2. Di terminal proyek:
+     composer require midtrans/midtrans-php:^2.6
+     php artisan migrate
+     php artisan view:clear
+
+3. Tambahkan ke .env (kunci sandbox dari temanmu):
+     MIDTRANS_SERVER_KEY=...
+     MIDTRANS_CLIENT_KEY=...
+     MIDTRANS_IS_PRODUCTION=false
+     MIDTRANS_VERIFY_SSL=false
+   Lalu:  php artisan config:clear
+
+4. npm run dev  (bila sedang jalan, cukup Ctrl+F5 di browser)
+
+5. Uji:  php artisan test --filter=PaymentFlowTest
+   Uji manual + pengaturan webhook (ngrok): baca docs/10-PEMBAYARAN-MIDTRANS.md
+
+FILE BARU
+  app/Services/MidtransService.php, app/Services/OrderFulfillment.php
+  app/Http/Controllers/MidtransWebhookController.php
+  database/migrations/2026_12_01_000000_add_payment_columns_to_orders_table.php
+  database/migrations/2026_12_01_000001_backfill_libraries_from_paid_orders.php
+  resources/views/components/checkout/{stepper,payment-option,order-summary}.blade.php (sebelumnya kosong)
+  tests/Feature/PaymentFlowTest.php, docs/10-PEMBAYARAN-MIDTRANS.md
+
+FILE YANG DITIMPA
+  .env.example, bootstrap/app.php (CSRF webhook), config/services.php, routes/web.php
+  app/Models/Order.php
+  app/Http/Controllers/{CheckoutController,LibraryController,GameController,HomeController,CartController,ProfileController}.php
+  database/seeders/DatabaseSeeder.php
+  resources/views/checkout/{payment,review,status}.blade.php
+  resources/views/profile/sections/orders.blade.php, collection/index.blade.php
+  resources/views/games/sections/buy-box.blade.php, home/sections/featured-carousel.blade.php

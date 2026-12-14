@@ -6,7 +6,7 @@
 @php
     $summary = Str::limit(trim(strip_tags((string) ($game->game_desc ?? ''))), 280);
 @endphp
-<aside aria-label="Summary of {{ $game->game_title }}" class="rounded-md border border-line bg-panel p-5 shadow-elev backdrop-blur-md">
+<aside aria-label="Summary of {{ $game->game_title }}" class="rounded-md border border-line bg-panel p-5 max-md:p-4 shadow-elev backdrop-blur-md">
     <x-game.cover :game="$game" class="aspect-[460/215] w-full rounded-sm border border-line" />
 
     @if ($summary !== '')

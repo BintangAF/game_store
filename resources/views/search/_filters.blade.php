@@ -18,7 +18,7 @@
 
         {{-- Kategori & tag --}}
         <div class="mb-3">
-            <label for="tag-search" class="mb-1 block text-xs font-bold text-accent-2">Filter by category &amp; tag</label>
+            <label for="tag-search" class="mb-1 block text-xs font-bold text-fg">Filter by category &amp; tag</label>
             <input id="tag-search" data-tag-search type="search" placeholder="Search categories/tags..."
                    class="w-full border border-line bg-deep px-3 py-2 text-sm text-fg outline-none placeholder:text-soft focus:border-accent-2">
             <p class="mt-1.5 text-[0.7rem] leading-snug text-soft">Click once to include, twice to exclude, three times to clear.</p>

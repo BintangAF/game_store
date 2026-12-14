@@ -9,23 +9,26 @@
     <input id="drawer-toggle" type="checkbox" class="peer sr-only">
     @include('partials.header.mobile-drawer')
 
-    <header class="sticky top-0 z-30" data-js="header-scroll">
+    <header class="relative z-30 md:sticky md:top-0" data-js="header-scroll">
+        {{-- Mobile: header ala Steam. Tidak menempel saat digulir. Desktop memakai dua baris di bawahnya. --}}
+        @include('partials.header.mobile-bar')
+
         {{-- Header atas: logo dan pengumuman --}}
-        <div class="relative z-20 border-b border-line bg-header-top/50 shadow-elev backdrop-blur-sm">
+        <div class="relative z-20 border-b border-line max-md:hidden bg-header-top/50 shadow-elev backdrop-blur-sm">
             <div data-header-top>
                 @include('partials.header.top')
             </div>
         </div>
 
         {{-- Navigasi toko --}}
-        <div class="relative z-10 border-b border-line bg-header-nav/40 shadow-elev backdrop-blur-sm">
+        <div class="relative z-10 border-b border-line max-md:hidden bg-header-nav/40 shadow-elev backdrop-blur-sm">
             <div data-header-store>
                 @include('partials.header.store-nav')
             </div>
         </div>
     </header>
 
-    <main class="mx-auto w-full max-w-[1240px] flex-1 px-5 pb-16 pt-7">
+    <main class="mx-auto w-full max-w-[1240px] flex-1 px-4 pb-12 pt-5 md:px-5 md:pb-16 md:pt-7">
         @include('partials.flash')
         @yield('content')
     </main>

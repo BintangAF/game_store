@@ -21,10 +21,10 @@
         </x-nav.link>
     </nav>
 
-    {{-- Pemberitahuan bergeser: mengisi ruang kosong di kanan menu (desktop). Hilang sendiri bila kosong. --}}
+    {{-- Pemberitahuan berjalan menyamping: mengisi ruang kosong di kanan menu (desktop). Hilang sendiri bila kosong. --}}
     @if (! empty($headerNotices))
         <div class="hidden min-w-0 flex-1 justify-end md:flex">
-            <x-ui.ticker :items="$headerNotices" class="w-full max-w-md" />
+            <x-ui.ticker :items="$headerNotices" class="w-full max-w-2xl" />
         </div>
     @endif
 

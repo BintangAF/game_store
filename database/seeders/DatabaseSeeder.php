@@ -26,6 +26,7 @@ class DatabaseSeeder extends Seeder
         // dan lewati data factory di bawah. Hapus blok ini untuk kembali ke data factory.
         if (is_file(database_path('seeders/data/store.json'))) {
             $this->call(StoreDataSeeder::class);
+            \App\Services\OrderFulfillment::backfillLibraries();
 
             return;
         }
@@ -97,5 +98,8 @@ class DatabaseSeeder extends Seeder
                 ]);
             }
         }
+
+        // Library mengikuti order paid (Koleksi + menu Library admin)
+        \App\Services\OrderFulfillment::backfillLibraries();
     }
 }

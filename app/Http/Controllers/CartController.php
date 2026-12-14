@@ -27,6 +27,10 @@ class CartController extends Controller
             return back()->with('status', 'You already own this game.');
         }
 
+        if (static::unitPrice(Game::findOrFail($data['game_id'])) <= 0) {
+            return back()->with('status', 'This game is free. Use the Claim button to add it to your collection.');
+        }
+
         Cart::firstOrCreate(['user_id' => $user->user_id, 'game_id' => $data['game_id']]);
 
         return back()->with('status', 'Added to cart.');
@@ -46,14 +50,18 @@ class CartController extends Controller
         return back()->with('status', 'Cart cleared.');
     }
 
-    /** Total rupiah. Bila nanti ada discount_percent, hitung di sini. */
+    /** Harga satu game dalam rupiah bulat (sudah termasuk diskon bila ada). Dipakai keranjang, order, dan Midtrans. */
+    public static function unitPrice(Game $game): int
+    {
+        $price = (float) $game->game_price;
+        $discount = $game->discount_percent ?? null;
+
+        return (int) round($discount ? $price * (100 - $discount) / 100 : $price);
+    }
+
+    /** Total rupiah (jumlah harga bulat tiap game, sama persis dengan gross_amount di Midtrans). */
     public static function total($items): float
     {
-        return (float) $items->sum(function ($item) {
-            $price = (float) $item->game->game_price;
-            $discount = $item->game->discount_percent ?? null;
-
-            return $discount ? $price * (100 - $discount) / 100 : $price;
-        });
+        return (float) $items->sum(fn ($item) => static::unitPrice($item->game));
     }
 }
