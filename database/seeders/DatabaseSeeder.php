@@ -36,21 +36,14 @@ class DatabaseSeeder extends Seeder
             OperatingSystemSeeder::class,
             RoleSeeder::class,
             TagSeeder::class,
-        ]);
-
-        User::factory()->create([
-            'username' => 'admin',
-            'email' => 'admin@mail.com',
-            'password' => 123,
-            'role_id' => 1,
-        ]);
+            AdminSeeder::class,
+        ]);        
 
         // Akun contoh untuk mencoba toko: demo@mail.com / password
         $demo = User::factory()->create([
             'username' => 'demo',
             'email' => 'demo@mail.com',
-            'password' => 123,
-            'role_id' => 2,
+            'password' => 123,            
         ]);
 
         User::factory(10)->create([
