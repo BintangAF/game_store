@@ -1,4 +1,3 @@
-{{-- Poster: gambar saja + tombol harga di bawahnya. Info lengkap ada di tooltip hover. Klik = ke detail game. --}}
 @props(['game'])
 <div data-game-tip class="group flex flex-col transition duration-300 hover:-translate-y-1">
     <a href="{{ route('games.show', $game->slug) }}" aria-label="{{ $game->game_title }}"

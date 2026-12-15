@@ -1,8 +1,3 @@
-// Filter kategori/tag bergaya "klik sekali sertakan, dua kali kecualikan, tiga kali hapus".
-// Pasang: <form data-js="tag-filter"> berisi tombol <button data-tag-chip data-name="tag" data-value="5" data-state="0|1|2">.
-// Status 1 = sertakan  -> input hidden  name[]      (mis. tag[])
-// Status 2 = kecualikan -> input hidden name_not[]  (mis. tag_not[])
-// Kotak <input data-tag-search> menyaring chip berdasarkan teks. Tombol [data-tag-clear] menghapus semua pilihan chip.
 export default function tagFilter(form) {
     const chips = [...form.querySelectorAll('[data-tag-chip]')];
 
@@ -28,7 +23,7 @@ export default function tagFilter(form) {
     };
 
     chips.forEach((chip) => {
-        sync(chip); // keadaan awal dari server
+        sync(chip);
         chip.addEventListener('click', () => setState(chip, (Number(chip.dataset.state || 0) + 1) % 3));
     });
 

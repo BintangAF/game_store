@@ -1,4 +1,3 @@
-{{-- Koleksi = isi library user (game yang dibeli dan sudah dibayar, atau game gratis yang di-claim). Data: $library. --}}
 @extends('layouts.app')
 @section('title', 'Collection')
 @section('content')

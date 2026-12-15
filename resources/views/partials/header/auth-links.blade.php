@@ -1,5 +1,4 @@
 @auth
-    {{-- Menu akun gaya Steam: terbuka saat hover/fokus (tanpa JS) --}}
     @php $onProfile = request()->routeIs('profile*', 'account*'); @endphp
     <div class="group relative flex items-center">
         <a href="{{ route('profile') }}" @class([

@@ -1,4 +1,3 @@
-{{-- Form daftar. POST ke route register.store. --}}
 @extends('layouts.auth')
 @section('title', 'Sign up')
 @section('content')

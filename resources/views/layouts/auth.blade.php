@@ -1,4 +1,3 @@
-{{-- Kerangka halaman masuk dan daftar: kotak form di tengah, tanpa navbar. --}}
 <!DOCTYPE html>
 <html lang="en">
 <head>

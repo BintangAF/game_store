@@ -1,4 +1,3 @@
-{{-- Detail akun / Keamanan (gaya Steam): informasi akun + ganti sandi. Data: $user. --}}
 @extends('layouts.app')
 @section('title', 'Account details')
 @php

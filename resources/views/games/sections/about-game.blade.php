@@ -1,4 +1,3 @@
-{{-- Deskripsi. Data: $game->game_desc. Kategori dan tag tampil di kolom info (sections/summary). --}}
 <x-ui.panel>
     <h2 class="mb-3 border-b border-line pb-2 text-lg font-black">About this game</h2>
     @if (filled($game->game_desc ?? null))

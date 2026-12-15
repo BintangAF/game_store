@@ -1,4 +1,3 @@
-{{-- Foto profil, atau huruf pertama username bila belum ada foto. <x-ui.avatar :user="$user" class="size-20 text-3xl" /> --}}
 @props(['user'])
 @php $name = $user->username ?? $user->name; @endphp
 @if ($user->avatar_path ?? null)

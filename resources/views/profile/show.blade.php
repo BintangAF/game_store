@@ -1,4 +1,3 @@
-{{-- Profil. Hanya menyusun section di profile/sections/. --}}
 @extends('layouts.app')
 @section('title', 'Profile')
 @section('content')

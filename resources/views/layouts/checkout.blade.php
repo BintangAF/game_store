@@ -1,4 +1,3 @@
-{{-- Kerangka checkout: header atas saja, konten lebih sempit. --}}
 <!DOCTYPE html>
 <html lang="en">
 <head>

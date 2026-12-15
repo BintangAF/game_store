@@ -1,4 +1,3 @@
-{{-- Daftar bertab. Data: $tabs = ['kunci' => ['label' => '...', 'games' => koleksi]]. JS: tabs. --}}
 <div data-js="tabs" class="mt-10">
     <div class="flex gap-1 overflow-x-auto pb-1" role="tablist">
         @foreach ($tabs as $key => $tab)

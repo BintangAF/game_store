@@ -1,4 +1,3 @@
-{{-- Ringkasan keranjang ala Steam. $total berupa angka (rupiah). --}}
 @props(['items', 'total'])
 <x-ui.panel class="lg:sticky lg:top-36">
     <div class="flex items-center justify-between gap-3 text-sm">

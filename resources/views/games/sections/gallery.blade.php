@@ -1,8 +1,3 @@
-{{--
-  Galeri ala Steam: layar utama 16:9 dan deretan thumbnail yang bisa digeser.
-  Data: $game->preview_video_path (opsional, jadi slide pertama), $game->cover_image_path (poster video),
-        $game->images (image_path, sort_order). JS: gallery.
---}}
 @php
     $videoPath = $game->preview_video_path ?? null;
     $poster = ($game->cover_image_path ?? null) ? Storage::url($game->cover_image_path) : null;
@@ -15,7 +10,7 @@
         $slides->push(['type' => 'image', 'image' => $image]);
     }
     if ($slides->isEmpty()) {
-        $slides->push(['type' => 'image', 'image' => null]); // placeholder jujur bila belum ada gambar
+        $slides->push(['type' => 'image', 'image' => null]);
     }
 @endphp
 <div data-js="gallery">
@@ -42,7 +37,6 @@
 
     @if ($slides->count() > 1)
         <div class="mt-2.5 flex items-center gap-2">
-            {{-- Tombol geser tampil hanya bila thumbnail melebihi lebar deretan (diatur gallery.js) --}}
             <button type="button" data-gallery-prev hidden aria-label="Scroll thumbnails left"
                     class="size-11 shrink-0 items-center justify-center rounded-sm bg-fg/8 text-fg transition hover:bg-fg/16 disabled:cursor-not-allowed disabled:opacity-40 [&:not([hidden])]:flex">
                 <svg aria-hidden="true" viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
@@ -59,7 +53,6 @@
                             @else
                                 <x-ui.placeholder :hue="($game->game_id * 47) % 360" class="h-full w-full" />
                             @endif
-                            {{-- Ikon putar: penanda bahwa thumbnail ini video, bukan gambar --}}
                             <span aria-hidden="true" class="absolute inset-0 flex items-center justify-center">
                                 <span class="flex size-8 items-center justify-center rounded-full bg-black/70">
                                     <svg viewBox="0 0 24 24" class="ml-0.5 size-4 text-fg" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
