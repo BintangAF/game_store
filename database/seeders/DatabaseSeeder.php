@@ -4,7 +4,6 @@ namespace Database\Seeders;
 
 use App\Models\Cart;
 use App\Models\Game;
-use App\Models\GameImage;
 use App\Models\Order;
 use App\Models\OrderItem;
 use App\Models\Review;
@@ -50,9 +49,7 @@ class DatabaseSeeder extends Seeder
             'password' => 123,
         ]);
 
-
-        Game::factory(24)->create();
-        GameImage::factory(20)->create();
+        Game::factory(24)->create();        
 
         // Demo punya 3 game dari order "paid" (muncul di Koleksi dan boleh menulis ulasan)
         $owned = Game::inRandomOrder()->take(3)->get();
