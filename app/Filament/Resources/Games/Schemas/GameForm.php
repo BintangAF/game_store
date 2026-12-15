@@ -129,24 +129,7 @@ class GameForm
                     })
                     ->openable()
                     ->maxSize(51200), // 50 MB
-                // ->columnSpanFull(),
-                FileUpload::make('gallery_video_path')
-                    ->label('Gallery video')
-                    ->helperText('maks. 50 MB. Klik X untuk menghapus, atau unggah file baru untuk mengganti.')
-                    ->disk('public')
-                    ->directory('games/videos/galleries')
-                    ->visibility('public')
-                    ->acceptedFileTypes(['video/mp4'])
-                    // ->preserveFilenames()
-                    ->deletable()
-                    ->deleteUploadedFileUsing(static function ($file): void {
-                        if (is_string($file)) {
-                            PublicAsset::deleteIfUnused($file);
-                        }
-                    })
-                    ->openable()
-                    ->maxSize(51200) // 50 MB
-                    ->columnSpanFull(),
+                // ->columnSpanFull(),                
                 Section::make('Screenshots')
                     ->description('Tampil di galeri halaman game, sesuai urutan di sini.')
                     ->columnSpanFull()
