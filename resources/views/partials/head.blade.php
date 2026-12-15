@@ -1,6 +1,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>@yield('title', config('app.name')) | VIRRATE</title>
+<link rel="icon" href="{{ asset('favicon.ico') }}" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="{{ asset('favicon-32.png') }}">
+<link rel="icon" type="image/png" sizes="192x192" href="{{ asset('icon-192.png') }}">
+<link rel="apple-touch-icon" href="{{ asset('apple-touch-icon.png') }}">
 @php
     $preloadFonts = [
         'node_modules/@fontsource/pixelify-sans/files/pixelify-sans-latin-500-normal.woff2',
