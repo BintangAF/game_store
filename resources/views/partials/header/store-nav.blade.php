@@ -1,8 +1,6 @@
-{{-- Baris toko: Telusuri, Rekomendasi, Kategori, pencarian, wishlist, masuk/daftar, keranjang. --}}
 <div class="border-t border-line">
     <div class="relative mx-auto flex max-w-[1240px] items-center gap-4 px-5 py-2">
         <nav class="hidden items-center gap-1 md:flex">
-            {{-- Panel lebar: isi pratinjau dari $navMenu (App\Support\NavMenu). --}}
             <x-nav.mega label="Browse" :href="route('search')">
                 <div class="flex gap-8">
                     <nav class="menu-fill w-52 shrink-0 [&>a]:block [&>a]:rounded-lg [&>a]:px-3 [&>a]:py-2 [&>a]:text-sm [&>a]:text-muted [&>a:hover]:text-fg [&>a:focus-visible]:text-fg">
@@ -28,7 +26,6 @@
                 @if (! empty($navMenu['categories']))
                     <p class="mb-3 text-xs font-extrabold uppercase tracking-[2px] text-soft">Top categories</p>
                     @php
-                        // Warna ubin bergantian: merah, oranye, kuning, hijau, tosca, biru, ungu, pink (token cat-1 ... cat-8 di theme.css)
                         $catTints = ['from-cat-1/60', 'from-cat-2/60', 'from-cat-3/60', 'from-cat-4/60', 'from-cat-5/60', 'from-cat-6/60', 'from-cat-7/60', 'from-cat-8/60'];
                     @endphp
                     <div class="mb-4 grid grid-cols-3 gap-3 lg:grid-cols-6">

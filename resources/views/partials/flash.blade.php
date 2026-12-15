@@ -1,11 +1,3 @@
-{{--
-  Notifikasi pop-up polos: jatuh dari atas tengah layar, hanya berisi pesan. Tanpa garis tepi, ikon, atau tombol.
-  Satu-satunya warna adalah garis tipis di bawah yang menyusut sebagai penanda sisa waktu:
-  hijau = sukses/info (4 detik), pink = kesalahan form (8 detik). Klik di mana saja pada notifikasi untuk menutup.
-  - session('status')  -> pesan sukses/info
-  - $errors            -> daftar kesalahan form
-  Animasi: css/components/toast.css, perilaku: js/modules/toast.js (data-js="toast").
---}}
 @if (session('status') || $errors->any())
     <div class="pointer-events-none fixed inset-x-0 top-4 z-[80] flex flex-col items-center gap-2 px-4" aria-live="polite">
         @if (session('status'))

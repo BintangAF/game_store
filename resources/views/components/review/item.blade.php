@@ -1,15 +1,12 @@
-{{-- Satu ulasan. $review: star, body, user->username, created_at.
-     Pemilik ulasan bisa Ubah & Hapus; admin (role_id 1) bisa Hapus. --}}
 @props(['review'])
 @php
     $me = auth()->user();
     $isOwner = $me && $me->user_id === $review->user_id;
     $canDelete = $isOwner || ($me && $me->role_id === 1);
-    $editing = (string) old('editing') === (string) $review->review_id; // buka form ubah bila validasinya gagal
+    $editing = (string) old('editing') === (string) $review->review_id;
     $edited = $review->updated_at && $review->created_at && $review->updated_at->gt($review->created_at);
 @endphp
 <article class="mb-2.5 rounded-sm border border-line bg-deep p-3.5">
-    {{-- Foto profil di kiri, lalu nama + tanggal, dan bintang di bawahnya --}}
     <div class="flex items-center gap-3">
         <x-ui.avatar :user="$review->user" class="size-10 text-sm" />
         <div class="min-w-0 flex-1">

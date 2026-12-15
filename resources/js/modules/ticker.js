@@ -1,9 +1,3 @@
-// Pemberitahuan berjalan di header: label di kiri DIAM, teks di kanan bergerak menyamping (marquee).
-// Gerakannya dibuat CSS (css/components/ticker.css). Modul ini:
-//   1) mengulang item sampai satu grup lebih lebar dari layar, supaya putarannya tidak menyisakan ruang kosong
-//   2) mengatur durasi putaran dari kecepatan (data-speed = piksel per detik)
-//   3) mengganti label yang terlihat di kiri (POPULAR / SOON) sesuai teks yang sedang masuk di tepi kiri
-// HTML: lihat views/components/ui/ticker.blade.php
 export default function ticker(el) {
     const groups = el.querySelectorAll('[data-ticker-group]');
     if (groups.length < 2) return;
@@ -25,7 +19,6 @@ export default function ticker(el) {
         badges.forEach((b) => b.classList.toggle('invisible', b.dataset.tickerBadge !== label));
     };
 
-    // Teks yang baru masuk di jalur sempit tepi kiri menentukan label yang tampil.
     const inStrip = new Set();
     const observer = new IntersectionObserver(
         (entries) => {
@@ -55,5 +48,5 @@ export default function ticker(el) {
     };
 
     build();
-    document.fonts?.ready.then(build); // ukur ulang setelah font termuat, lebar teks bisa berubah
+    document.fonts?.ready.then(build);
 }

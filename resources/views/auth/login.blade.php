@@ -1,4 +1,3 @@
-{{-- Form masuk. POST ke route login.store. --}}
 @extends('layouts.auth')
 @section('title', 'Log in')
 @section('content')

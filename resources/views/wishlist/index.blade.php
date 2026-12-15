@@ -1,4 +1,3 @@
-{{-- Wishlist. Data: $wishlist (game dari tabel wishlists). --}}
 @extends('layouts.app')
 @section('title', 'Wishlist')
 @section('content')

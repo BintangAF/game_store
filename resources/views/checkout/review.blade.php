@@ -1,9 +1,3 @@
-{{--
-  Checkout langkah 2: tinjau pesanan, lalu bayar.
-  ROUTE : checkout.review (GET /checkout/review)
-  DATA  : $items, $total, $method (->code, ->label)
-  Form POST ke checkout.store: membuat order "pending" + Snap token, lalu pindah ke halaman status.
---}}
 @extends('layouts.checkout')
 @section('title', 'Checkout: Review')
 @section('content')

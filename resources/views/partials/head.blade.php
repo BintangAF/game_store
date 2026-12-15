@@ -2,7 +2,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>@yield('title', config('app.name')) | VIRRATE</title>
 @php
-    // Muat font lebih awal agar teks tidak sempat tampil dengan font cadangan lalu berpindah.
     $preloadFonts = [
         'node_modules/@fontsource/pixelify-sans/files/pixelify-sans-latin-500-normal.woff2',
         'node_modules/@fontsource/pixelify-sans/files/pixelify-sans-latin-700-normal.woff2',

@@ -1,4 +1,3 @@
-{{-- Satu item keranjang ala Steam. $item->game adalah objek game. --}}
 @props(['item'])
 @php $game = $item->game; @endphp
 <div class="flex flex-col gap-4 rounded-md border border-line bg-panel p-4 shadow-elev backdrop-blur-md sm:flex-row">

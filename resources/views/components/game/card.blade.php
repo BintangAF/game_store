@@ -1,8 +1,3 @@
-{{--
-  Kartu gaya Steam: cover, judul, tag/kategori di dalam kartu, tombol harga di BAWAH kartu (terpisah).
-  Tombol harga = link ke detail game.
-  :wish="false" menyembunyikan tombol hati. :owned="true" (halaman Koleksi) mengubah tombol harga jadi "Download".
---}}
 @props(['game', 'wish' => true, 'owned' => false])
 <div data-game-tip class="group flex h-full flex-col transition duration-300 hover:-translate-y-1.5">
     <article class="flex flex-1 flex-col overflow-hidden rounded-none border border-line bg-panel shadow-elev backdrop-blur-md transition duration-300 group-hover:border-line-accent">
@@ -25,10 +20,8 @@
         </div>
 
         @php
-            // Di halaman pencarian: kategori/tag yang sedang dipilih di filter ditampilkan lebih dulu
             $pickedCategories = array_map('intval', \Illuminate\Support\Arr::wrap(request('category')));
             $pickedTags = array_map('intval', \Illuminate\Support\Arr::wrap(request('tag')));
-            // Selalu usahakan 4 chip: 2 kategori + 2 tag, dan kalau salah satunya kurang, digenapi dari yang lain.
             $allCategories = ($game->categories ?? collect())->sortByDesc(fn ($c) => in_array($c->category_id, $pickedCategories))->values();
             $allTags = ($game->tags ?? collect())->sortByDesc(fn ($t) => in_array($t->tag_id, $pickedTags))->values();
             $maxChips = 4;
@@ -43,14 +36,12 @@
             <h3 class="min-h-10 w-full line-clamp-2 font-display text-base font-black leading-tight text-fg max-md:min-h-0 max-md:line-clamp-1 max-md:text-sm">
                 <a href="{{ route('games.show', $game->game_id) }}" class="text-fg hover:text-accent-2">{{ $game->game_title }}</a>
             </h3>
-            {{-- Di mobile hanya chip pertama yang tampil supaya semua kartu sama tinggi --}}
             @foreach ($chips as $chip)
                 <x-ui.chip :kind="$chip['kind']" :id="$chip['id']" :class="$loop->first ? '' : 'max-md:hidden'">{{ $chip['name'] }}</x-ui.chip>
             @endforeach
         </div>
     </article>
 
-    {{-- Tombol harga di bawah kartu --}}
     <a href="{{ route('games.show', $game->game_id) }}"
        class="mt-1.5 flex items-center justify-end self-end rounded-sm px-2 py-1 transition {{ $owned ? 'bg-buy text-deep hover:brightness-110' : 'bg-header-top hover:bg-header-top hover:ring-1 hover:ring-line-accent' }}">
         @if ($owned)

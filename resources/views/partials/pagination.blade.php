@@ -1,8 +1,3 @@
-{{--
-  Paginasi bertema. Dipakai: {{ $paginator->links('partials.pagination') }}
-  Angka halaman polos tanpa kotak: redup, menyala + garis bawah pink saat kursor di atasnya.
-  Halaman aktif: teks terang tebal + garis bawah pink permanen. Prev/Next berupa tombol kotak.
---}}
 @php
     $num = 'relative px-3 py-2 text-sm font-medium transition duration-150 after:absolute after:inset-x-3 after:bottom-0.5 after:h-0.5 after:origin-center after:rounded-full after:bg-accent after:transition-transform after:duration-200 motion-reduce:transition-none motion-reduce:after:transition-none';
     $step = 'rounded-none border px-4 py-2 text-sm font-bold transition';

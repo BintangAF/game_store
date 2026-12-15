@@ -1,5 +1,3 @@
-// Pemasang modul: cari elemen ber-atribut data-js="nama" lalu jalankan modul bernama itu.
-// Contoh HTML: <div data-js="carousel" data-autoplay="6000"> ... </div>
 const registry = {};
 
 export function register(name, init) {

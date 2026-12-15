@@ -1,6 +1,3 @@
-// Galeri ala Steam: layar utama + deretan thumbnail yang bisa digeser.
-// HTML: <div data-js="gallery"> dengan slide [data-gallery-slide="i"], thumbnail [data-gallery-thumb="i"],
-// deretan [data-gallery-strip], dan tombol geser [data-gallery-prev] / [data-gallery-next].
 export default function gallery(el) {
     const thumbs = el.querySelectorAll('[data-gallery-thumb]');
     const slides = el.querySelectorAll('[data-gallery-slide]');
@@ -12,7 +9,6 @@ export default function gallery(el) {
         slides.forEach((s) => {
             const active = s.dataset.gallerySlide === i;
             s.classList.toggle('hidden', !active);
-            // Video yang ditinggalkan dihentikan supaya suaranya tidak jalan di belakang.
             if (!active) s.querySelectorAll('video').forEach((v) => v.pause());
         });
         thumbs.forEach((t) => {
@@ -31,7 +27,6 @@ export default function gallery(el) {
     if (strip && prev && next) {
         const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-        // Tombol hanya muncul bila thumbnail tidak muat; ujung deretan mengunci tombolnya.
         const sync = () => {
             const overflow = strip.scrollWidth > strip.clientWidth + 1;
             prev.hidden = !overflow;

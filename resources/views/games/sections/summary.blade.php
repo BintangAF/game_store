@@ -1,8 +1,3 @@
-{{--
-  Kolom info kanan ala Steam. Data: $game (cover_image_path, game_desc, release_date, developer_name,
-  publisher_name, reviews_avg_star, reviews_count, categories, tags).
-  Harga dan tombol beli ada di sections/buy-box.
---}}
 @php
     $summary = Str::limit(trim(strip_tags((string) ($game->game_desc ?? ''))), 280);
 @endphp

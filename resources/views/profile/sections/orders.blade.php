@@ -1,4 +1,3 @@
-{{-- Riwayat transaksi: SATU KARTU PER ORDER (bukan lagi digabung). Data: $orders (paginator; tiap order punya items.game). --}}
 @php
     $statuses = [
         'pending' => ['Pending', 'bg-star/20 text-star'],

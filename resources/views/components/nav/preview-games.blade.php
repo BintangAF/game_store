@@ -1,4 +1,3 @@
-{{-- Deretan pratinjau game di panel menu: cover, judul, harga. <x-nav.preview-games title="Rilisan terbaru" :games="$navMenu['newest']" /> --}}
 @props(['games' => [], 'title'])
 <div {{ $attributes->class('min-w-0 flex-1') }}>
     <p class="mb-3 text-xs font-extrabold uppercase tracking-[2px] text-soft">{{ $title }}</p>

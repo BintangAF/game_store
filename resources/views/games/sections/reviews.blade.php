@@ -1,9 +1,3 @@
-{{--
-  Data: $reviews (paginator, 5 per halaman, nama halaman "reviews"), $ratingBreakdown ([5 => jumlah, ..., 1 => jumlah]),
-        $reviewAccess ('guest' | 'must_buy' | 'allowed' | 'reviewed'), $game (reviews_count, reviews_avg_star).
-  Rata-rata dan jumlah dihitung backend dari semua ulasan, bukan dari 5 yang tampil.
-  Ulasan hanya bisa ditulis pembeli: backend menentukan $reviewAccess dan menolak POST dari non-pembeli.
---}}
 @php
     $access = $reviewAccess ?? 'guest';
 @endphp

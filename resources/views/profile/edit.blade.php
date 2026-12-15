@@ -1,4 +1,3 @@
-{{-- Ubah profil gaya Steam: banner, menu samping, bagian Umum & Foto profil. Sandi ada di halaman Detail akun (/akun). --}}
 @extends('layouts.app')
 @section('title', 'Edit Profile')
 @php
@@ -8,7 +7,6 @@
 @section('content')
     <div class="mx-auto max-w-4xl">
         <x-ui.breadcrumb :items="['Home' => route('home'), 'Profile' => route('profile'), 'Edit profile']" />
-        {{-- Banner --}}
         <div class="mb-6 flex items-center gap-4 bg-header-nav/60 p-5">
             <x-ui.avatar :user="$user" class="size-16 text-2xl" />
             <h1 class="min-w-0 truncate text-2xl font-black">{{ $user->username ?? $user->name }}
@@ -16,18 +14,16 @@
             </h1>
         </div>
 
-        <div class="grid items-start gap-8 md:grid-cols-[13rem_1fr]">
-            {{-- Menu samping --}}
+        <div class="grid items-start gap-8 md:grid-cols-[13rem_1fr]" data-js="side-tabs" data-initial="{{ $errors->has('avatar') ? 'photo' : 'general' }}">
             <nav class="md:sticky md:top-24">
                 <a href="{{ route('profile') }}" class="block px-3 py-2 text-sm text-muted underline hover:text-fg">Back to profile</a>
                 <div class="my-2 border-t border-line"></div>
-                <a href="#general" class="{{ $side }} bg-fg/8 font-bold text-fg">General</a>
-                <a href="#photo" class="{{ $side }}">Profile photo</a>
+                <a href="#general" data-side-tab="general" class="{{ $side }}">General</a>
+                <a href="#photo" data-side-tab="photo" class="{{ $side }}">Profile photo</a>
                 <div class="my-2 border-t border-line"></div>
                 <a href="{{ route('account') }}" class="{{ $side }}">Account details &amp; password</a>
             </nav>
 
-            {{-- Isi --}}
             <form method="POST" action="{{ route('profile.update') }}" enctype="multipart/form-data">
                 @csrf
                 @method('PUT')
@@ -35,8 +31,7 @@
                 <h2 class="text-2xl font-black">About</h2>
                 <p class="mb-8 mt-1 text-sm text-muted">Set your name and profile photo. Both appear across the site, so make sure they are appropriate for everyone.</p>
 
-                {{-- Umum --}}
-                <section id="general" class="mb-10 scroll-mt-24">
+                <section id="general" data-side-panel="general" class="mb-10">
                     <h3 class="border-b border-line pb-2 text-sm font-bold uppercase tracking-wide">General</h3>
                     <div class="px-2 pt-5">
                         <label for="username" class="mb-1.5 block text-xs font-bold uppercase text-soft">Profile name</label>
@@ -45,8 +40,7 @@
                     </div>
                 </section>
 
-                {{-- Foto profil --}}
-                <section id="photo" class="mb-10 scroll-mt-24">
+                <section id="photo" data-side-panel="photo" class="mb-10">
                     <h3 class="border-b border-line pb-2 text-sm font-bold uppercase tracking-wide">Profile photo</h3>
                     <div class="flex flex-wrap items-center gap-5 px-2 pt-5">
                         <x-ui.avatar :user="$user" class="size-28 text-5xl" />
