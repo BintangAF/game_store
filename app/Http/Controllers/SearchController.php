@@ -14,11 +14,15 @@ class SearchController extends Controller
     {
         $q = trim((string) $request->query('q', ''));
 
-        // Boleh banyak: ?category[]=1&category[]=2&tag[]=5. Link lama (?category=1) tetap jalan.
-        $categoryIds = array_values(array_filter(Arr::wrap($request->query('category'))));
-        $tagIds = array_values(array_filter(Arr::wrap($request->query('tag'))));
+        // Boleh banyak: ?category[]=action&category[]=strategy&tag[]=roguelike.
+        $categorySlugs = array_values(array_filter(Arr::wrap($request->query('category'))));
+        $tagSlugs = array_values(array_filter(Arr::wrap($request->query('tag'))));
         $categoryNot = array_values(array_filter(Arr::wrap($request->query('category_not'))));
         $tagNot = array_values(array_filter(Arr::wrap($request->query('tag_not'))));
+        $categorySlugs = $this->resolveFilterSlugs($categorySlugs, Category::class, 'category_id');
+        $tagSlugs = $this->resolveFilterSlugs($tagSlugs, Tag::class, 'tag_id');
+        $categoryNot = $this->resolveFilterSlugs($categoryNot, Category::class, 'category_id');
+        $tagNot = $this->resolveFilterSlugs($tagNot, Tag::class, 'tag_id');
         $matchAll = $request->query('match') === 'all'; // all = harus cocok semua yang dipilih, any = salah satu
         $minRating = (float) $request->query('min_rating', 0);
 
@@ -35,25 +39,25 @@ class SearchController extends Controller
                 '(select avg(star) from reviews where reviews.game_id = games.game_id) >= ?', [$minRating]));
 
         // Kategori + tag: mode "salah satu" (whereIn) atau "semua" (satu whereHas per pilihan)
-        foreach ([['categories', 'categories.category_id', $categoryIds], ['tags', 'tags.tag_id', $tagIds]] as [$relation, $column, $ids]) {
-            if (! $ids) {
+        foreach ([['categories', 'categories.slug', $categorySlugs], ['tags', 'tags.slug', $tagSlugs]] as [$relation, $column, $slugs]) {
+            if (! $slugs) {
                 continue;
             }
             if ($matchAll) {
-                foreach ($ids as $id) {
-                    $games->whereHas($relation, fn ($c) => $c->where($column, $id));
+                foreach ($slugs as $slug) {
+                    $games->whereHas($relation, fn ($c) => $c->where($column, $slug));
                 }
             } else {
-                $games->whereHas($relation, fn ($c) => $c->whereIn($column, $ids));
+                $games->whereHas($relation, fn ($c) => $c->whereIn($column, $slugs));
             }
         }
 
         // Dikecualikan: game yang punya kategori/tag ini disembunyikan
         if ($categoryNot) {
-            $games->whereDoesntHave('categories', fn ($c) => $c->whereIn('categories.category_id', $categoryNot));
+            $games->whereDoesntHave('categories', fn ($c) => $c->whereIn('categories.slug', $categoryNot));
         }
         if ($tagNot) {
-            $games->whereDoesntHave('tags', fn ($c) => $c->whereIn('tags.tag_id', $tagNot));
+            $games->whereDoesntHave('tags', fn ($c) => $c->whereIn('tags.slug', $tagNot));
         }
 
         match ($request->query('sort')) {
@@ -76,8 +80,8 @@ class SearchController extends Controller
             'query' => $q ?: null,
             'filters' => [
                 'q' => $q,
-                'category' => $categoryIds,
-                'tag' => $tagIds,
+                'category' => $categorySlugs,
+                'tag' => $tagSlugs,
                 'category_not' => $categoryNot,
                 'tag_not' => $tagNot,
                 'match' => $matchAll ? 'all' : 'any',
@@ -90,5 +94,21 @@ class SearchController extends Controller
             'tags' => Tag::orderBy('tag_name')->get(),
             'operatingSystems' => OperatingSystem::orderBy('os_name')->get(),
         ]);
+    }
+
+    private function resolveFilterSlugs(array $values, string $modelClass, string $idColumn): array
+    {
+        $numericIds = array_values(array_filter($values, fn ($value) => is_scalar($value) && ctype_digit((string) $value)));
+        if (! $numericIds) {
+            return $values;
+        }
+
+        $rows = $modelClass::query()
+            ->where(fn ($query) => $query->whereIn('slug', $values)->orWhereIn($idColumn, $numericIds))
+            ->get([$idColumn, 'slug']);
+        $knownSlugs = array_flip($rows->pluck('slug')->all());
+        $slugsById = $rows->mapWithKeys(fn ($row) => [(string) $row->{$idColumn} => $row->slug])->all();
+
+        return array_map(fn ($value) => isset($knownSlugs[$value]) ? $value : ($slugsById[(string) $value] ?? $value), $values);
     }
 }

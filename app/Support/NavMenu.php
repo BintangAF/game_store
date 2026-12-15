@@ -12,14 +12,14 @@ use Illuminate\Support\Facades\Cache;
  * Dibaca view lewat $navMenu:
  *   'newest'     => 4 game rilis terbaru       (objek: game_id, game_title, game_price, cover_image_path)
  *   'popular'    => 4 game terlaris/terpopuler (bentuk sama)
- *   'categories' => 6 kategori teratas         (objek: category_id, category_name, cover_image_path)
- *   'tags'       => 12 tag teratas             (objek: tag_id, tag_name)
+ *   'categories' => 6 kategori teratas         (objek: category_id, slug, category_name, cover_image_path)
+ *   'tags'       => 12 tag teratas             (objek: tag_id, slug, tag_name)
  *
  * Hanya kolom yang perlu yang disimpan di cache, dihitung ulang tiap 10 menit (bukan di setiap halaman).
  */
 class NavMenu
 {
-    private const CACHE_KEY = 'nav_menu';
+    private const CACHE_KEY = 'nav_menu_v2';
     private const CACHE_SECONDS = 600;
 
     public static function get(): array
@@ -39,7 +39,7 @@ class NavMenu
         ];
     }
 
-    private const GAME_FIELDS = ['game_id', 'game_title', 'game_price', 'cover_image_path'];
+    private const GAME_FIELDS = ['game_id', 'slug', 'game_title', 'game_price', 'cover_image_path'];
 
     private static function newest(): array
     {
@@ -71,6 +71,7 @@ class NavMenu
             ->filter(fn (Category $c) => $c->games_count > 0)
             ->map(fn (Category $c) => [
                 'category_id' => $c->category_id,
+                'slug' => $c->slug,
                 'category_name' => $c->category_name,
                 'cover_image_path' => Game::active()
                     ->whereNotNull('cover_image_path')
@@ -88,7 +89,7 @@ class NavMenu
             ->orderByDesc('games_count')
             ->take(12)->get()
             ->filter(fn (Tag $t) => $t->games_count > 0)
-            ->map(fn (Tag $t) => ['tag_id' => $t->tag_id, 'tag_name' => $t->tag_name])
+            ->map(fn (Tag $t) => ['tag_id' => $t->tag_id, 'slug' => $t->slug, 'tag_name' => $t->tag_name])
             ->values()->all();
     }
 }

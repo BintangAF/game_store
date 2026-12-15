@@ -58,7 +58,7 @@ class HomeController extends Controller
         // 2 blok kategori (masing-masing 4 game)
         $tagBlocks = Category::whereHas('games')->inRandomOrder()->take(2)->get()
             ->map(fn ($c) => (object) [
-                'id' => $c->category_id,
+                'slug' => $c->slug,
                 'name' => $c->category_name,
                 'games' => static::storeGames()
                     ->whereHas('categories', fn ($q) => $q->where('categories.category_id', $c->category_id))
