@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 use App\Models\Category;
 use App\Support\HeaderNotices;
 use App\Support\NavMenu;
+use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 
@@ -24,6 +25,10 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        if ($this->app->environment('production')) {
+            URL::forceScheme('https');
+        }
+        
         Model::preventSilentlyDiscardingAttributes($this->app->isLocal());
 
         // Variabel global untuk semua halaman (lihat docs/04-DATA-CONTRACT.md bagian 2)
