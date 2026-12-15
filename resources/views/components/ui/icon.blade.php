@@ -1,10 +1,3 @@
-{{--
-  Ikon Google Material Symbols (gaya Outlined), disalin sebagai SVG supaya tidak butuh font/CDN.
-  Pakai: <x-ui.icon name="favorite" class="size-5" />        (garis)
-         <x-ui.icon name="favorite" fill class="size-5" />   (terisi, bila ada versinya)
-  Warna mengikuti warna teks (currentColor). Ukuran lewat kelas size-*.
-  Tambah ikon: buka https://fonts.google.com/icons, unduh SVG-nya, salin isi atribut d="..." ke daftar di bawah.
---}}
 @props(['name', 'fill' => false])
 @php
     $icons = [

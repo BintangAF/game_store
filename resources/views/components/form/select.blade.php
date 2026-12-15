@@ -1,4 +1,3 @@
-{{-- <x-form.select name="sort" label="Urutkan" :options="['newest' => 'Terbaru']" selected="newest" /> --}}
 @props(['name', 'label', 'options' => [], 'selected' => null, 'placeholder' => null])
 <div class="mb-3">
     <label for="{{ $name }}" class="mb-1 block text-xs font-bold text-fg">{{ $label }}</label>

@@ -1,7 +1,3 @@
-{{--
-  Baris yang bisa digeser: tombol kiri/kanan di desktop, swipe di HP, titik halaman di bawah.
-  Isi slot = item. Desktop menampilkan 5 item sekaligus. JS: resources/js/modules/scroller.js
---}}
 <div data-js="scroller" {{ $attributes->merge(['class' => 'relative']) }}>
     <div data-scroller-track class="flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-smooth pb-1 [scrollbar-width:none] [&>*]:shrink-0 [&>*]:basis-40 [&>*]:snap-start md:[&>*]:basis-[calc((100%_-_3rem)/5)]">
         {{ $slot }}

@@ -1,7 +1,4 @@
-{{-- Filter pencarian (gaya "Advanced Search"). Data: $categories, $tags, $operatingSystems, $filters.
-     Chip kategori/tag: klik 1x = sertakan, 2x = kecualikan, 3x = hapus (JS: resources/js/modules/tag-filter.js). --}}
 @php
-    // state chip: 0 netral, 1 sertakan, 2 kecualikan (dibaca dari filter di URL)
     $chipState = fn (string $name, $id) => in_array($id, $filters[$name] ?? []) ? 1 : (in_array($id, $filters[$name.'_not'] ?? []) ? 2 : 0);
     $chip = 'border border-transparent bg-fg/8 px-2.5 py-1 text-xs font-bold text-muted transition hover:bg-fg/16 hover:text-fg '
           .'data-[state=1]:border-accent-2 data-[state=1]:bg-accent-2 data-[state=1]:text-deep '
@@ -16,7 +13,6 @@
         <x-form.select name="sort" label="Sort by"
                        :options="['relevant' => 'Most relevant', 'popular' => 'Most popular', 'rating' => 'Highest rated', 'newest' => 'Newest', 'cheapest' => 'Lowest price', 'expensive' => 'Highest price']" :selected="$filters['sort'] ?? 'relevant'" />
 
-        {{-- Kategori & tag --}}
         <div class="mb-3">
             <label for="tag-search" class="mb-1 block text-xs font-bold text-fg">Filter by category &amp; tag</label>
             <input id="tag-search" data-tag-search type="search" placeholder="Search categories/tags..."

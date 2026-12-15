@@ -1,4 +1,3 @@
-{{-- Halaman Home. Hanya menyusun section. Isi ada di home/sections/. --}}
 @extends('layouts.app')
 @section('title', 'Home')
 @section('content')

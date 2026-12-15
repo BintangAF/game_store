@@ -1,4 +1,3 @@
-{{-- Kotak beli ala Steam. Data: $game, $owned, $inCart, $wishlisted. --}}
 @php
     $isOwned = $owned ?? false;
     $isFree = \App\Http\Controllers\CartController::unitPrice($game) <= 0;
@@ -10,7 +9,6 @@
     <h2 class="break-words text-xl font-black">{{ $isOwned ? 'You own '.$game->game_title : 'Buy '.$game->game_title }}</h2>
 
     <div class="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        {{-- Kiri: wishlist, hanya untuk game yang belum dimiliki --}}
         <div class="sm:min-w-0">
             @unless ($isOwned)
                 @if ($wishlisted ?? false)
@@ -29,7 +27,6 @@
             @endunless
         </div>
 
-        {{-- Kanan: harga lalu aksi utama. Harga disembunyikan kalau game sudah dimiliki --}}
         <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
             @unless ($isOwned)
                 <x-game.price :game="$game" class="rounded-sm bg-deep px-3 py-2 text-lg sm:justify-end" />
@@ -42,7 +39,6 @@
                     <x-ui.button type="button" disabled title="Game file not available yet" variant="buy" class="w-full sm:w-auto">{!! $downloadIcon !!} Download</x-ui.button>
                 @endif
             @elseif ($isFree)
-                {{-- Game gratis: tidak lewat keranjang/pembayaran, langsung masuk library & koleksi --}}
                 <form method="POST" action="{{ route('games.claim') }}">
                     @csrf
                     <input type="hidden" name="game_id" value="{{ $game->game_id }}">

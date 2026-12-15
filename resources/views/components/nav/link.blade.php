@@ -1,6 +1,3 @@
-{{-- Tautan menu gaya Steam: teks polos, garis bawah untuk halaman aktif, sedikit "penyet" saat kursor di atasnya.
-     <x-nav.link :href="route('collection')" :active="request()->routeIs('collection')">Koleksi</x-nav.link>
-     Varian outline (Wishlist) tetap berbentuk pil. --}}
 @props(['href', 'active' => false, 'outline' => false])
 <a href="{{ $href }}" @class([
     'inline-flex items-center gap-1.5 px-3.5 py-2 font-display text-base font-medium transition duration-150 ease-out motion-reduce:transition-none',

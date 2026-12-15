@@ -1,5 +1,3 @@
-{{-- Penilaian ulasan dalam kata, seperti Steam. <x-game.verdict :average="$game->reviews_avg_star" :count="$game->reviews_count" />
-     Warna dipilih yang lolos kontras di latar gelap: hijau = positif, kuning = beragam, pink = negatif. --}}
 @props(['average' => null, 'count' => 0])
 @php
     $count = (int) $count;

@@ -1,4 +1,3 @@
-{{-- Baris atas: tombol menu (mobile), logo, menu utama. Rata kiri. --}}
 <div class="mx-auto flex max-w-[1240px] items-center gap-15 px-8 py-1.5">
     <label for="drawer-toggle" class="flex cursor-pointer items-center text-15xl md:hidden" aria-label="Open menu"><x-ui.icon name="menu" class="size-7" /></label>
 
@@ -21,7 +20,6 @@
         </x-nav.link>
     </nav>
 
-    {{-- Pemberitahuan berjalan menyamping: mengisi ruang kosong di kanan menu (desktop). Hilang sendiri bila kosong. --}}
     @if (! empty($headerNotices))
         <div class="hidden min-w-0 flex-1 justify-end md:flex">
             <x-ui.ticker :items="$headerNotices" class="w-full max-w-2xl" />

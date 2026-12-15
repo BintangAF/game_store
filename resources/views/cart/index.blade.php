@@ -1,4 +1,3 @@
-{{-- Keranjang ala Steam. Data: $items (tiap item punya ->game), $total. --}}
 @extends('layouts.app')
 @section('title', 'Cart')
 @section('content')

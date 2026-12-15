@@ -1,4 +1,3 @@
-{{-- <x-ui.section-title title="..." eyebrow="..." subtitle="..." href="..." /> --}}
 @props(['title', 'eyebrow' => null, 'subtitle' => null, 'href' => null, 'linkText' => 'View all'])
 <div class="mb-3 mt-7 md:mb-4 md:mt-10 flex flex-wrap items-end justify-between gap-3">
     <div>

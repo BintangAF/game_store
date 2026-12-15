@@ -1,9 +1,3 @@
-{{--
-  Header mobile ala Steam (hanya tampil di bawah md, tanpa logo):
-  baris 1 = tombol menu samping + pencarian, baris 2 = "Menu" (panel buka-tutup) + Wishlist + Cart.
-  Panel Menu memakai checkbox #mnav-toggle (tanpa JS); bagian di dalamnya memakai <details> (accordion).
-  Header desktop ada di partials/header/top dan store-nav, tidak diubah.
---}}
 <div class="border-b border-line bg-header-top/60 shadow-elev backdrop-blur-sm md:hidden">
     <div class="flex items-center gap-2.5 px-3 py-2">
         <label for="drawer-toggle" class="cursor-pointer text-fg" aria-label="Open menu"><x-ui.icon name="menu" class="size-7" /></label>
@@ -28,7 +22,6 @@
         </div>
     </div>
 
-    {{-- Panel Menu: isinya meniru menu Browse / Recommended / Categories di desktop --}}
     <div class="hidden max-h-[75vh] overflow-y-auto border-t border-line bg-header-nav/70 peer-checked:block">
         @php
             $navSummary = 'flex cursor-pointer list-none items-center justify-between px-3 py-2.5 text-sm font-bold [&::-webkit-details-marker]:hidden';

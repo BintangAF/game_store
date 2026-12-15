@@ -1,9 +1,3 @@
-{{--
-  Jejak halaman (breadcrumb). Item dengan kunci teks = link, item tanpa kunci = teks biasa.
-  Item terakhir selalu jadi halaman aktif (bukan link).
-  <x-ui.breadcrumb :items="['Beranda' => route('home'), 'Wishlist']" />
-  <x-ui.breadcrumb :items="['Beranda' => route('home'), 'Profil' => route('profile'), 'Ubah profil']" />
---}}
 @props(['items' => []])
 @php
     $crumbs = [];

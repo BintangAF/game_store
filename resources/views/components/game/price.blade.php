@@ -1,4 +1,3 @@
-{{-- Harga: normal, diskon, atau gratis. Memakai $game->game_price dan $game->discount_percent (boleh kosong). --}}
 @props(['game'])
 @php
     $price = (float) $game->game_price;

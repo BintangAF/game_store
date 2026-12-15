@@ -1,9 +1,3 @@
-{{--
-  Checkout langkah 3: status pembayaran.
-  ROUTE : checkout.status (GET /checkout/status?order=ID)
-  DATA  : $order (items.game), $snapToken (hanya saat pending), $snapUrl, $clientKey, $autoPay, $methodLabel
-  Status order: pending (menunggu / popup Midtrans), paid (game masuk koleksi), failed (batal/gagal), refunded.
---}}
 @extends('layouts.checkout')
 @section('title', 'Checkout: Status')
 @section('content')
@@ -92,7 +86,6 @@
                     if (opened || !window.snap) return;
                     opened = true;
                     window.snap.pay(token, {
-                        // Hasil akhir selalu dikonfirmasi server (webhook / cek status), bukan dipercaya dari browser
                         onSuccess: () => { window.location.href = statusUrl; },
                         onPending: () => { window.location.href = statusUrl; },
                         onError: () => { window.location.href = statusUrl; },
@@ -105,7 +98,6 @@
                     window.addEventListener('load', pay);
                 @endif
 
-                // Selama menunggu (QRIS, Virtual Account, dll.) cek status tiap 5 detik; muat ulang bila sudah berubah
                 let tries = 0;
                 const timer = setInterval(async () => {
                     if (++tries > 120) return clearInterval(timer);
@@ -116,7 +108,7 @@
                             clearInterval(timer);
                             window.location.href = statusUrl;
                         }
-                    } catch (e) { /* abaikan, coba lagi */ }
+                    } catch (e) { }
                 }, 5000);
             })();
         </script>
