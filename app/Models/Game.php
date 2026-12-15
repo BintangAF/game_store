@@ -2,18 +2,18 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Attributes\Table;
+use App\Support\PublicAsset;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Guarded;
+use Illuminate\Database\Eloquent\Attributes\Table;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
-use App\Support\PublicImage;
 
 #[Table(key: 'game_id')]
 #[Fillable([
     'game_title', 'slug', 'game_price', 'game_desc', 'cover_image_path', 'preview_video_path',
-    'game_file_path', 'release_date', 'system_requirements', 'developer_name',
+    'banner_video_path', 'gallery_video_path', 'game_file_path', 'release_date', 'system_requirements', 'developer_name',
     'publisher_name', 'is_active',
 ])]
 #[Guarded(['game_id'])]
@@ -57,9 +57,11 @@ class Game extends Model
             }
         });
 
-                static::updated(function (Game $game) {
-            if ($game->wasChanged('cover_image_path')) {
-                PublicImage::deleteIfUnused($game->getOriginal('cover_image_path'));
+        static::updated(function (Game $game) {
+            foreach (['cover_image_path', 'banner_video_path', 'preview_video_path', 'gallery_video_path'] as $field) {
+                if ($game->wasChanged($field)) {
+                    PublicAsset::deleteIfUnused($game->getOriginal($field));
+                }
             }
         });
 
@@ -68,7 +70,9 @@ class Game extends Model
         });
 
         static::deleted(function (Game $game) {
-            PublicImage::deleteIfUnused($game->cover_image_path);
+            foreach (['cover_image_path', 'banner_video_path', 'preview_video_path', 'gallery_video_path'] as $field) {
+                PublicAsset::deleteIfUnused($game->{$field});
+            }
         });
     }
 
@@ -84,8 +88,8 @@ class Game extends Model
         // Cek apakah slug sudah ada di database
         while (
             static::where('slug', $slug)
-            ->when($ignoreId, fn($q) => $q->where('game_id', '!=', $ignoreId))
-            ->exists()
+                ->when($ignoreId, fn ($q) => $q->where('game_id', '!=', $ignoreId))
+                ->exists()
         ) {
             $slug = "{$originalSlug}-{$count}";
             $count++;

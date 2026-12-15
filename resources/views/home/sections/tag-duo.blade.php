@@ -15,7 +15,7 @@
             </div>
 
             <div class="mt-4 text-right">
-                <x-ui.button :href="route('search', ['category' => $block->id])" variant="outline" size="sm">See more</x-ui.button>
+                <x-ui.button :href="route('search', ['category' => $block->slug])" variant="outline" size="sm">See more</x-ui.button>
             </div>
         </div>
     @endforeach

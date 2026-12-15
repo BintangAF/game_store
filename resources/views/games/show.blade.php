@@ -7,7 +7,7 @@
     @php
         $crumbs = ['Home' => route('home'), 'All games' => route('search')];
         if ($firstCategory) {
-            $crumbs[$firstCategory->category_name] = route('search', ['category' => $firstCategory->category_id]);
+            $crumbs[$firstCategory->category_name] = route('search', ['category' => $firstCategory->slug]);
         }
         $crumbs[] = $game->game_title;
     @endphp

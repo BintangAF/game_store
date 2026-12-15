@@ -36,10 +36,10 @@
             <p class="text-sm text-soft">Categories and tags:</p>
             <div class="mt-1.5 flex flex-wrap gap-1.5">
                 @foreach (($game->categories ?? collect()) as $category)
-                    <x-ui.chip kind="category" :id="$category->category_id">{{ $category->category_name }}</x-ui.chip>
+                    <x-ui.chip kind="category" :slug="$category->slug">{{ $category->category_name }}</x-ui.chip>
                 @endforeach
                 @foreach (($game->tags ?? collect()) as $tag)
-                    <x-ui.chip kind="tag" :id="$tag->tag_id">{{ $tag->tag_name }}</x-ui.chip>
+                    <x-ui.chip kind="tag" :slug="$tag->slug">{{ $tag->tag_name }}</x-ui.chip>
                 @endforeach
             </div>
         </div>

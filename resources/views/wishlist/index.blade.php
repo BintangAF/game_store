@@ -11,7 +11,7 @@
             @foreach ($wishlist as $game)
                 <div>
                     <x-game.card :game="$game" :wish="false" />
-                    <form method="POST" action="{{ route('wishlist.destroy', $game->game_id) }}" class="mt-2">
+                    <form method="POST" action="{{ route('wishlist.destroy', $game->slug) }}" class="mt-2">
                         @csrf
                         @method('DELETE')
                         <x-ui.button type="submit" variant="danger" size="sm" block>Remove from wishlist</x-ui.button>

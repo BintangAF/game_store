@@ -16,7 +16,7 @@ use Illuminate\Support\Facades\Cache;
  */
 class HeaderNotices
 {
-    private const CACHE_KEY = 'header_notices';
+    private const CACHE_KEY = 'header_notices_v2';
     private const CACHE_SECONDS = 600; // hitung ulang tiap 10 menit, bukan di setiap halaman
 
     public static function get(): array
@@ -26,8 +26,8 @@ class HeaderNotices
         $raw = Cache::remember(self::CACHE_KEY, self::CACHE_SECONDS, fn () => self::build());
 
         return array_map(function (array $notice) {
-            $notice['href'] = route('games.show', $notice['game_id']);
-            unset($notice['game_id']);
+            $notice['href'] = route('games.show', $notice['slug']);
+            unset($notice['slug']);
 
             return $notice;
         }, $raw);
@@ -62,7 +62,7 @@ class HeaderNotices
                 'label' => 'Popular',
                 'tone' => 'green',
                 'text' => number_format($row->buyers).' '.($row->buyers == 1 ? 'person owns ' : 'people own ').$game->game_title,
-                'game_id' => $game->game_id,
+                'slug' => $game->slug,
             ];
         }
 
@@ -87,7 +87,7 @@ class HeaderNotices
                     'label' => 'Soon',
                     'tone' => 'accent',
                     'text' => "{$game->game_title} releases {$when} ({$game->release_date->format('d M Y')})",
-                    'game_id' => $game->game_id,
+                    'slug' => $game->slug,
                 ];
             })
             ->all();
