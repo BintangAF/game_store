@@ -15,7 +15,6 @@ use Illuminate\Database\Eloquent\Model;
 #[Guarded(['id'])]
 class GameImage extends Model
 {
-    use HasFactory;
 
     protected static function booted(): void
     {
