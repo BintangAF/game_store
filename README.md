@@ -40,8 +40,6 @@ Toko game digital berbasis web yang dibuat dengan Laravel. Pengguna bisa mencari
 
 ## 📸 Tampilan
 
-## 📸 Tampilan
-
 | Profil | Pencarian |
 |---|---|
 | <img alt="Profil" src="https://github.com/user-attachments/assets/35627ee8-e5d5-49d6-b505-d6c3e698f9eb" /> | <img alt="Pencarian" src="https://github.com/user-attachments/assets/fa9c3a27-46f2-421c-b8f6-0df40d860a3a" /> |
