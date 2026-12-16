@@ -112,6 +112,43 @@ class GameImageStorageTest extends TestCase
         }
     }
 
+    public function test_replacing_and_removing_game_file_deletes_unused_archive(): void
+    {
+        Storage::fake('local');
+
+        $game = $this->createGame('Downloadable Game', null);
+        Storage::disk('local')->put('games/files/old.zip', 'old archive');
+        Storage::disk('local')->put('games/files/new.zip', 'new archive');
+
+        $game->update(['game_file_path' => 'games/files/old.zip']);
+        $game->update(['game_file_path' => 'games/files/new.zip']);
+
+        Storage::disk('local')->assertMissing('games/files/old.zip');
+        Storage::disk('local')->assertExists('games/files/new.zip');
+
+        $game->update(['game_file_path' => null]);
+
+        Storage::disk('local')->assertMissing('games/files/new.zip');
+    }
+
+    public function test_game_file_is_kept_while_another_game_still_uses_it(): void
+    {
+        Storage::fake('local');
+        Storage::disk('local')->put('games/files/shared.zip', 'shared archive');
+
+        $firstGame = $this->createGame('First Downloadable Game', 'games/files/shared.zip');
+        $secondGame = $this->createGame('Second Downloadable Game', null);
+        $secondGame->update(['game_file_path' => 'games/files/shared.zip']);
+
+        $firstGame->update(['game_file_path' => null]);
+
+        Storage::disk('local')->assertExists('games/files/shared.zip');
+
+        $secondGame->update(['game_file_path' => null]);
+
+        Storage::disk('local')->assertMissing('games/files/shared.zip');
+    }
+
     private function createGame(string $title, ?string $coverPath): Game
     {
         return Game::create([
