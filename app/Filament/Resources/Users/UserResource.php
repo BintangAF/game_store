@@ -5,6 +5,8 @@ namespace App\Filament\Resources\Users;
 use App\Filament\Resources\Users\Pages\CreateUser;
 use App\Filament\Resources\Users\Pages\EditUser;
 use App\Filament\Resources\Users\Pages\ListUsers;
+use App\Filament\Resources\Users\RelationManagers\GamesOwnedRelationManager;
+use App\Filament\Resources\Users\RelationManagers\OrdersRelationManager;
 use App\Filament\Resources\Users\Schemas\UserForm;
 use App\Filament\Resources\Users\Tables\UsersTable;
 use App\Models\User;
@@ -13,8 +15,6 @@ use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
-use App\Filament\Resources\Users\RelationManagers\OrdersRelationManager;
-use App\Filament\Resources\Users\RelationManagers\PurchasedGamesRelationManager;
 
 class UserResource extends Resource
 {
@@ -38,7 +38,7 @@ class UserResource extends Resource
     {
         return [
             OrdersRelationManager::class,
-            PurchasedGamesRelationManager::class,
+            GamesOwnedRelationManager::class,
         ];
     }
 
