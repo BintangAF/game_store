@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\Cart;
 use App\Models\Game;
+use App\Models\Order;
+use App\Services\OrderFulfillment;
 use Illuminate\Http\Request;
 
 class CartController extends Controller
@@ -25,6 +27,18 @@ class CartController extends Controller
 
         if (GameController::userOwns($user->user_id, $data['game_id'])) {
             return back()->with('status', 'You already own this game.');
+        }
+
+        OrderFulfillment::expireStale($user->user_id);
+
+        $hasPendingOrder = Order::query()
+            ->where('user_id', $user->user_id)
+            ->where('status', 'pending')
+            ->whereHas('items', fn ($query) => $query->where('game_id', $data['game_id']))
+            ->exists();
+
+        if ($hasPendingOrder) {
+            return back()->with('status', 'This game already has a pending order.');
         }
 
         if (static::unitPrice(Game::findOrFail($data['game_id'])) <= 0) {

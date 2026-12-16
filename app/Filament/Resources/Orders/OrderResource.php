@@ -23,6 +23,11 @@ class OrderResource extends Resource
 
     protected static ?string $recordTitleAttribute = 'order_id';
 
+    public static function canCreate(): bool
+    {
+        return false;
+    }
+    
     public static function form(Schema $schema): Schema
     {
         return OrderForm::configure($schema);

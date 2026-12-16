@@ -33,13 +33,23 @@ class OrdersTable
                 TextColumn::make('total_amount')
                     ->money('IDR')
                     ->sortable(),
+                TextColumn::make('payment_method')
+                    ->toggleable(),
                 TextColumn::make('status')
                     ->badge()
                     ->formatStateUsing(fn (string $state): string => Order::STATUSES[$state] ?? $state)
                     ->color(fn (string $state): string => Order::STATUS_COLORS[$state] ?? 'gray')
                     ->sortable(),
-                TextColumn::make('payment_method')
-                    ->toggleable(),
+                TextColumn::make('payment_ref')
+                    ->label('Payment Ref')
+                    ->toggleable(isToggledHiddenByDefault: true),
+                TextColumn::make('snap_token')
+                    ->label('Snap Token')
+                    ->toggleable(isToggledHiddenByDefault: true),
+                TextColumn::make('paid_at')
+                    ->since()
+                    ->isoDateTimeTooltip()
+                    ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('created_at')
                     ->since()
                     ->isoDateTimeTooltip()
@@ -62,7 +72,7 @@ class OrdersTable
             ])
             ->recordActions([
                 self::markPaidAction(),
-                self::refundAction(),
+                // self::refundAction(),
                 EditAction::make(),
                 DeleteAction::make(),
             ])

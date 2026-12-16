@@ -5,7 +5,7 @@
         <h1 class="mb-4 text-xl font-black">Log in</h1>
         <form method="POST" action="{{ route('login.store') }}">
             @csrf
-            <x-form.input name="login" label="Email or username" autocomplete="username" />
+            <x-form.input name="login" label="Email or username" autocomplete="username" autofocus />
             <x-form.input name="password" label="Password" type="password" autocomplete="current-password" />
             <x-form.checkbox name="remember" label="Remember me" />
             <x-ui.button type="submit" block>Log in</x-ui.button>

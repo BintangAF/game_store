@@ -15,8 +15,7 @@ use Illuminate\Validation\Rule;
 /**
  * Alur: Cart -> payment (pilih metode) -> review -> store (buat order pending + Snap token)
  *       -> status (popup Midtrans) -> webhook/cek status menentukan paid atau failed.
- * Keranjang baru dikosongkan SETELAH pembayaran berhasil (OrderFulfillment::markPaid),
- * jadi bila gagal/dibatalkan, isi keranjang tetap ada.
+ * Keranjang dikosongkan saat order berhasil dibuat; pembayaran gagal atau dibatalkan tidak mengembalikan isinya.
  */
 class CheckoutController extends Controller
 {
@@ -103,8 +102,12 @@ class CheckoutController extends Controller
                     ]);
                 }
 
+                Cart::where('user_id', $user->user_id)->delete();
+
                 return $order;
             });
+        } else {
+            Cart::where('user_id', $user->user_id)->delete();
         }
 
         try {
@@ -114,7 +117,7 @@ class CheckoutController extends Controller
         } catch (\Throwable $e) {
             report($e);
 
-            // Order yang baru dibuat dibatalkan agar tidak menggantung; isi keranjang tidak berubah
+            // Order yang baru dibuat dibatalkan agar tidak menggantung; keranjang sudah dikosongkan bersama order
             if ($created) {
                 OrderFulfillment::markFailed($order);
             }
@@ -208,13 +211,13 @@ class CheckoutController extends Controller
     private function emptyCart()
     {
         return redirect()->route('cart')->with('status', $this->removedFromCart
-            ? 'The games in your cart were already owned or are free to claim, so they were removed.'
+            ? 'The games in your cart are inactive, already owned, or free to claim, so they were removed.'
             : 'Your cart is empty.');
     }
 
     /**
      * Isi keranjang yang valid untuk dibayar. Game yang sudah dimiliki, gratis (harus di-claim),
-     * atau sudah tidak aktif dikeluarkan dari keranjang.
+     * atau sudah tidak aktif dikeluarkan dari keranjang agar tidak masuk ke order.
      */
     private function cartItems($user)
     {
@@ -233,7 +236,7 @@ class CheckoutController extends Controller
         if ($remove->isNotEmpty()) {
             Cart::where('user_id', $user->user_id)->whereIn('game_id', $remove->pluck('game_id'))->delete();
             $this->removedFromCart = true;
-            session()->now('status', 'Some games were removed from your cart (already owned or free to claim).');
+            session()->now('status', 'Some games were removed from your cart (inactive, already owned, or free to claim).');
             $removedIds = $remove->pluck('game_id')->map(fn ($id) => (int) $id);
             $items = $items->reject(fn ($item) => $removedIds->contains((int) $item->game_id))->values();
         }
