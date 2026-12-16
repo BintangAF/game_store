@@ -1,13 +1,13 @@
 <x-ui.carousel>
     @foreach ($featured as $game)
-        <article data-hero-video class="group relative flex min-h-[340px] max-md:min-h-[clamp(190px,52vw,260px)] items-end overflow-hidden rounded-lg border border-line bg-deep shadow-elev md:min-h-[400px]">
-            <x-game.cover :game="$game" class="absolute inset-0 h-full w-full" />
+        <article data-hero-video class="group relative flex aspect-video items-end overflow-hidden rounded-lg border border-line bg-deep shadow-elev md:aspect-[21/9]">
+            <x-game.banner :game="$game" class="absolute inset-0 block h-full w-full" />
 
-           @if ($game->banner_video_path)
+           @if ($game->preview_video_path)
                 <video data-hero-video-el muted loop playsinline preload="none"
-                    poster="{{ $game->cover_image_path ? \Illuminate\Support\Facades\Storage::url($game->cover_image_path) : '' }}"
-                    class="pointer-events-none absolute inset-0 size-full object-cover opacity-0 transition-opacity duration-500 group-data-[playing]:opacity-100">
-                    <source src="{{ \Illuminate\Support\Facades\Storage::url($game->banner_video_path) }}" type="video/mp4">
+                    poster="{{ ($game->banner_image_path ?: $game->cover_image_path) ? \Illuminate\Support\Facades\Storage::url($game->banner_image_path ?: $game->cover_image_path) : '' }}"
+                    class="pointer-events-none absolute inset-0 size-full bg-black object-contain opacity-0 transition-opacity duration-500 group-data-[playing]:opacity-100">
+                    <source src="{{ \Illuminate\Support\Facades\Storage::url($game->preview_video_path) }}" type="video/mp4">
                 </video>
             @endif
 

@@ -17,8 +17,10 @@ class PublicAsset
         $stillUsed = Game::query()
             ->where(function ($query) use ($path): void {
                 $query->where('cover_image_path', $path)
+                    ->orWhere('banner_image_path', $path)
                     ->orWhere('banner_video_path', $path)
-                    ->orWhere('preview_video_path', $path);
+                    ->orWhere('preview_video_path', $path)
+                    ->orWhere('gallery_video_path', $path);
             })
             ->exists()
             || GameImage::where('image_path', $path)->exists();
@@ -28,5 +30,6 @@ class PublicAsset
         }
 
         Storage::disk('public')->delete($path);
+        Thumbnail::delete($path);
     }
 }
