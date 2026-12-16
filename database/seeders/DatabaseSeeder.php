@@ -35,21 +35,22 @@ class DatabaseSeeder extends Seeder
             OperatingSystemSeeder::class,
             RoleSeeder::class,
             TagSeeder::class,
-            AdminSeeder::class,
-        ]);        
+            AdminSeeder::class
+        ]);
 
         // Akun contoh untuk mencoba toko: demo@mail.com / password
         $demo = User::factory()->create([
             'username' => 'demo',
             'email' => 'demo@mail.com',
-            'password' => 123,            
+            'password' => 123,
         ]);
 
         User::factory(10)->create([
             'password' => 123,
         ]);
 
-        Game::factory(24)->create();        
+
+        Game::factory(24)->create();
 
         // Demo punya 3 game dari order "paid" (muncul di Koleksi dan boleh menulis ulasan)
         $owned = Game::inRandomOrder()->take(3)->get();

@@ -33,11 +33,20 @@
             @endunless
 
             @if ($isOwned)
-                @if ($downloadUrl)
+                <form action="{{ route('download', $game->slug) }}" method="GET">
+                    @csrf
+                    @if ($downloadUrl)
+                        <x-ui.button type="submit" variant="buy" class="w-full sm:w-auto">{!! $downloadIcon !!} Download</x-ui.button>
+                    @else
+                        <x-ui.button type="button" disabled title="Game file not available yet" variant="buy" class="w-full sm:w-auto">{!! $downloadIcon !!} Download</x-ui.button>
+                    @endif
+                </form>                
+
+                {{-- @if ($downloadUrl)
                     <x-ui.button :href="$downloadUrl" download variant="buy" class="w-full sm:w-auto">{!! $downloadIcon !!} Download</x-ui.button>
                 @else
                     <x-ui.button type="button" disabled title="Game file not available yet" variant="buy" class="w-full sm:w-auto">{!! $downloadIcon !!} Download</x-ui.button>
-                @endif
+                @endif --}}
             @elseif ($isFree)
                 <form method="POST" action="{{ route('games.claim') }}">
                     @csrf

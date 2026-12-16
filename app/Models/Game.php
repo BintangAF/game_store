@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Support\PublicAsset;
+use App\Support\Thumbnail;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Guarded;
 use Illuminate\Database\Eloquent\Attributes\Table;
@@ -12,8 +13,8 @@ use Illuminate\Support\Str;
 
 #[Table(key: 'game_id')]
 #[Fillable([
-    'game_title', 'slug', 'game_price', 'game_desc', 'cover_image_path', 'preview_video_path',
-    'banner_video_path', 'game_file_path', 'release_date', 'system_requirements', 'developer_name',
+    'game_title', 'slug', 'game_price', 'game_desc', 'cover_image_path', 'banner_image_path', 'preview_video_path',
+    'banner_video_path', 'gallery_video_path', 'game_file_path', 'release_date', 'system_requirements', 'developer_name',
     'publisher_name', 'is_active',
 ])]
 #[Guarded(['game_id'])]
@@ -57,11 +58,21 @@ class Game extends Model
             }
         });
 
+        static::saved(function (Game $game) {
+            if ($game->wasRecentlyCreated || $game->wasChanged('cover_image_path')) {
+                Thumbnail::make($game->cover_image_path, ['shot', 'card']);
+            }
+        });
+
         static::updated(function (Game $game) {
-            foreach (['cover_image_path', 'banner_video_path', 'preview_video_path', 'gallery_video_path'] as $field) {
+            foreach (['cover_image_path', 'banner_image_path', 'banner_video_path', 'preview_video_path', 'gallery_video_path'] as $field) {
                 if ($game->wasChanged($field)) {
                     PublicAsset::deleteIfUnused($game->getOriginal($field));
                 }
+            }
+
+            if ($game->wasChanged('game_file_path')) {
+                PublicAsset::deleteGameFileIfUnused($game->getOriginal('game_file_path'));
             }
         });
 
@@ -70,9 +81,11 @@ class Game extends Model
         });
 
         static::deleted(function (Game $game) {
-            foreach (['cover_image_path', 'banner_video_path', 'preview_video_path', 'gallery_video_path'] as $field) {
+            foreach (['cover_image_path', 'banner_image_path', 'banner_video_path', 'preview_video_path', 'gallery_video_path'] as $field) {
                 PublicAsset::deleteIfUnused($game->{$field});
             }
+
+            PublicAsset::deleteGameFileIfUnused($game->game_file_path);
         });
     }
 

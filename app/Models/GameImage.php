@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Support\PublicAsset;
+use App\Support\Thumbnail;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Guarded;
 use Illuminate\Database\Eloquent\Attributes\Table;
@@ -14,10 +15,15 @@ use Illuminate\Database\Eloquent\Model;
 #[Guarded(['id'])]
 class GameImage extends Model
 {
-    use HasFactory;
 
     protected static function booted(): void
     {
+        static::saved(function (GameImage $image) {
+            if ($image->wasRecentlyCreated || $image->wasChanged('image_path')) {
+                Thumbnail::make($image->image_path, ['shot']);
+            }
+        });
+
         static::updated(function (GameImage $image) {
             if ($image->wasChanged('image_path')) {
                 PublicAsset::deleteIfUnused($image->getOriginal('image_path'));
@@ -27,6 +33,11 @@ class GameImage extends Model
         static::deleted(function (GameImage $image) {
             PublicAsset::deleteIfUnused($image->image_path);
         });
+    }
+
+    public function thumbUrl(): ?string
+    {
+        return Thumbnail::url($this->image_path, 'shot');
     }
 
     public function game()
