@@ -209,4 +209,48 @@ class PaymentFlowTest extends TestCase
 
         $this->assertSame(0, DB::table('carts')->count());
     }
+
+    public function test_game_in_users_pending_order_cannot_be_added_to_cart(): void
+    {
+        $user = User::factory()->create();
+        $game = $this->game(60000);
+        $this->pendingOrder($user, $game);
+        $user->cart()->delete();
+
+        $this->actingAs($user)
+            ->from(route('cart'))
+            ->post(route('cart.store'), ['game_id' => $game->game_id])
+            ->assertRedirect(route('cart'))
+            ->assertSessionHas('status', 'This game already has a pending order.');
+
+        $this->assertSame(0, $user->cart()->count());
+    }
+
+    public function test_pending_order_of_another_user_does_not_block_adding_game_to_cart(): void
+    {
+        $pendingUser = User::factory()->create();
+        $cartUser = User::factory()->create();
+        $game = $this->game(60000);
+        $this->pendingOrder($pendingUser, $game);
+
+        $this->actingAs($cartUser)
+            ->post(route('cart.store'), ['game_id' => $game->game_id])
+            ->assertSessionHas('status', 'Added to cart.');
+
+        $this->assertSame(1, $cartUser->cart()->where('game_id', $game->game_id)->count());
+    }
+
+    public function test_reusing_pending_checkout_order_clears_users_cart(): void
+    {
+        $user = User::factory()->create();
+        $game = $this->game(60000);
+        $order = $this->pendingOrder($user, $game);
+        $order->forceFill(['snap_token' => 'existing-snap-token'])->save();
+
+        $this->actingAs($user)
+            ->post(route('checkout.store'), ['payment_method' => 'qris', 'agree' => true])
+            ->assertRedirect(route('checkout.status', ['order' => $order->order_id, 'pay' => 1]));
+
+        $this->assertSame(0, $user->cart()->count());
+    }
 }
