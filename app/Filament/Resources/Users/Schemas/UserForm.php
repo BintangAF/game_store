@@ -40,6 +40,7 @@ class UserForm
                     ->visibility('public')
                     ->image()
                     ->avatar()
+                    ->disabled(fn(string $operation): bool => $operation === 'edit')
                     ->imageEditor()
                     ->circleCropper()
                     ->maxSize(3072),
