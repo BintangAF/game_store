@@ -23,6 +23,11 @@ class ReviewResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedChatBubbleLeftRight;
 
+    public static function canCreate(): bool
+    {
+        return false;
+    }
+    
     public static function canEdit(Model $record): bool
     {
         return false;
