@@ -18,7 +18,7 @@ class GameForm
 {
     private const MAX_IMAGE_KB = 6144;
 
-    private const MAX_VIDEO_KB = 51200;
+    private const MAX_VIDEO_KB = 204800;
 
     private static function imageUpload(string $name, string $label, string $directory, string $ratio, int $width, int $height, int $previewHeight = 180): FileUpload
     {
@@ -134,13 +134,10 @@ class GameForm
                             ->helperText('Rasio 21:9, disarankan 2520×1080 px atau lebih. Opsional: bila kosong, banner memakai cover.'),
                     ]),
                 Section::make('Video')
-                    ->description('Format MP4 (H.264), tanpa suara lebih baik, maks. 50 MB per file.')
+                    ->description('Satu video dipakai di banner (saat di-hover), tooltip, dan galeri. Kalau rasionya tidak cocok dengan tempatnya, video tampil utuh dengan bar hitam di sisinya, tanpa dipotong.')
                     ->columnSpanFull()
-                    ->columns(['default' => 1, 'lg' => 3])
                     ->schema([
-                        self::videoUpload('banner_video_path', 'Video banner', 'games/videos/banners', 'Diputar saat banner di-hover. Rasio 21:9 atau 16:9, 1920×1080.'),
-                        self::videoUpload('preview_video_path', 'Video tooltip', 'games/videos/previews', 'Diputar di tooltip kartu game. Rasio 16:9, 1280×720, singkat (±10 detik).'),
-                        self::videoUpload('gallery_video_path', 'Video galeri', 'games/videos/galleries', 'Slide pertama di galeri halaman game. Rasio 16:9, 1920×1080.'),
+                        self::videoUpload('preview_video_path', 'Video', 'games/videos/previews', 'MP4 (H.264), disarankan 16:9 dan 1920×1080, tanpa suara lebih baik, maks. 200 MB.'),
                     ]),
                 Section::make('Screenshots')
                     ->description('Tampil di galeri halaman game, sesuai urutan di sini. Rasio 16:9, disarankan 1920×1080 px atau lebih.')

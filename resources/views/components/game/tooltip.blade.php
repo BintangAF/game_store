@@ -17,7 +17,7 @@
         @if ($game->preview_video_path)
             <video data-game-tip-video muted loop playsinline preload="none"
                    poster="{{ $game->cover_image_path ? \App\Support\Thumbnail::url($game->cover_image_path, 'card') : '' }}"
-                   class="size-full object-cover">
+                   class="size-full bg-black object-contain">
                 <source src="{{ \Illuminate\Support\Facades\Storage::url($game->preview_video_path) }}" type="video/mp4">
             </video>
         @elseif ($game->cover_image_path)

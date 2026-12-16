@@ -1,5 +1,5 @@
 @php
-    $videoPath = ($game->gallery_video_path ?? null) ?: ($game->preview_video_path ?? null);
+    $videoPath = $game->preview_video_path ?? null;
     $poster = ($game->cover_image_path ?? null) ? Storage::url($game->cover_image_path) : null;
     $posterThumb = ($game->cover_image_path ?? null) ? \App\Support\Thumbnail::url($game->cover_image_path, 'shot') : null;
 
