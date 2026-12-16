@@ -1,0 +1,29 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::table('games', function (Blueprint $table) {
+            if (! Schema::hasColumn('games', 'banner_image_path')) {
+                $table->string('banner_image_path', 255)->nullable()->after('cover_image_path');
+            }
+            if (! Schema::hasColumn('games', 'gallery_video_path')) {
+                $table->string('gallery_video_path', 255)->nullable()->after('banner_video_path');
+            }
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::table('games', function (Blueprint $table) {
+            if (Schema::hasColumn('games', 'banner_image_path')) {
+                $table->dropColumn('banner_image_path');
+            }
+        });
+    }
+};

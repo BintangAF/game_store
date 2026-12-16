@@ -18,7 +18,10 @@ return new class extends Migration
             }
             if (! Schema::hasColumn('games', 'banner_video_path')) {
                 $table->string('banner_video_path', 255)->nullable()->after('preview_video_path');
-            }            
+            }
+            if (! Schema::hasColumn('games', 'gallery_video_path')) {
+                $table->string('gallery_video_path', 255)->nullable()->after('banner_video_path');
+            }
         });
     }
 
@@ -30,7 +33,10 @@ return new class extends Migration
             }
             if (Schema::hasColumn('games', 'preview_video_path')) {
                 $table->dropColumn('preview_video_path');
-            }            
+            }
+            if (Schema::hasColumn('games', 'gallery_video_path')) {
+                $table->dropColumn('gallery_video_path');
+            }
         });
     }
 };

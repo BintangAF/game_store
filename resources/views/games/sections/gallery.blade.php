@@ -1,6 +1,7 @@
 @php
-    $videoPath = $game->preview_video_path ?? null;
+    $videoPath = ($game->gallery_video_path ?? null) ?: ($game->preview_video_path ?? null);
     $poster = ($game->cover_image_path ?? null) ? Storage::url($game->cover_image_path) : null;
+    $posterThumb = ($game->cover_image_path ?? null) ? \App\Support\Thumbnail::url($game->cover_image_path, 'shot') : null;
 
     $slides = collect();
     if ($videoPath) {
@@ -49,7 +50,7 @@
                             class="relative aspect-video w-24 sm:w-32 shrink-0 overflow-hidden rounded-sm border-2 border-transparent opacity-70 transition hover:opacity-100">
                         @if ($slide['type'] === 'video')
                             @if ($poster)
-                                <img src="{{ $poster }}" alt="" width="128" height="72" loading="lazy" class="size-full object-cover">
+                                <img src="{{ $posterThumb }}" alt="" width="128" height="72" loading="lazy" class="size-full object-cover">
                             @else
                                 <x-ui.placeholder :hue="($game->game_id * 47) % 360" class="h-full w-full" />
                             @endif
@@ -59,7 +60,7 @@
                                 </span>
                             </span>
                         @elseif ($slide['image'] && $slide['image']->image_path)
-                            <img src="{{ Storage::url($slide['image']->image_path) }}" alt="" width="128" height="72" loading="lazy" class="size-full object-cover">
+                            <img src="{{ $slide['image']->thumbUrl() }}" alt="" width="128" height="72" loading="lazy" class="size-full object-cover">
                         @else
                             <x-ui.placeholder :hue="($game->game_id * 47 + $i * 30) % 360" class="h-full w-full" />
                         @endif

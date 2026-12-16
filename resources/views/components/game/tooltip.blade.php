@@ -16,12 +16,12 @@
     <div class="mt-3 aspect-video overflow-hidden rounded-sm border border-line bg-base">
         @if ($game->preview_video_path)
             <video data-game-tip-video muted loop playsinline preload="none"
-                   poster="{{ $game->cover_image_path ? \Illuminate\Support\Facades\Storage::url($game->cover_image_path) : '' }}"
+                   poster="{{ $game->cover_image_path ? \App\Support\Thumbnail::url($game->cover_image_path, 'card') : '' }}"
                    class="size-full object-cover">
                 <source src="{{ \Illuminate\Support\Facades\Storage::url($game->preview_video_path) }}" type="video/mp4">
             </video>
         @elseif ($game->cover_image_path)
-            <img src="{{ \Illuminate\Support\Facades\Storage::url($game->cover_image_path) }}" alt="" class="size-full object-cover">
+            <img src="{{ \App\Support\Thumbnail::url($game->cover_image_path, 'card') }}" alt="" class="size-full object-cover">
         @endif
     </div>
     <div class="mt-3 rounded-sm border border-line bg-fg/5 p-2.5 text-sm">

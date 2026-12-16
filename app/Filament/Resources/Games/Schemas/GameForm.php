@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Games\Schemas;
 
 use App\Support\PublicAsset;
+use Closure;
 use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Repeater;
@@ -15,6 +16,57 @@ use Filament\Schemas\Schema;
 
 class GameForm
 {
+    private const MAX_IMAGE_KB = 6144;
+
+    private const MAX_VIDEO_KB = 51200;
+
+    private static function imageUpload(string $name, string $label, string $directory, string $ratio, int $width, int $height, int $previewHeight = 180): FileUpload
+    {
+        return FileUpload::make($name)
+            ->label($label)
+            ->disk('public')
+            ->directory($directory)
+            ->visibility('public')
+            ->image()
+            ->imageAspectRatio($ratio)
+            ->automaticallyCropImagesToAspectRatio()
+            ->automaticallyResizeImagesMode('cover')
+            ->automaticallyResizeImagesToWidth((string) $width)
+            ->automaticallyResizeImagesToHeight((string) $height)
+            ->automaticallyUpscaleImagesWhenResizing(false)
+            ->imageEditor()
+            ->imageEditorAspectRatioOptions([$ratio])
+            ->imagePreviewHeight((string) $previewHeight)
+            ->deletable()
+            ->deleteUploadedFileUsing(self::deleteAsset())
+            ->openable()
+            ->maxSize(self::MAX_IMAGE_KB);
+    }
+
+    private static function videoUpload(string $name, string $label, string $directory, string $help): FileUpload
+    {
+        return FileUpload::make($name)
+            ->label($label)
+            ->helperText($help)
+            ->disk('public')
+            ->directory($directory)
+            ->visibility('public')
+            ->acceptedFileTypes(['video/mp4'])
+            ->deletable()
+            ->deleteUploadedFileUsing(self::deleteAsset())
+            ->openable()
+            ->maxSize(self::MAX_VIDEO_KB);
+    }
+
+    private static function deleteAsset(): Closure
+    {
+        return static function ($file): void {
+            if (is_string($file)) {
+                PublicAsset::deleteIfUnused($file);
+            }
+        };
+    }
+
     public static function configure(Schema $schema): Schema
     {
         return $schema
@@ -71,67 +123,27 @@ class GameForm
                     ->columnSpanFull()
                     ->autosize()
                     ->trim(),
-                FileUpload::make('cover_image_path')
-                    ->label('Cover image')
-                    ->helperText('16:9, maks. 4 MB. Klik X untuk menghapus, atau unggah file baru untuk mengganti.')
-                    ->disk('public')
-                    ->directory('games/covers')
-                    ->visibility('public')
-                    ->image()
-                    ->imageEditor()
-                    ->imageEditorAspectRatioOptions([
-                        null,
-                        '16:10',
-                        '16:9',
-                    ])
-                // ->imageAspectRatio('16:9')
-                // ->automaticallyOpenImageEditorForAspectRatio()
-                    ->imagePreviewHeight('180')
-                    ->deletable()
-                    ->deleteUploadedFileUsing(static function ($file): void {
-                        if (is_string($file)) {
-                            PublicAsset::deleteIfUnused($file);
-                        }
-                    })
-                    ->openable()
-                    ->maxSize(4096) // 4 MB
-                    ->columnSpanFull(),
-                FileUpload::make('banner_video_path')
-                    ->label('Banner video')
-                    ->helperText('maks. 50 MB. Klik X untuk menghapus, atau unggah file baru untuk mengganti.')
-                    ->disk('public')
-                    ->directory('games/videos/banners')
-                    ->visibility('public')
-                    ->acceptedFileTypes(['video/mp4'])
-                    // ->preserveFilenames()
-                    ->deletable()
-                    ->deleteUploadedFileUsing(static function ($file): void {
-                        if (is_string($file)) {
-                            PublicAsset::deleteIfUnused($file);
-                        }
-                    })
-                    ->openable()
-                    ->maxSize(51200), // 50 MB
-                // ->columnSpanFull(),
-                FileUpload::make('preview_video_path')
-                    ->label('Preview video')
-                    ->helperText('maks. 50 MB. Klik X untuk menghapus, atau unggah file baru untuk mengganti.')
-                    ->disk('public')
-                    ->directory('games/videos/previews')
-                    ->visibility('public')
-                    ->acceptedFileTypes(['video/mp4'])
-                    // ->preserveFilenames()
-                    ->deletable()
-                    ->deleteUploadedFileUsing(static function ($file): void {
-                        if (is_string($file)) {
-                            PublicAsset::deleteIfUnused($file);
-                        }
-                    })
-                    ->openable()
-                    ->maxSize(51200), // 50 MB
-                // ->columnSpanFull(),                
+                Section::make('Gambar')
+                    ->description('Gambar dipotong otomatis ke rasio yang dibutuhkan. Thumbnail kecil dibuat otomatis, tidak perlu diunggah.')
+                    ->columnSpanFull()
+                    ->columns(['default' => 1, 'lg' => 2])
+                    ->schema([
+                        self::imageUpload('cover_image_path', 'Cover (kartu, tooltip, detail)', 'games/covers', '16:9', 1920, 1080)
+                            ->helperText('Rasio 16:9, disarankan 1920×1080 px atau lebih. Gambar lebih kecil tetap diterima, tapi tampil kurang tajam.'),
+                        self::imageUpload('banner_image_path', 'Banner (carousel beranda)', 'games/banners', '21:9', 2520, 1080)
+                            ->helperText('Rasio 21:9, disarankan 2520×1080 px atau lebih. Opsional: bila kosong, banner memakai cover.'),
+                    ]),
+                Section::make('Video')
+                    ->description('Format MP4 (H.264), tanpa suara lebih baik, maks. 50 MB per file.')
+                    ->columnSpanFull()
+                    ->columns(['default' => 1, 'lg' => 3])
+                    ->schema([
+                        self::videoUpload('banner_video_path', 'Video banner', 'games/videos/banners', 'Diputar saat banner di-hover. Rasio 21:9 atau 16:9, 1920×1080.'),
+                        self::videoUpload('preview_video_path', 'Video tooltip', 'games/videos/previews', 'Diputar di tooltip kartu game. Rasio 16:9, 1280×720, singkat (±10 detik).'),
+                        self::videoUpload('gallery_video_path', 'Video galeri', 'games/videos/galleries', 'Slide pertama di galeri halaman game. Rasio 16:9, 1920×1080.'),
+                    ]),
                 Section::make('Screenshots')
-                    ->description('Tampil di galeri halaman game, sesuai urutan di sini.')
+                    ->description('Tampil di galeri halaman game, sesuai urutan di sini. Rasio 16:9, disarankan 1920×1080 px atau lebih.')
                     ->columnSpanFull()
                     ->schema([
                         Repeater::make('gameImages')
@@ -143,23 +155,9 @@ class GameForm
                             ->addActionLabel('Add screenshot')
                             ->maxItems(20)
                             ->schema([
-                                FileUpload::make('image_path')
+                                self::imageUpload('image_path', 'Screenshot', 'games/screenshots', '16:9', 1920, 1080, 140)
                                     ->hiddenLabel()
-                                    ->required()
-                                    ->disk('public')
-                                    ->directory('games/screenshots')
-                                    ->visibility('public')
-                                    ->image()
-                                    ->imageAspectRatio('16:9')
-                                    ->automaticallyOpenImageEditorForAspectRatio()
-                                    ->imagePreviewHeight('140')
-                                    ->deleteUploadedFileUsing(static function ($file): void {
-                                        if (is_string($file)) {
-                                            PublicAsset::deleteIfUnused($file);
-                                        }
-                                    })
-                                    ->openable()
-                                    ->maxSize(4096),
+                                    ->required(),
                             ]),
                     ]),
                 FileUpload::make('game_file_path')
