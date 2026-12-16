@@ -70,6 +70,10 @@ class Game extends Model
                     PublicAsset::deleteIfUnused($game->getOriginal($field));
                 }
             }
+
+            if ($game->wasChanged('game_file_path')) {
+                PublicAsset::deleteGameFileIfUnused($game->getOriginal('game_file_path'));
+            }
         });
 
         static::deleting(function (Game $game) {
@@ -80,6 +84,8 @@ class Game extends Model
             foreach (['cover_image_path', 'banner_image_path', 'banner_video_path', 'preview_video_path', 'gallery_video_path'] as $field) {
                 PublicAsset::deleteIfUnused($game->{$field});
             }
+
+            PublicAsset::deleteGameFileIfUnused($game->game_file_path);
         });
     }
 

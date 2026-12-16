@@ -25,9 +25,6 @@ Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/search', [SearchController::class, 'index'])->name('search');
 Route::get('/game/{game:slug}', [GameController::class, 'show'])->name('games.show');
 Route::get('/about', [PageController::class, 'about'])->name('about');
-Route::get('/game/{game:slug}/download', [GameController::class, 'download'])
-    ->middleware('throttle:10,1') // max 10 download per menit
-    ->name('download');
 
 
 // ---------- Tamu (belum login) ----------
@@ -76,6 +73,10 @@ Route::middleware('auth')->group(function () {
     Route::get('/checkout/status', [CheckoutController::class, 'status'])->name('checkout.status');
     Route::get('/checkout/sync', [CheckoutController::class, 'sync'])->name('checkout.sync');
     Route::post('/checkout/cancel', [CheckoutController::class, 'cancel'])->name('checkout.cancel');
+
+    Route::get('/game/{game:slug}/download', [GameController::class, 'download'])
+        ->middleware('throttle:10,1') // max 10 download per menit
+        ->name('download');
 });
 
 // Notifikasi (webhook) dari server Midtrans: publik, tanpa login. Diamankan dengan signature_key.
