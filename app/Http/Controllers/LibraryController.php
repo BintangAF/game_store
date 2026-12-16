@@ -25,7 +25,13 @@ class LibraryController extends Controller
             return collect();
         }
 
-        $games = HomeController::storeGames()->whereIn('game_id', $ids)->get()->keyBy('game_id');
+        $games = Game::query()
+            ->with(['categories', 'tags'])
+            ->withAvg('reviews', 'star')
+            ->withCount('reviews')
+            ->whereIn('game_id', $ids)
+            ->get()
+            ->keyBy('game_id');
 
         return collect($ids)->map(fn ($id) => $games->get($id))->filter()->values();
     }

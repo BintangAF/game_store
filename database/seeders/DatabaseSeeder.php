@@ -36,6 +36,7 @@ class DatabaseSeeder extends Seeder
             OperatingSystemSeeder::class,
             RoleSeeder::class,
             TagSeeder::class,
+<<<<<<< HEAD
         ]);
 
         User::factory()->create([
@@ -43,6 +44,9 @@ class DatabaseSeeder extends Seeder
             'email' => 'admin@mail.com',
             'password' => 123,
             'role_id' => 1,
+=======
+            AdminSeeder::class
+>>>>>>> origin/main
         ]);
 
         // Akun contoh untuk mencoba toko: demo@mail.com / password
@@ -50,7 +54,10 @@ class DatabaseSeeder extends Seeder
             'username' => 'demo',
             'email' => 'demo@mail.com',
             'password' => 123,
+<<<<<<< HEAD
             'role_id' => 2,
+=======
+>>>>>>> origin/main
         ]);
 
         User::factory(10)->create([
@@ -59,8 +66,6 @@ class DatabaseSeeder extends Seeder
 
 
         Game::factory(24)->create();
-        GameImage::factory(20)->create();
-
         // Demo punya 3 game dari order "paid" (muncul di Koleksi dan boleh menulis ulasan)
         $owned = Game::inRandomOrder()->take(3)->get();
         $order = Order::create([

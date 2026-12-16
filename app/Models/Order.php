@@ -19,7 +19,6 @@ class Order extends Model
         'pending' => 'Pending',
         'paid' => 'Paid',
         'failed' => 'Failed',
-        'refunded' => 'Refunded',
     ];
 
     public const STATUS_COLORS = [

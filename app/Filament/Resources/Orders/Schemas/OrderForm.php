@@ -15,9 +15,9 @@ class OrderForm
             ->components([
                 Select::make('user_id')
                     ->label('User')
-                    ->relationship('user', 'username')
-                    ->searchable()
-                    ->preload()
+                    ->relationship('user', 'username')                    
+                    ->disabled()
+                    ->helperText('Hanya untuk informasi. Tidak bisa diubah.')
                     ->required(),
                 Select::make('status')
                     ->options(Order::STATUSES)
@@ -25,14 +25,16 @@ class OrderForm
                     ->required()
                     ->helperText('Hanya order berstatus "Paid" yang membuat game muncul di koleksi user.'),
                 TextInput::make('payment_method')
-                    ->maxLength(25),
+                    ->disabled()
+                    ->helperText('Hanya untuk informasi. Tidak bisa diubah.'),
                 TextInput::make('total_amount')
                     ->numeric()
                     ->prefix('Rp')
+                    ->disabled()
                     ->minValue(0)
                     ->default(0)
                     ->required()
-                    ->helperText('Dihitung ulang otomatis saat game ditambah atau dihapus dari order.'),
+                    ->helperText('Hanya untuk informasi. Tidak bisa diubah.'),
             ]);
     }
 }

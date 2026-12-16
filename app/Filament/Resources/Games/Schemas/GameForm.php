@@ -159,10 +159,22 @@ class GameForm
                     ]),
                 FileUpload::make('game_file_path')
                     ->label('Game file')
+                    ->disk('local')
                     ->directory('games/files')
                     ->acceptedFileTypes(['application/zip', 'application/x-zip-compressed'])
                     ->preserveFilenames()
+                    ->deletable()
+                    ->deleteUploadedFileUsing(self::deleteGameFile())
                     ->maxSize(2048), // 2 MB
             ]);
+    }
+
+    private static function deleteGameFile(): Closure
+    {
+        return static function ($file): void {
+            if (is_string($file)) {
+                PublicAsset::deleteGameFileIfUnused($file);
+            }
+        };
     }
 }

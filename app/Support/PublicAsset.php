@@ -8,6 +8,15 @@ use Illuminate\Support\Facades\Storage;
 
 class PublicAsset
 {
+    public static function deleteGameFileIfUnused(?string $path): void
+    {
+        if (blank($path) || Game::where('game_file_path', $path)->exists()) {
+            return;
+        }
+
+        Storage::disk('local')->delete($path);
+    }
+
     public static function deleteIfUnused(?string $path): void
     {
         if (blank($path)) {
