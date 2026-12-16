@@ -17,6 +17,7 @@ class LibraryForm
                     ->relationship('user', 'username')
                     ->required()
                     ->searchable()
+                    ->preload()
                     ->live(),
                 Select::make('game_id')
                     ->relationship('game', 'game_title')
@@ -35,7 +36,8 @@ class LibraryForm
                     ]),
                 Select::make('order_id')
                     ->relationship('order', 'order_id')
-                    ->searchable(),
+                    ->searchable()
+                    ->hidden(),
             ]);
     }
 }
