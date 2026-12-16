@@ -253,4 +253,48 @@ class PaymentFlowTest extends TestCase
 
         $this->assertSame(0, $user->cart()->count());
     }
+
+    public function test_inactive_game_in_cart_is_removed_and_cannot_be_ordered(): void
+    {
+        $user = User::factory()->create();
+        $game = $this->game(60000);
+        $game->update(['is_active' => false]);
+        DB::table('carts')->insert([
+            'user_id' => $user->user_id,
+            'game_id' => $game->game_id,
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+
+        $this->actingAs($user)
+            ->post(route('checkout.store'), ['payment_method' => 'qris', 'agree' => true])
+            ->assertRedirect(route('cart'))
+            ->assertSessionHas('status', 'The games in your cart are inactive, already owned, or free to claim, so they were removed.');
+
+        $this->assertSame(0, $user->cart()->count());
+        $this->assertSame(0, Order::where('user_id', $user->user_id)->count());
+    }
+
+    public function test_inactive_games_are_excluded_when_ordering_other_active_cart_games(): void
+    {
+        $user = User::factory()->create();
+        $activeGame = $this->game(60000);
+        $inactiveGame = $this->game(40000);
+        $order = $this->pendingOrder($user, $activeGame);
+        $order->forceFill(['snap_token' => 'existing-snap-token'])->save();
+        $inactiveGame->update(['is_active' => false]);
+        DB::table('carts')->insert([
+            'user_id' => $user->user_id,
+            'game_id' => $inactiveGame->game_id,
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+
+        $this->actingAs($user)
+            ->post(route('checkout.store'), ['payment_method' => 'qris', 'agree' => true])
+            ->assertRedirect(route('checkout.status', ['order' => $order->order_id, 'pay' => 1]));
+
+        $this->assertSame([$activeGame->game_id], $order->items()->pluck('game_id')->all());
+        $this->assertSame(0, $user->cart()->count());
+    }
 }
