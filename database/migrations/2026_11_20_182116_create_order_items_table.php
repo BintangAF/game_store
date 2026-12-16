@@ -17,13 +17,15 @@ return new class extends Migration {
                     table: 'orders',
                     column: 'order_id',
                     indexName: 'order_items_order_id'
-                )->cascadeOnDelete();
+                )->cascadeOnUpdate()
+                ->cascadeOnDelete();
             $table->foreignId('game_id')
                 ->constrained(
                     table: 'games',
                     column: 'game_id',
                     indexName: 'order_items_game_id'
-                )->cascadeOnDelete();
+                )->cascadeOnUpdate()
+                ->restrictOnDelete();
             $table->decimal('price_at_purchase', 10, 2);
             $table->timestamps();
         });

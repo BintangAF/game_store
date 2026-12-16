@@ -19,13 +19,16 @@ return new class extends Migration {
                     table: 'users',
                     column: 'user_id',
                     indexName: 'reviews_user_id'
-                )->cascadeOnDelete();
+                )->cascadeOnUpdate()
+                ->cascadeOnDelete();
             $table->foreignId('game_id')
                 ->constrained(
                     table: 'games',
                     column: 'game_id',
                     indexName: 'reviews_game_id'
-                )->cascadeOnDelete();
+                )->cascadeOnUpdate()
+                ->cascadeOnDelete();
+
             $table->timestamps();
 
             // 1 user hanya bisa review 1 kali di satu game
