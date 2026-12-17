@@ -12,6 +12,7 @@ export default function sideTabs(el) {
             l.classList.remove(...(active ? OFF : ON));
             l.classList.add(...(active ? ON : OFF));
             l.setAttribute('aria-current', active ? 'true' : 'false');
+            if (active) l.scrollIntoView({ block: 'nearest', inline: 'center' });
         });
         panels.forEach((p) => p.classList.toggle('hidden', p.dataset.sidePanel !== name));
     };

@@ -2,8 +2,11 @@
 
 namespace App\Providers;
 
-use Illuminate\Database\Eloquent\Model;
 use App\Models\Category;
+use App\Support\BrandedMail;
+use Illuminate\Auth\Notifications\ResetPassword;
+use Illuminate\Auth\Notifications\VerifyEmail;
+use Illuminate\Database\Eloquent\Model;
 use App\Support\HeaderNotices;
 use App\Support\NavMenu;
 use Illuminate\Support\Facades\View;
@@ -25,6 +28,10 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         Model::preventSilentlyDiscardingAttributes($this->app->isLocal());
+
+        // Email reset password & verifikasi memakai tampilan bermerek (logo toko)
+        ResetPassword::toMailUsing(fn ($notifiable, $token) => BrandedMail::resetPassword($notifiable, $token));
+        VerifyEmail::toMailUsing(fn ($notifiable, $url) => BrandedMail::verifyEmail($notifiable, $url));
 
         // Variabel global untuk semua halaman (lihat docs/04-DATA-CONTRACT.md bagian 2)
         View::composer('*', function ($view) {

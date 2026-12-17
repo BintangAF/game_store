@@ -6,7 +6,7 @@
         </div>
     </div>
 
-    <div data-carousel-dots class="absolute bottom-2 left-1/2 z-20 flex -translate-x-1/2 items-center gap-1"></div>
+    <div data-carousel-dots class="absolute -bottom-0.5 left-1/2 z-20 flex -translate-x-1/2 items-center gap-1"></div>
         <button type="button" data-carousel-prev aria-label="Previous"
             class="absolute left-3 top-1/2 z-20 hidden size-10 -translate-y-1/2 place-items-center text-white md:grid">
         <svg aria-hidden="true" viewBox="0 0 24 24"
