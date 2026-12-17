@@ -83,10 +83,12 @@ class AuthController extends Controller
             'role_id' => 2,                  // 2 = user (lihat RoleSeeder)
         ]);
 
+        $user->sendEmailVerificationNotification();
+
         Auth::login($user);
         $request->session()->regenerate();
 
-        return redirect()->route('home')->with('status', 'Account created successfully. Welcome!');
+        return redirect()->route('home')->with('status', 'Account created. We sent a verification link to your email.');
     }
 
     public function logout(Request $request)
