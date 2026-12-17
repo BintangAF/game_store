@@ -13,7 +13,7 @@
 <template data-game-tip-content>
     <h4 class="text-fg font-extrabold">{{ $game->game_title }}</h4>
     <p class="text-xs text-soft">Released: {{ \Illuminate\Support\Carbon::parse($game->release_date)->format('d M Y') }}</p>
-    <div class="mt-3 aspect-video overflow-hidden rounded-sm border border-line bg-base">
+    <div class="mt-3 aspect-video overflow-hidden rounded-sm border border-line bg-page">
         @if ($game->preview_video_path)
             <video data-game-tip-video muted loop playsinline preload="none"
                    poster="{{ $game->cover_image_path && \Illuminate\Support\Facades\Storage::disk('public')->exists($game->cover_image_path) ? \App\Support\Thumbnail::url($game->cover_image_path, 'card') : '' }}"

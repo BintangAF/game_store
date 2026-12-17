@@ -11,6 +11,7 @@ import headerScroll from './modules/header-scroll';
 import tagFilter from './modules/tag-filter';
 import heroVideo from './modules/hero-video';
 import toast from './modules/toast';
+import resendCooldown from './modules/resend-cooldown';
 
 register('carousel', carousel);
 register('tabs', tabs);
@@ -23,5 +24,6 @@ register('header-scroll', headerScroll);
 register('tag-filter', tagFilter);
 register('hero-video', heroVideo);
 register('toast', toast);
+register('resend-cooldown', resendCooldown);
 
 document.addEventListener('DOMContentLoaded', () => bootAll());

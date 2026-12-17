@@ -38,9 +38,12 @@ Route::middleware('guest')->group(function () {
 
     Route::get('/forgot-password', [PasswordResetController::class, 'showForgot'])->name('password.request');
     Route::post('/forgot-password', [PasswordResetController::class, 'sendLink'])->middleware('throttle:5,1')->name('password.email');
-    Route::get('/reset-password/{token}', [PasswordResetController::class, 'showReset'])->name('password.reset');
-    Route::post('/reset-password', [PasswordResetController::class, 'reset'])->name('password.update');
 });
+
+// Tautan reset dari email boleh dibuka siapa saja, termasuk user yang sedang login
+// (mis. yang meminta tautan dari halaman Account details).
+Route::get('/reset-password/{token}', [PasswordResetController::class, 'showReset'])->name('password.reset');
+Route::post('/reset-password', [PasswordResetController::class, 'reset'])->name('password.update');
 
 // ---------- Harus login ----------
 Route::middleware('auth')->group(function () {
@@ -76,20 +79,21 @@ Route::middleware('auth')->group(function () {
     // Detail akun / keamanan
     Route::get('/account', [AccountController::class, 'show'])->name('account');
     Route::put('/account/password', [AccountController::class, 'updatePassword'])->name('account.password');
+    Route::post('/account/password/reset-link', [AccountController::class, 'sendResetLink'])
+        ->middleware('throttle:5,1')
+        ->name('account.password.reset-link');
 
 
     // Klaim game gratis: langsung masuk library/koleksi tanpa pembayaran
     Route::post('/claim', [LibraryController::class, 'claim'])->middleware('verified')->name('games.claim');
 
-    // Checkout + pembayaran Midtrans
-    Route::middleware('verified')->group(function () {
-        Route::get('/checkout/payment', [CheckoutController::class, 'payment'])->name('checkout.payment');
-        Route::get('/checkout/review', [CheckoutController::class, 'review'])->name('checkout.review');
-        Route::post('/checkout', [CheckoutController::class, 'store'])->name('checkout.store');
-        Route::get('/checkout/status', [CheckoutController::class, 'status'])->name('checkout.status');
-        Route::get('/checkout/sync', [CheckoutController::class, 'sync'])->name('checkout.sync');
-        Route::post('/checkout/cancel', [CheckoutController::class, 'cancel'])->name('checkout.cancel');
-    });
+    // Checkout + pembayaran Midtrans (cukup login, tidak perlu verifikasi email)
+    Route::get('/checkout/payment', [CheckoutController::class, 'payment'])->name('checkout.payment');
+    Route::get('/checkout/review', [CheckoutController::class, 'review'])->name('checkout.review');
+    Route::post('/checkout', [CheckoutController::class, 'store'])->name('checkout.store');
+    Route::get('/checkout/status', [CheckoutController::class, 'status'])->name('checkout.status');
+    Route::get('/checkout/sync', [CheckoutController::class, 'sync'])->name('checkout.sync');
+    Route::post('/checkout/cancel', [CheckoutController::class, 'cancel'])->name('checkout.cancel');
 
     Route::get('/game/{game:slug}/download', [GameController::class, 'download'])
         ->middleware('throttle:10,1') // max 10 download per menit

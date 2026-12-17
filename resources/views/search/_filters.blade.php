@@ -19,7 +19,7 @@
 
     <label for="filter-toggle" class="fixed inset-0 z-40 hidden bg-deep/70 backdrop-blur-sm peer-checked:block lg:hidden" aria-hidden="true"></label>
 
-    <x-ui.panel class="max-lg:fixed max-lg:inset-x-3 max-lg:bottom-3 max-lg:top-16 max-lg:z-50 max-lg:hidden max-lg:overflow-y-auto max-lg:overscroll-contain max-lg:bg-base max-lg:peer-checked:block">
+    <x-ui.panel class="max-lg:fixed max-lg:inset-x-3 max-lg:bottom-3 max-lg:top-16 max-lg:z-50 max-lg:hidden max-lg:overflow-y-auto max-lg:overscroll-contain max-lg:bg-page max-lg:peer-checked:block">
         <div class="mb-3 flex items-center justify-between gap-3">
             <h2 class="text-lg font-black">Filter</h2>
             <label for="filter-toggle" class="cursor-pointer text-soft hover:text-fg lg:hidden"><x-ui.icon name="close" class="size-6" /><span class="sr-only">Close filter</span></label>
@@ -63,7 +63,7 @@
                        :options="['4.5' => '4.5 and up', '4' => '4 and up', '3.5' => '3.5 and up', '3' => '3 and up']" :selected="$filters['min_rating'] ?? null" />
         <x-form.input name="max_price" label="Maximum price (Rp)" type="number" :value="$filters['max_price'] ?? null" />
 
-        <div class="flex gap-2 max-lg:sticky max-lg:bottom-0 max-lg:-mx-5 max-lg:-mb-5 max-lg:mt-4 max-lg:border-t max-lg:border-line max-lg:bg-base max-lg:p-4">
+        <div class="flex gap-2 max-lg:sticky max-lg:bottom-0 max-lg:-mx-5 max-lg:-mb-5 max-lg:mt-4 max-lg:border-t max-lg:border-line max-lg:bg-page max-lg:p-4">
             <x-ui.button type="submit" class="flex-1">Search</x-ui.button>
             <x-ui.button :href="route('search')" variant="ghost">Reset</x-ui.button>
         </div>

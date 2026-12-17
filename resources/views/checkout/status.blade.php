@@ -21,7 +21,7 @@
                         <x-ui.button :href="route('search')" variant="ghost">Keep shopping</x-ui.button>
                     </div>
                 @elseif ($order->status === 'failed')
-                    <p class="text-xs font-extrabold uppercase tracking-wider text-accent">Payment not completed</p>
+                    <p class="text-xs font-extrabold uppercase tracking-wider text-danger">Payment not completed</p>
                     <h1 class="mt-1 text-2xl font-black">This order was cancelled.</h1>
                     <p class="mt-2 text-sm text-muted">The payment failed, was cancelled, or expired. No games were added to your collection and you were not charged. Your cart still has your games, so you can try again.</p>
                     <div class="mt-4 flex flex-wrap gap-3">
@@ -44,7 +44,7 @@
                         @if ($snapToken)
                             <x-ui.button type="button" id="pay-button" variant="buy">Pay Rp {{ number_format($total, 0, '.', ',') }}</x-ui.button>
                         @else
-                            <p class="text-sm text-accent">We could not prepare the payment window. Please reload this page.</p>
+                            <p class="text-sm text-danger">We could not prepare the payment window. Please reload this page.</p>
                         @endif
                         <form method="POST" action="{{ route('checkout.cancel') }}" onsubmit="return confirm('Cancel this order?')">
                             @csrf

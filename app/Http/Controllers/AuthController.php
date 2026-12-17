@@ -84,6 +84,7 @@ class AuthController extends Controller
         ]);
 
         $user->sendEmailVerificationNotification();
+        EmailVerificationController::startCooldown($user);
 
         Auth::login($user);
         $request->session()->regenerate();

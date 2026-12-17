@@ -32,14 +32,14 @@ class EmailVerificationTest extends TestCase
         Notification::assertSentTo($user, VerifyEmail::class);
     }
 
-    public function test_unverified_user_is_sent_to_the_verification_notice_at_checkout(): void
+    public function test_unverified_user_can_open_checkout_without_verifying(): void
     {
         $this->seed(RoleSeeder::class);
         $user = User::factory()->unverified()->create();
 
-        $this->actingAs($user)
-            ->get(route('checkout.payment'))
-            ->assertRedirect(route('verification.notice'));
+        $response = $this->actingAs($user)->get(route('checkout.payment'));
+
+        $this->assertNotSame(route('verification.notice'), $response->headers->get('Location'));
     }
 
     public function test_verification_link_marks_the_email_as_verified(): void
@@ -68,5 +68,42 @@ class EmailVerificationTest extends TestCase
             ->assertSessionHas('status');
 
         Notification::assertSentTo($user, VerifyEmail::class);
+    }
+
+    public function test_resend_stays_on_the_page_and_is_locked_for_60_seconds(): void
+    {
+        Notification::fake();
+        $this->seed(RoleSeeder::class);
+        $user = User::factory()->unverified()->create();
+
+        $this->actingAs($user)
+            ->postJson(route('verification.send'))
+            ->assertOk()
+            ->assertJson(['retry_after' => 60]);
+
+        $this->actingAs($user)
+            ->postJson(route('verification.send'))
+            ->assertStatus(429)
+            ->assertJsonStructure(['message', 'retry_after']);
+
+        Notification::assertSentToTimes($user, VerifyEmail::class, 1);
+    }
+
+    public function test_notice_page_shows_the_remaining_cooldown_after_registration(): void
+    {
+        Notification::fake();
+        $this->seed(RoleSeeder::class);
+
+        $this->post(route('register.store'), [
+            'username' => 'newuser',
+            'email' => 'newuser@example.com',
+            'password' => 'secret-123',
+            'password_confirmation' => 'secret-123',
+        ]);
+
+        $this->get(route('verification.notice'))
+            ->assertOk()
+            ->assertSee('data-cooldown="', false)
+            ->assertDontSee('data-cooldown="0"', false);
     }
 }
