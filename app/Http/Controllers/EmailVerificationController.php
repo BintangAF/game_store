@@ -9,7 +9,6 @@ use Illuminate\Support\Facades\RateLimiter;
 
 class EmailVerificationController extends Controller
 {
-    /** Jeda minimal (detik) sebelum email verifikasi boleh dikirim ulang. */
     public const COOLDOWN = 60;
 
     public static function cooldownKey(MustVerifyEmail $user): string
@@ -17,7 +16,6 @@ class EmailVerificationController extends Controller
         return 'verification-email:'.$user->getKey();
     }
 
-    /** Sisa detik sebelum tombol kirim ulang aktif (0 = boleh sekarang). */
     public static function secondsLeft(MustVerifyEmail $user): int
     {
         $key = self::cooldownKey($user);
@@ -25,7 +23,6 @@ class EmailVerificationController extends Controller
         return RateLimiter::tooManyAttempts($key, 1) ? RateLimiter::availableIn($key) : 0;
     }
 
-    /** Dipanggil setelah email verifikasi terkirim, memulai hitung mundur. */
     public static function startCooldown(MustVerifyEmail $user): void
     {
         RateLimiter::hit(self::cooldownKey($user), self::COOLDOWN);

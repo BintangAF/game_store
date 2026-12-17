@@ -6,10 +6,6 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Kolom video dipakai galeri dan carousel (Game::$fillable, view gallery/featured-carousel) tetapi
-     * belum dibuat oleh migration mana pun. Aman dijalankan di database yang kolomnya sudah ada.
-     */
     public function up(): void
     {
         Schema::table('games', function (Blueprint $table) {

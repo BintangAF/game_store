@@ -14,7 +14,6 @@ class SearchController extends Controller
     {
         $q = trim((string) $request->query('q', ''));
 
-        // Boleh banyak: ?category[]=action&category[]=strategy&tag[]=roguelike.
         $categorySlugs = array_values(array_filter(Arr::wrap($request->query('category'))));
         $tagSlugs = array_values(array_filter(Arr::wrap($request->query('tag'))));
         $categoryNot = array_values(array_filter(Arr::wrap($request->query('category_not'))));
@@ -23,7 +22,7 @@ class SearchController extends Controller
         $tagSlugs = $this->resolveFilterSlugs($tagSlugs, Tag::class, 'tag_id');
         $categoryNot = $this->resolveFilterSlugs($categoryNot, Category::class, 'category_id');
         $tagNot = $this->resolveFilterSlugs($tagNot, Tag::class, 'tag_id');
-        $matchAll = $request->query('match') === 'all'; // all = harus cocok semua yang dipilih, any = salah satu
+        $matchAll = $request->query('match') === 'all';
         $minRating = (float) $request->query('min_rating', 0);
 
         $games = HomeController::storeGames()
@@ -38,7 +37,6 @@ class SearchController extends Controller
             ->when($minRating > 0, fn ($query) => $query->whereRaw(
                 '(select avg(star) from reviews where reviews.game_id = games.game_id) >= ?', [$minRating]));
 
-        // Kategori + tag: mode "salah satu" (whereIn) atau "semua" (satu whereHas per pilihan)
         foreach ([['categories', 'categories.slug', $categorySlugs], ['tags', 'tags.slug', $tagSlugs]] as [$relation, $column, $slugs]) {
             if (! $slugs) {
                 continue;
@@ -52,7 +50,6 @@ class SearchController extends Controller
             }
         }
 
-        // Dikecualikan: game yang punya kategori/tag ini disembunyikan
         if ($categoryNot) {
             $games->whereDoesntHave('categories', fn ($c) => $c->whereIn('categories.slug', $categoryNot));
         }
@@ -64,12 +61,9 @@ class SearchController extends Controller
             'newest' => $games->latest('release_date'),
             'cheapest' => $games->orderBy('game_price'),
             'expensive' => $games->orderByDesc('game_price'),
-            // Rating tertinggi (yang belum diulas di paling bawah)
             'rating' => $games->orderByDesc('reviews_avg_star')->orderByDesc('reviews_count'),
-            // Terpopuler = paling banyak dibeli (order berstatus paid)
             'popular', 'bestseller' => $games->withCount(['orderItems as sold_count' => fn ($q) => $q->whereHas('order', fn ($o) => $o->where('status', 'paid'))])
                 ->orderByDesc('sold_count')->orderByDesc('reviews_count'),
-            // relevant: judul yang cocok di atas
             default => $q !== ''
                 ? $games->orderByRaw('CASE WHEN game_title LIKE ? THEN 0 ELSE 1 END', ["%{$q}%"])->orderBy('game_title')
                 : $games->orderBy('game_title'),

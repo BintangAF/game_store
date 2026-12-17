@@ -1,9 +1,4 @@
-{{--
-  <x-ui.chip>Teks</x-ui.chip>                                  -> chip biasa
-  <x-ui.chip kind="category" :slug="$category->slug">..        -> klik = cari game dengan kategori itu
-  <x-ui.chip kind="tag" :slug="$tag->slug">..                  -> klik = cari game dengan tag itu
-  tone="os" khusus chip sistem operasi. Kategori dan tag sama-sama tampil abu-abu.
---}}
+{{-- <x-ui.chip kind="category|tag" :slug="..."> klik = cari game, tone="os" untuk chip OS --}}
 @props(['href' => null, 'tone' => 'tag', 'kind' => null, 'slug' => null])
 @php
     $href = $href ?? ($kind && $slug ? route('search', [$kind => $slug]) : null);

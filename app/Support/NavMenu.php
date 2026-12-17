@@ -7,16 +7,6 @@ use App\Models\Game;
 use App\Models\Tag;
 use Illuminate\Support\Facades\Cache;
 
-/**
- * Isi panel dropdown lebar di header (Telusuri, Rekomendasi, Kategori).
- * Dibaca view lewat $navMenu:
- *   'newest'     => 4 game rilis terbaru       (objek: game_id, game_title, game_price, cover_image_path)
- *   'popular'    => 4 game terlaris/terpopuler (bentuk sama)
- *   'categories' => 6 kategori teratas         (objek: category_id, slug, category_name, cover_image_path)
- *   'tags'       => 12 tag teratas             (objek: tag_id, slug, tag_name)
- *
- * Hanya kolom yang perlu yang disimpan di cache, dihitung ulang tiap 10 menit (bukan di setiap halaman).
- */
 class NavMenu
 {
     private const CACHE_KEY = 'nav_menu_v2';
@@ -50,7 +40,6 @@ class NavMenu
             ->map(fn (Game $g) => $g->only(self::GAME_FIELDS))->all();
     }
 
-    /** Paling banyak dibeli (pesanan paid), lalu paling banyak diulas. */
     private static function popular(): array
     {
         return Game::active()
@@ -61,7 +50,6 @@ class NavMenu
             ->map(fn (Game $g) => $g->only(self::GAME_FIELDS))->all();
     }
 
-    /** Kategori dengan game aktif terbanyak. Gambar kartu = cover game terbaru di kategori itu. */
     private static function categories(): array
     {
         return Category::query()

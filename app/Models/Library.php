@@ -13,7 +13,6 @@ class Library extends Model
 {
     use HasFactory;
 
-    // relasi Many to One
     public function user()
     {
         return $this->belongsTo(User::class, 'user_id');

@@ -17,19 +17,12 @@ use App\Http\Controllers\SearchController;
 use App\Http\Controllers\WishlistController;
 use Illuminate\Support\Facades\Route;
 
-/*
- | Route asli (terhubung ke database). Nama route sama dengan docs/04-DATA-CONTRACT.md
- | sehingga view tidak perlu diubah. routes/preview.php (data contoh) tidak dipakai lagi.
- */
-
-// ---------- Publik ----------
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/search', [SearchController::class, 'index'])->name('search');
 Route::get('/game/{game:slug}', [GameController::class, 'show'])->name('games.show');
 Route::get('/about', [PageController::class, 'about'])->name('about');
 
 
-// ---------- Tamu (belum login) ----------
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
     Route::post('/login', [AuthController::class, 'login'])
@@ -44,12 +37,9 @@ Route::middleware('guest')->group(function () {
     Route::post('/forgot-password', [PasswordResetController::class, 'sendLink'])->middleware('throttle:5,1')->name('password.email');
 });
 
-// Tautan reset dari email boleh dibuka siapa saja, termasuk user yang sedang login
-// (mis. yang meminta tautan dari halaman Account details).
 Route::get('/reset-password/{token}', [PasswordResetController::class, 'showReset'])->name('password.reset');
 Route::post('/reset-password', [PasswordResetController::class, 'reset'])->name('password.update');
 
-// ---------- Harus login ----------
 Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
@@ -80,7 +70,6 @@ Route::middleware('auth')->group(function () {
     Route::get('/profile/edit', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');
 
-    // Detail akun / keamanan
     Route::get('/account', [AccountController::class, 'show'])->name('account');
     Route::put('/account/password', [AccountController::class, 'updatePassword'])->name('account.password');
     Route::post('/account/password/reset-link', [AccountController::class, 'sendResetLink'])
@@ -88,10 +77,8 @@ Route::middleware('auth')->group(function () {
         ->name('account.password.reset-link');
 
 
-    // Klaim game gratis: langsung masuk library/koleksi tanpa pembayaran
     Route::post('/claim', [LibraryController::class, 'claim'])->middleware('verified')->name('games.claim');
 
-    // Checkout + pembayaran Midtrans (cukup login, tidak perlu verifikasi email)
     Route::get('/checkout/payment', [CheckoutController::class, 'payment'])->name('checkout.payment');
     Route::get('/checkout/review', [CheckoutController::class, 'review'])->name('checkout.review');
     Route::post('/checkout', [CheckoutController::class, 'store'])->name('checkout.store');
@@ -100,10 +87,8 @@ Route::middleware('auth')->group(function () {
     Route::post('/checkout/cancel', [CheckoutController::class, 'cancel'])->name('checkout.cancel');
 
     Route::get('/game/{game:slug}/download', [GameController::class, 'download'])
-        ->middleware('throttle:10,1') // max 10 download per menit
+        ->middleware('throttle:10,1')
         ->name('download');
 });
 
-// Notifikasi (webhook) dari server Midtrans: publik, tanpa login. Diamankan dengan signature_key.
-// Daftarkan URL-nya di dashboard Midtrans: Settings > Configuration > Payment Notification URL.
 Route::post('/midtrans/notification', MidtransWebhookController::class)->name('midtrans.notification');

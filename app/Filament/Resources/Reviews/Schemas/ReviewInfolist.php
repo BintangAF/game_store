@@ -30,10 +30,8 @@ class ReviewInfolist
                     ->placeholder('-')
                     ->columnSpanFull()
                     ->formatStateUsing(function (string $state) {
-                        // Ganti em-dash atau hyphen yang dikelilingi spasi menjadi <br>
                         $formatted = str_replace(['—', ' - ', ' – '], '<br>', $state);
 
-                        // Jika ada baris baru asli (\n) dari database, ubah juga menjadi <br>
                         return nl2br($formatted);
                     })
                     ->html(),

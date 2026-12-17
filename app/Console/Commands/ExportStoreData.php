@@ -7,14 +7,6 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Schema;
 
-/**
- * Menyimpan data toko dari database yang sedang dipakai (MySQL/phpMyAdmin) ke file JSON di
- * database/seeders/data/. File itu dibaca StoreDataSeeder, sehingga siapa pun yang menjalankan
- * `php artisan migrate:fresh --seed` (SQLite maupun MySQL) mendapat data yang sama.
- *
- *   php artisan store:export           katalog saja            -> store.json
- *   php artisan store:export --demo    katalog + data contoh   -> store.json + demo.json
- */
 class ExportStoreData extends Command
 {
     protected $signature = 'store:export
@@ -23,7 +15,6 @@ class ExportStoreData extends Command
 
     protected $description = 'Ekspor data toko ke database/seeders/data/*.json';
 
-    /** Urutan penting: tabel induk dulu, baru tabel relasi. */
     public const TABLES = [
         'roles', 'categories', 'tags', 'operating_systems', 'games',
         'game_category', 'game_tag', 'game_os', 'game_images',
@@ -44,10 +35,6 @@ class ExportStoreData extends Command
         return self::SUCCESS;
     }
 
-    /**
-     * Data contoh hanya mengambil user dengan email berdomain demo (bawaan mail.com), lalu pesanan,
-     * ulasan, dll. milik user itu saja. Akun asli (gmail, dll.) tidak ikut terbawa ke repo.
-     */
     private function demoData(): array
     {
         $domain = ltrim((string) $this->option('demo-domain'), '@');
@@ -64,7 +51,6 @@ class ExportStoreData extends Command
             'carts' => $this->rows(DB::table('carts')->whereIn('user_id', $users()), 'carts'),
         ];
 
-        // Tabel libraries baru ada di versi terbaru; dilewati bila database ini belum memilikinya.
         if (Schema::hasTable('libraries')) {
             $data['libraries'] = $this->rows(DB::table('libraries')->whereIn('user_id', $users()), 'libraries');
         }
@@ -72,7 +58,6 @@ class ExportStoreData extends Command
         return $data;
     }
 
-    /** Diurutkan menurut kolom pertama (kunci utama) supaya hasil export stabil dan rapi di git diff. */
     private function rows($query, string $table): array
     {
         $rows = $query->orderBy(Schema::getColumnListing($table)[0])->get()->map(fn ($row) => (array) $row)->all();

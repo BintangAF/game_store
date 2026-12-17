@@ -37,9 +37,7 @@ class LibrariesTable
                 'user.username',
                 'game.game_title',
             ])
-            ->filters([
-                //
-            ])
+            ->filters([])
             ->recordActions([
                 EditAction::make(),
                 DeleteAction::make(),

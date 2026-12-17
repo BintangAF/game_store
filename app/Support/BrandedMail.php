@@ -8,16 +8,8 @@ use Symfony\Component\Mime\Email;
 use Symfony\Component\Mime\Part\DataPart;
 use Symfony\Component\Mime\Part\File;
 
-/**
- * Email bawaan Laravel (reset password & verifikasi email) dengan logo toko.
- *
- * Logo ditempel ke dalam email sebagai gambar inline (cid:logo), jadi tetap tampil di Gmail
- * walaupun situs masih berjalan di localhost. Header-nya ada di
- * resources/views/vendor/mail/html/header.blade.php.
- */
 class BrandedMail
 {
-    /** Nama toko di email: MAIL_FROM_NAME, atau APP_NAME bila kosong. */
     public static function brand(): string
     {
         return (string) (config('mail.from.name') ?: config('app.name'));
@@ -32,7 +24,6 @@ class BrandedMail
             ->greeting($name !== '' ? "Hello, {$name}!" : 'Hello!')
             ->salutation(new HtmlString('Regards,<br>'.e($brand)))
             ->withSymfonyMessage(function (Email $email) {
-                // Content-ID dibuat eksplisit supaya cocok persis dengan <img src="cid:logo@virrate"> di header email
                 $logo = (new DataPart(new File(public_path('images/brand/logo-header.png')), 'logo.png', 'image/png'))
                     ->setContentId('logo@virrate')
                     ->asInline();

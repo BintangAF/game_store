@@ -1,4 +1,3 @@
-// Kirim email (verifikasi / reset password) tanpa memuat ulang halaman, lalu kunci tombol selama jeda (default 60 detik).
 export default function resendCooldown(form) {
     const button = form.querySelector('[data-resend-button]');
     const message = form.querySelector('[data-resend-message]');

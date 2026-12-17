@@ -64,7 +64,6 @@ class CartController extends Controller
         return back()->with('status', 'Cart cleared.');
     }
 
-    /** Harga satu game dalam rupiah bulat (sudah termasuk diskon bila ada). Dipakai keranjang, order, dan Midtrans. */
     public static function unitPrice(Game $game): int
     {
         $price = (float) $game->game_price;
@@ -73,7 +72,6 @@ class CartController extends Controller
         return (int) round($discount ? $price * (100 - $discount) / 100 : $price);
     }
 
-    /** Total rupiah (jumlah harga bulat tiap game, sama persis dengan gross_amount di Midtrans). */
     public static function total($items): float
     {
         return (float) $items->sum(fn ($item) => static::unitPrice($item->game));

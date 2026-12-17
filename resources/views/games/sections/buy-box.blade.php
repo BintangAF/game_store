@@ -53,12 +53,6 @@
                         <x-ui.button type="button" disabled title="Game file not available yet" variant="buy" class="w-full sm:w-auto">{!! $downloadIcon !!} Download</x-ui.button>
                     @endif
                 </form>                
-
-                {{-- @if ($downloadUrl)
-                    <x-ui.button :href="$downloadUrl" download variant="buy" class="w-full sm:w-auto">{!! $downloadIcon !!} Download</x-ui.button>
-                @else
-                    <x-ui.button type="button" disabled title="Game file not available yet" variant="buy" class="w-full sm:w-auto">{!! $downloadIcon !!} Download</x-ui.button>
-                @endif --}}
             @else
                 @if ($game->is_active)                    
                     @if ($isFree)

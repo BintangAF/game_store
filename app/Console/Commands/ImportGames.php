@@ -11,12 +11,6 @@ use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
-/**
- * Mengisi tabel games (+ kategori, tag, OS, gambar) dari CSV.
- * Format kolom: docs/template-data-game.csv
- *
- *   php artisan games:import docs/data-game.csv --images=docs/gambar
- */
 class ImportGames extends Command
 {
     protected $signature = 'games:import {file : Path file CSV} {--images= : Folder berisi file gambar (cover & galeri)}';
@@ -35,12 +29,12 @@ class ImportGames extends Command
         $imageDir = $this->option('images') ? rtrim($this->option('images'), '/\\') : null;
         $handle = fopen($path, 'r');
         $header = fgetcsv($handle);
-        $header[0] = ltrim($header[0], "\xEF\xBB\xBF"); // buang BOM bila CSV dari Excel
+        $header[0] = ltrim($header[0], "\xEF\xBB\xBF");
         $count = 0;
 
         while (($row = fgetcsv($handle)) !== false) {
             if (count(array_filter($row, fn ($v) => $v !== null && $v !== '')) === 0) {
-                continue; // baris kosong
+                continue;
             }
             $data = array_combine($header, array_pad($row, count($header), null));
 
@@ -94,7 +88,6 @@ class ImportGames extends Command
         return array_values(array_filter(array_map('trim', explode(';', (string) $value))));
     }
 
-    /** Cari id berdasarkan nama (tanpa peduli huruf besar/kecil); buat baru bila $create. */
     private function resolve(string $model, string $nameCol, string $keyCol, ?string $names, bool $create): array
     {
         $ids = [];
@@ -128,7 +121,6 @@ class ImportGames extends Command
             return null;
         }
 
-        // Disimpan di disk "public" (storage/app/public). Perlu: php artisan storage:link
         return Storage::disk('public')->putFileAs($folder, new \Illuminate\Http\File($source), $file);
     }
 }

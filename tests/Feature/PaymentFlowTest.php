@@ -12,10 +12,6 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Tests\TestCase;
 
-/**
- * Menguji logika sukses/gagal pembayaran TANPA menghubungi Midtrans (webhook memakai signature palsu
- * yang dihitung dengan server key uji). Jalankan: php artisan test --filter=PaymentFlowTest
- */
 class PaymentFlowTest extends TestCase
 {
     use RefreshDatabase;
@@ -34,7 +30,6 @@ class PaymentFlowTest extends TestCase
         return Game::factory()->create(['game_price' => $price, 'is_active' => true]);
     }
 
-    /** Order pending berisi game-game ini, plus game yang sama di keranjang. */
     private function pendingOrder(User $user, Game ...$games): Order
     {
         $total = array_sum(array_map(fn (Game $g) => (int) $g->game_price, $games));
@@ -51,7 +46,6 @@ class PaymentFlowTest extends TestCase
             DB::table('carts')->insert(['user_id' => $user->user_id, 'game_id' => $game->game_id, 'created_at' => now(), 'updated_at' => now()]);
         }
 
-        // ref mengikuti pola produksi supaya webhook menemukan order ini
         $order->forceFill(['payment_ref' => 'GS-'.$order->order_id.'-1700000000'])->save();
 
         return $order->refresh();

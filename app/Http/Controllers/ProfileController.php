@@ -13,7 +13,6 @@ class ProfileController extends Controller
     {
         $user = auth()->user();
 
-        // Order pending yang tak pernah dibayar ditandai gagal sebelum riwayat ditampilkan
         \App\Services\OrderFulfillment::expireStale($user->user_id);
 
         return view('profile.show', [
@@ -32,7 +31,6 @@ class ProfileController extends Controller
         return view('profile.edit', ['user' => auth()->user()]);
     }
 
-    /** Ubah username dan foto profil. (Email & sandi ada di AccountController.) */
     public function update(Request $request)
     {
         $user = auth()->user();
@@ -42,7 +40,6 @@ class ProfileController extends Controller
             'avatar' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
         ]);
 
-        // Foto baru: simpan di storage/app/public/avatars, hapus foto lama
         if ($request->hasFile('avatar')) {
             if ($user->avatar_path) {
                 Storage::disk('public')->delete($user->avatar_path);

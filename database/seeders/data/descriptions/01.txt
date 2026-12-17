@@ -1,0 +1,360 @@
+=== the-witcher-3-wild-hunt
+Geralt dari Rivia, pemburu monster bayaran, menyusuri dunia yang dilanda perang untuk mencari Ciri, anak angkatnya yang diburu pasukan gaib Wild Hunt.
+
+Jelajahi rawa Velen, kota Novigrad yang padat, dan kepulauan Skellige. Setiap kontrak monster menuntut persiapan: pelajari mangsamu, racik ramuan, oleskan minyak pedang, lalu bertarung dengan pedang dan sihir Sign. Banyak pilihan tidak punya jawaban yang jelas benar, dan akibatnya bisa baru terasa jauh kemudian.
+
+Fitur utama:
+• Dunia terbuka luas dengan misi sampingan yang punya cerita sendiri
+• Beberapa akhir cerita berdasarkan keputusanmu
+• Permainan kartu Gwent yang bisa dimainkan di banyak tempat
+=== elden-ring
+Cincin Elden telah hancur dan Lands Between jatuh dalam kekacauan. Sebagai Tarnished yang terusir, kamu kembali untuk mengumpulkan pecahannya dan menjadi Elden Lord.
+
+Dunia terbukanya bisa dijelajahi berjalan kaki atau menunggang Torrent, kuda spektralmu. Pertarungannya menuntut kesabaran dan pembacaan pola musuh. Jika satu bos terlalu berat, kamu bebas pergi menjelajah, memperkuat karakter, lalu kembali. Mitologi dasarnya disusun bersama George R. R. Martin.
+
+Fitur utama:
+• Pembuatan karakter dengan beragam kelas awal, senjata, dan sihir
+• Spirit Ashes untuk memanggil sekutu dalam pertarungan
+• Legacy dungeon yang padat rahasia dan multiplayer online
+=== stardew-valley
+Lelah dengan pekerjaan kantor, kamu pindah ke ladang tua warisan kakekmu di Pelican Town dan memulai hidup baru dari nol.
+
+Bersihkan lahan, tanam sesuai musim, pelihara ternak, memancing, meramu barang, dan turun ke tambang yang berisi monster. Di sela pekerjaan, kenali penduduk desa, hadiri festival, dan bantu memulihkan Community Center atau pilih jalan bersama perusahaan Joja.
+
+Fitur utama:
+• Kebun, rumah, dan penampilan yang bisa diatur sesukamu
+• Belasan calon pasangan untuk dinikahi
+• Co-op untuk mengelola ladang bersama teman
+=== hades
+Zagreus, pangeran dunia bawah, bertekad kabur dari rumah ayahnya, Hades, demi mencapai permukaan. Para dewa Olympus ikut membantunya dengan berkah.
+
+Setiap percobaan kabur membawa susunan ruangan dan hadiah yang berbeda. Kombinasikan senjata, berkah dewa, dan peningkatan permanen untuk membentuk gaya bertarung yang cepat. Saat kalah, kamu pulang ke istana dan cerita justru bergerak maju lewat percakapan dengan para penghuninya.
+
+Fitur utama:
+• Aksi roguelike dengan enam senjata yang masing-masing punya beberapa wujud
+• Narasi dan dialog bersuara yang terus berkembang
+• God Mode bagi pemain yang lebih ingin menikmati cerita
+=== hollow-knight
+Di bawah kota Dirtmouth terbentang Hallownest, kerajaan serangga yang runtuh akibat wabah misterius. Seorang ksatria kecil tanpa nama turun untuk mencari tahu apa yang terjadi.
+
+Gua, hutan, dan kota bawah tanahnya saling terhubung dan terbuka sedikit demi sedikit seiring kamu memperoleh kemampuan baru. Pertarungan pedangnya presisi, petanya harus kamu lengkapi sendiri, dan ceritanya tersembunyi dalam percakapan singkat serta reruntuhan.
+
+Fitur utama:
+• Metroidvania bergaya gambar tangan
+• Puluhan bos dengan pola serangan khas
+• Sistem Charm untuk mengatur kemampuan karakter
+=== celeste
+Madeline bertekad mendaki Gunung Celeste. Di sepanjang jalan ia harus menghadapi bukan hanya medan berbahaya, tetapi juga kecemasan dan sisi dirinya sendiri.
+
+Kontrolnya sederhana: lompat, memanjat, dan dash di udara. Dari tiga gerakan itu lahir ratusan layar tantangan yang terus memperkenalkan mekanik baru. Kegagalan langsung diulang dari layar yang sama sehingga kamu cepat belajar.
+
+Fitur utama:
+• Platformer presisi dengan cerita yang hangat dan personal
+• Stroberi tersembunyi dan level B-Side yang lebih sulit
+• Assist Mode untuk menyesuaikan tingkat kesulitan
+=== terraria
+Gali, bangun, dan bertarung di dunia 2D yang dibuat acak. Dari gubuk kayu pertamamu, petualangan bisa berujung pada melawan makhluk raksasa dari langit.
+
+Tambang bijih, buat perlengkapan, dan jelajahi hutan, gurun, lautan, hingga dunia bawah. Setiap bos yang dikalahkan membuka bahan, musuh, dan tantangan baru. Bangun rumah yang layak agar para NPC mau pindah dan berjualan.
+
+Fitur utama:
+• Ribuan item, senjata, dan resep crafting
+• Banyak bos dan peristiwa acak
+• Multiplayer untuk membangun dan bertarung bersama
+=== portal-2
+Chell terbangun di fasilitas Aperture Science yang sudah lapuk, dan GLaDOS siap mengujinya lagi. Kali ini ia ditemani Wheatley, inti kepribadian yang terlalu banyak bicara.
+
+Gunakan portal gun untuk membuka dua lubang yang saling terhubung, lalu manfaatkan momentum, jembatan cahaya, sinar laser, dan cairan gel untuk menembus ruang uji. Teka-tekinya bertambah rumit secara bertahap, diiringi dialog yang lucu.
+
+Fitur utama:
+• Kampanye tunggal dengan cerita yang kuat
+• Kampanye co-op terpisah untuk dua pemain
+• Level buatan komunitas
+=== half-life-2
+Bertahun-tahun setelah insiden Black Mesa, Gordon Freeman muncul di City 17, kota di bawah penindasan kekaisaran alien Combine. Ia segera menjadi harapan kelompok perlawanan.
+
+Perjalananmu membawa dari lorong kota ke kanal, pesisir, dan Ravenholm yang mencekam. Gravity Gun memungkinkanmu menarik dan melontarkan benda di sekitar sebagai senjata atau alat pemecah rintangan.
+
+Fitur utama:
+• FPS dengan fisika yang menjadi bagian dari permainan
+• Ragam situasi: baku tembak, kendaraan, dan teka-teki
+• Cerita yang disampaikan tanpa memutus kendali pemain
+=== counter-strike-2
+Dua tim, Terrorist dan Counter-Terrorist, saling berhadapan dalam ronde singkat. Satu tim memasang bom, tim lain mencegah atau menjinakkannya.
+
+Kemenangan bergantung pada bidikan, komunikasi, dan pengelolaan uang untuk membeli senjata serta granat di awal ronde. Versi ini memakai mesin Source 2 dengan peta yang diperbarui dan asap granat yang bereaksi terhadap lingkungan serta tembakan.
+
+Fitur utama:
+• FPS taktis kompetitif 5 lawan 5
+• Mode berperingkat dan peta klasik
+• Gratis dimainkan, dengan skin sebagai kosmetik
+=== dota-2
+Dua tim berisi lima pemain berebut menghancurkan Ancient, bangunan inti di markas lawan.
+
+Pilih satu dari lebih dari seratus hero, masing-masing dengan kemampuan dan peran berbeda. Kumpulkan emas dan pengalaman di lane, beli item, kuasai penglihatan peta, lalu tentukan kapan harus bertempur bersama. Kedalaman strateginya membuat setiap pertandingan berbeda.
+
+Fitur utama:
+• Semua hero tersedia gratis
+• Pertandingan berperingkat dan turnamen kelas dunia
+• Tutorial, bot, dan mode buatan komunitas
+=== left-4-dead-2
+Wabah telah mengubah wilayah selatan Amerika menjadi sarang zombi. Empat penyintas harus saling menjaga untuk mencapai titik evakuasi.
+
+Tembak gerombolan yang datang, rawat teman yang terluka, dan waspadai Special Infected yang mengincar pemain yang terpisah. AI Director mengatur kemunculan musuh dan perlengkapan sehingga tiap permainan terasa berbeda.
+
+Fitur utama:
+• Co-op 4 pemain dalam beberapa kampanye
+• Senjata api dan senjata jarak dekat
+• Mode Versus untuk bermain sebagai Special Infected
+=== resident-evil-4
+Leon S. Kennedy dikirim ke desa terpencil di Spanyol untuk menyelamatkan putri presiden Amerika yang diculik. Penduduk desanya ternyata sudah bukan manusia biasa.
+
+Versi remake ini membangun ulang cerita aslinya dengan suasana yang lebih mencekam. Kelola isi koper, tingkatkan senjata lewat pedagang misterius, dan gunakan pisau untuk menangkis serangan saat peluru menipis.
+
+Fitur utama:
+• Aksi horor orang ketiga dengan kamera di balik bahu
+• Grafis dan kontrol yang dibuat ulang
+• Teka-teki, harta tersembunyi, dan bos yang menegangkan
+=== resident-evil-2
+Raccoon City dikuasai wabah zombi. Leon S. Kennedy, polisi baru, dan Claire Redfield, mahasiswi yang mencari kakaknya, terjebak di kantor polisi kota.
+
+Cari kunci, pecahkan teka-teki, dan hemat amunisi sambil menyusuri lorong gelap. Di belakangmu ada Mr. X, sosok besar yang terus mengejar dan memaksamu berpikir cepat.
+
+Fitur utama:
+• Remake dengan kamera di balik bahu
+• Dua kampanye dengan sudut pandang berbeda
+• Survival horror dengan sumber daya terbatas
+=== red-dead-redemption-2
+Amerika tahun 1899, masa koboi mulai berakhir. Arthur Morgan dan geng Van der Linde menjadi buronan setelah perampokan yang gagal, dan kesetiaan di antara mereka mulai diuji.
+
+Berkuda melintasi gunung, padang, rawa, dan kota industri. Berburu, merawat kuda, menolong orang asing, atau merampok, semuanya memengaruhi bagaimana dunia memandang Arthur.
+
+Fitur utama:
+• Dunia terbuka yang sangat detail dan hidup
+• Cerita panjang dengan karakter yang mendalam
+• Sistem kehormatan dan mode online
+=== grand-theft-auto-v
+Tiga penjahat dengan latar berbeda, Michael, Franklin, dan Trevor, terlibat dalam rangkaian perampokan berisiko besar di Los Santos.
+
+Ganti karakter kapan saja untuk melihat hidup mereka masing-masing, rencanakan heist, atau sekadar berkeliling kota dan pegunungan dengan mobil, pesawat, dan kapal. Ceritanya penuh satire tentang budaya Amerika modern.
+
+Fitur utama:
+• Kampanye dengan tiga protagonis
+• Dunia terbuka penuh aktivitas sampingan
+• GTA Online untuk misi dan usaha bersama pemain lain
+=== cyberpunk-2077
+Night City dikuasai korporasi, geng, dan teknologi implan. Kamu adalah V, tentara bayaran yang setelah sebuah pencurian gagal membawa chip berisi kesadaran Johnny Silverhand di kepalanya.
+
+Bentuk V sebagai penembak, peretas, atau petarung jarak dekat lewat cyberware dan pohon keahlian. Pilihan dalam percakapan dan misi menentukan hubungan serta akhir ceritanya.
+
+Fitur utama:
+• RPG aksi sudut pandang orang pertama
+• Kota futuristik padat dengan banyak misi sampingan
+• Beberapa latar asal dan akhir cerita
+=== dark-souls-iii
+Api yang menopang dunia mulai padam. Sebagai Ashen One, kamu harus membawa para Lord of Cinder kembali ke singgasananya di kerajaan Lothric yang sekarat.
+
+Pertarungannya cepat namun menghukum kecerobohan: atur stamina, pelajari pola musuh, dan pilih waktu menghindar. Jiwa yang jatuh saat mati bisa diambil kembali jika kamu berhasil sampai ke sana.
+
+Fitur utama:
+• RPG aksi dengan banyak pilihan senjata dan sihir
+• Weapon Art untuk serangan khusus
+• Co-op dan PvP online
+=== sekiro-shadows-die-twice
+Jepang zaman Sengoku. Seorang shinobi yang kehilangan lengan bangkit untuk menyelamatkan tuan mudanya yang diculik klan Ashina.
+
+Inti pertarungannya adalah menangkis pada saat yang tepat untuk meruntuhkan posture musuh, lalu menghabisinya dengan satu serangan. Lengan prostetik memberi berbagai alat, dan kait grapple membuka jalur vertikal untuk mengendap.
+
+Fitur utama:
+• Duel pedang yang menuntut ketepatan
+• Kemampuan bangkit kembali setelah tumbang
+• Stealth dan bos yang menantang
+=== disco-elysium
+Kamu bangun tanpa ingatan di kamar penginapan yang berantakan. Kamu seorang detektif, dan ada mayat tergantung di halaman belakang.
+
+Selidiki distrik Martinaise, bicarai warganya, dan dengarkan 24 keahlian yang berbicara sebagai suara di kepalamu. Tidak ada pertarungan biasa: percakapan, lemparan dadu, dan gagasan yang kamu renungkan menentukan siapa dirimu.
+
+Fitur utama:
+• RPG naratif dengan tulisan yang kaya
+• Kegagalan pun membuka cerita baru
+• Edisi Final Cut dengan pengisi suara penuh
+=== persona-5-royal
+Seorang siswa pindahan di Tokyo, yang sedang menjalani masa percobaan, membangkitkan kekuatan Persona dan membentuk Phantom Thieves bersama teman-temannya.
+
+Siang hari diisi sekolah, kerja paruh waktu, dan mempererat hubungan. Di dunia lain, kalian menyusup ke Palace untuk mencuri hasrat menyimpang orang dewasa yang menyalahgunakan kekuasaan, lewat pertarungan berbasis giliran yang penuh gaya.
+
+Fitur utama:
+• Gabungan RPG dan simulasi kehidupan sekolah
+• Ratusan Persona untuk dikumpulkan dan digabungkan
+• Edisi Royal dengan karakter dan semester tambahan
+=== undertale
+Seorang anak jatuh ke Underground, dunia tempat para monster dikurung. Untuk pulang, kamu harus melewati mereka.
+
+Setiap pertemuan bisa diselesaikan dengan bertarung atau dengan berbicara dan berbelas kasih. Saat diserang, kamu menghindari peluru dalam permainan mini. Game ini mengingat keputusanmu, bahkan setelah permainan diulang.
+
+Fitur utama:
+• Tidak seorang pun harus mati
+• Karakter unik dengan humor dan kejutan
+• Beberapa rute cerita serta musik yang ikonik
+=== cuphead
+Cuphead dan Mugman kalah berjudi dengan Iblis. Untuk menyelamatkan jiwa, mereka harus menagih kontrak para debitur lain.
+
+Permainannya berpusat pada pertarungan bos yang berubah bentuk dari fase ke fase, diselingi level run and gun. Tampilannya meniru kartun 1930-an dengan animasi gambar tangan dan musik jazz.
+
+Fitur utama:
+• Puluhan bos yang menantang
+• Senjata dan jimat yang bisa dipilih
+• Co-op lokal dua pemain
+=== dead-cells
+Kamu adalah gumpalan sel yang menghidupkan mayat tanpa kepala, terjebak di pulau yang terus berubah susunannya.
+
+Tebas, tembak, dan berguling melewati level yang dibuat acak. Cells yang kamu kumpulkan dipakai membuka senjata dan peningkatan permanen, sedangkan kematian mengembalikanmu ke awal dengan bekal pengetahuan baru.
+
+Fitur utama:
+• Gabungan roguelite dan metroidvania
+• Pertarungan 2D yang cepat dan luwes
+• Banyak senjata, mutasi, dan rute
+=== vampire-survivors
+Bertahan hidup selama mungkin di tengah ribuan monster yang datang tanpa henti.
+
+Kamu hanya mengatur arah gerak karena senjata menyerang sendiri. Kumpulkan permata untuk naik level, pilih senjata dan item pasif, lalu evolusikan kombinasinya hingga layar dipenuhi serangan. Emas dari tiap ronde dipakai untuk peningkatan permanen.
+
+Fitur utama:
+• Ronde singkat yang mudah diulang
+• Banyak karakter, senjata, dan rahasia
+• Kontrol sangat sederhana
+=== slay-the-spire
+Daki menara yang penuh bahaya dengan setumpuk kartu yang kamu bangun sambil jalan.
+
+Setiap pertarungan berbasis giliran dan niat musuh terlihat, sehingga kamu bisa menimbang menyerang atau bertahan. Pilih rute, kumpulkan relic, dan buang kartu lemah agar deck semakin solid. Kalah berarti mulai lagi dengan peluang yang berbeda.
+
+Fitur utama:
+• Gabungan deckbuilding dan roguelike
+• Empat karakter dengan kartu tersendiri
+• Tingkat Ascension untuk tantangan lanjutan
+=== sid-meiers-civilization-vi
+Pimpin sebuah peradaban dari permukiman pertama hingga era antariksa.
+
+Perluas kota dengan distrik di petak peta, teliti teknologi dan budaya, jalin diplomasi, atau berperang. Setiap pemimpin memiliki keunggulan yang mendorong strategi berbeda. Satu giliran lagi sering berubah menjadi berjam-jam.
+
+Fitur utama:
+• Strategi 4X berbasis giliran
+• Kemenangan lewat sains, budaya, agama, dominasi, atau diplomasi
+• Bermain melawan AI atau pemain lain
+=== age-of-empires-ii-definitive-edition
+Bangun kerajaan abad pertengahan, dari pusat kota sederhana hingga pasukan lengkap dengan kastel dan senjata pengepungan.
+
+Kumpulkan makanan, kayu, emas, dan batu, naik zaman, lalu pilih komposisi pasukan untuk mengalahkan lawan. Edisi Definitive menghadirkan grafis yang dibuat ulang dan penyempurnaan kenyamanan bermain.
+
+Fitur utama:
+• Strategi real-time klasik
+• Puluhan peradaban dengan unit unik
+• Kampanye sejarah dan multiplayer berperingkat
+=== xcom-2
+Alien telah menguasai Bumi. Kamu memimpin sisa XCOM sebagai gerilyawan dari markas bergerak bernama Avenger.
+
+Di medan tempur berbasis giliran, manfaatkan perlindungan, penyergapan, dan kemampuan tiap kelas prajurit. Di luar pertempuran, kelola riset dan sumber daya sambil menghambat proyek rahasia alien. Prajurit yang gugur tidak kembali.
+
+Fitur utama:
+• Strategi taktis dengan konsekuensi nyata
+• Prajurit yang bisa dikustomisasi
+• Misi dan peta yang bervariasi
+=== factorio
+Terdampar di planet asing, kamu harus membangun industri cukup besar untuk meluncurkan roket.
+
+Mulai dengan menambang manual, lalu otomatiskan dengan sabuk konveyor, lengan mekanik, kereta, dan jaringan listrik. Semakin besar pabrikmu, semakin besar polusi yang memancing serangan penduduk asli, jadi pertahanan juga perlu dibangun.
+
+Fitur utama:
+• Otomasi dan logistik yang sangat mendalam
+• Peta acak dan pohon riset panjang
+• Multiplayer dan dukungan mod
+=== cities-skylines
+Rancang dan kelola kotamu sendiri, dari persimpangan pertama sampai metropolitan.
+
+Tarik jalan, tentukan zona hunian, niaga, dan industri, lalu sediakan listrik, air, sekolah, serta layanan darurat. Kemacetan, polusi, dan anggaran akan menguji rencanamu seiring penduduk bertambah.
+
+Fitur utama:
+• Simulasi pembangunan kota yang luas
+• Sistem transportasi publik beragam
+• Editor peta dan mod komunitas
+=== euro-truck-simulator-2
+Jadilah sopir truk yang mengantar muatan melintasi Eropa.
+
+Perhatikan bahan bakar, waktu istirahat, rambu, dan kondisi muatan selama perjalanan. Dari satu truk, kamu bisa berkembang dengan membeli garasi, merekrut sopir, dan membangun perusahaan ekspedisi sendiri.
+
+Fitur utama:
+• Truk berlisensi dengan banyak opsi modifikasi
+• Kota dan jalan raya Eropa yang dipadatkan
+• Perjalanan santai, cocok ditemani radio
+=== subnautica
+Kapalmu jatuh di planet yang hampir seluruhnya lautan. Satu-satunya jalan bertahan adalah menyelam.
+
+Kumpulkan bahan, buat alat, bangun markas bawah laut, dan kendarai kapal selam menuju perairan yang makin dalam dan gelap. Jaga oksigen, lapar, dan haus sambil mengungkap apa yang terjadi di planet ini.
+
+Fitur utama:
+• Survival dan eksplorasi laut dengan cerita
+• Ekosistem indah sekaligus menakutkan
+• Pembangunan markas dan kendaraan
+=== dont-starve-together
+Kamu dan teman-temanmu terlempar ke alam liar yang aneh dan tidak ramah. Tugasnya sederhana: jangan mati.
+
+Cari makanan, nyalakan api sebelum malam, jaga kewarasan, dan bersiap menghadapi musim serta monster raksasa. Setiap karakter punya kelebihan dan kelemahan yang saling melengkapi dalam tim.
+
+Fitur utama:
+• Survival co-op dengan gaya gambar gotik
+• Dunia acak dengan permukaan dan gua
+• Banyak rahasia untuk ditemukan lewat percobaan
+=== phasmophobia
+Kamu dan tim adalah penyelidik paranormal. Masuki lokasi berhantu, kumpulkan bukti, dan tentukan jenis hantunya.
+
+Gunakan EMF reader, spirit box, kamera, dan alat lain, sementara seseorang memantau dari mobil. Saat hantu mulai berburu, carilah tempat bersembunyi. Pengenalan suara membuat hantu bisa menanggapi ucapanmu.
+
+Fitur utama:
+• Horor co-op hingga 4 pemain
+• Banyak jenis hantu dengan perilaku berbeda
+• Mendukung VR
+=== doki-doki-literature-club
+Diajak sahabat masa kecil, kamu bergabung dengan klub sastra berisi empat gadis. Tulis puisi, kenali mereka, dan nikmati hari-hari klub.
+
+Di balik tampilan manisnya, ini adalah cerita horor psikologis yang pelan-pelan mengusik. Game ini tidak cocok untuk anak-anak atau pemain yang mudah terganggu oleh tema berat.
+
+Fitur utama:
+• Visual novel dengan permainan menyusun puisi
+• Cerita yang melampaui dugaan awal
+• Memuat peringatan konten sensitif
+=== it-takes-two
+Cody dan May yang hendak bercerai berubah menjadi boneka kecil. Untuk kembali, mereka terpaksa bekerja sama.
+
+Setiap bab memberi masing-masing pemain kemampuan berbeda, sehingga rintangan hanya bisa dilewati dengan koordinasi. Mekaniknya terus berganti, dari platforming, menembak, hingga permainan mini yang kompetitif.
+
+Fitur utama:
+• Khusus co-op dua pemain, lokal atau online
+• Friend's Pass agar teman bisa ikut tanpa membeli
+• Variasi permainan yang tinggi
+=== rocket-league
+Sepak bola, tetapi pemainnya mobil bertenaga roket.
+
+Lompat, salto, dan terbang untuk mengarahkan bola raksasa ke gawang lawan. Aturannya bisa dipahami dalam semenit, sedangkan menguasai kendali udara butuh latihan panjang.
+
+Fitur utama:
+• Pertandingan singkat 1 lawan 1 hingga 4 lawan 4
+• Mode kasual dan berperingkat
+• Kustomisasi mobil
+=== forza-horizon-5
+Festival Horizon pindah ke Meksiko, dengan gurun, hutan, pantai, dan gunung berapi sebagai arena balap.
+
+Berkendara bebas, ikuti balapan jalanan dan off-road, atau selesaikan tantangan akrobatik. Ratusan mobil bisa dikoleksi dan disetel. Bantuan berkendaranya fleksibel untuk pemula maupun penggemar simulasi.
+
+Fitur utama:
+• Balap dunia terbuka dengan visual memukau
+• Cuaca dan musim yang berganti
+• Balapan dan acara online
+=== dave-the-diver
+Siang hari Dave menyelam di Blue Hole, malam hari ia mengelola restoran sushi.
+
+Tangkap ikan dengan harpun, awasi persediaan oksigen, lalu sajikan hasilnya kepada pelanggan. Uang dari restoran dipakai meningkatkan perlengkapan agar bisa menyelam lebih dalam dan mengungkap misteri di bawah laut.
+
+Fitur utama:
+• Gabungan petualangan laut dan manajemen restoran
+• Banyak permainan mini dan karakter jenaka
+• Grafis piksel yang dipadukan dengan 3D

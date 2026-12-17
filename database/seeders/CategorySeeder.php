@@ -8,9 +8,6 @@ use Illuminate\Database\Seeder;
 
 class CategorySeeder extends Seeder
 {
-    /**
-     * Run the database seeds.
-     */
     public function run(): void
     {
         $categories = [
@@ -23,8 +20,6 @@ class CategorySeeder extends Seeder
             ['category_name' => 'Strategy', 'slug' => 'strategy'],
             ['category_name' => 'Sports', 'slug' => 'sports'],
         ];
-
-        // DB::table('categories')->insert($categories);
 
         foreach ($categories as $category) {
             Category::firstOrCreate($category);

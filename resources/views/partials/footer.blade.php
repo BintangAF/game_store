@@ -2,7 +2,7 @@
     <div class="mx-auto grid max-w-[1240px] gap-8 px-5 py-8 sm:grid-cols-2 lg:grid-cols-4">
         <div>
             <x-ui.brand class="[&>img]:h-20" />
-            <p class="mt-3">&copy; {{ date('Y') }} Final project for the PBP course.</p>
+            <p class="mt-3">&copy; {{ date('Y') }} PBP Final Project.</p>
         </div>
         <div>
             <h3 class="mb-2 text-xs font-extrabold uppercase tracking-[2px] text-accent-2-light">Store</h3>
