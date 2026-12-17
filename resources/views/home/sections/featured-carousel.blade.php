@@ -1,7 +1,7 @@
 <x-ui.carousel>
     @foreach ($featured as $game)
         <article data-hero-video class="group relative flex aspect-video items-end overflow-hidden rounded-lg border border-line bg-deep shadow-elev md:aspect-[21/9]">
-            <x-game.banner :game="$game" class="absolute inset-0 block h-full w-full" />
+            <x-game.banner :game="$game" :eager="$loop->first" class="absolute inset-0 block h-full w-full" />
 
            @if ($game->preview_video_path)
                 <video data-hero-video-el muted loop playsinline preload="none"

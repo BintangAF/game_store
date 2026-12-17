@@ -1,13 +1,14 @@
 @extends('layouts.app')
 @section('title', 'Edit Profile')
 @php
-    $side = 'block px-3 py-2 text-sm text-muted transition hover:bg-fg/6 hover:text-fg';
+    $side = 'block shrink-0 whitespace-nowrap rounded-sm px-3 py-2 text-sm text-muted transition hover:bg-fg/6 hover:text-fg md:rounded-none';
+    $divider = 'max-md:mx-1 max-md:h-5 max-md:w-px max-md:shrink-0 max-md:bg-line md:my-2 md:border-t md:border-line';
     $input = 'w-full border border-line bg-deep px-3 py-2.5 text-sm text-fg outline-none focus:border-accent-2';
 @endphp
 @section('content')
     <div class="mx-auto max-w-4xl">
         <x-ui.breadcrumb :items="['Home' => route('home'), 'Profile' => route('profile'), 'Edit profile']" />
-        <div class="mb-6 flex items-center gap-4 bg-header-nav/60 p-5">
+        <div class="mb-4 flex items-center gap-4 bg-header-nav/60 p-4 md:mb-6 md:p-5">
             <x-ui.avatar :user="$user" class="size-16 text-2xl" />
             <h1 class="min-w-0 truncate text-2xl font-black">{{ $user->username ?? $user->name }}
                 <span class="text-sm font-bold text-soft">&raquo; Edit profile</span>
@@ -15,12 +16,12 @@
         </div>
 
         <div class="grid items-start gap-8 md:grid-cols-[13rem_1fr]" data-js="side-tabs" data-initial="{{ $errors->has('avatar') ? 'photo' : 'general' }}">
-            <nav class="md:sticky md:top-24">
-                <a href="{{ route('profile') }}" class="block px-3 py-2 text-sm text-muted underline hover:text-fg">Back to profile</a>
-                <div class="my-2 border-t border-line"></div>
+            <nav class="flex items-center gap-1 overflow-x-auto border-b border-line pb-2 [scrollbar-width:none] md:sticky md:top-24 md:block md:overflow-visible md:border-b-0 md:pb-0 [&::-webkit-scrollbar]:hidden">
+                <a href="{{ route('profile') }}" class="block shrink-0 whitespace-nowrap px-3 py-2 text-sm text-muted underline hover:text-fg">Back to profile</a>
+                <div class="{{ $divider }}"></div>
                 <a href="#general" data-side-tab="general" class="{{ $side }}">General</a>
                 <a href="#photo" data-side-tab="photo" class="{{ $side }}">Profile photo</a>
-                <div class="my-2 border-t border-line"></div>
+                <div class="{{ $divider }}"></div>
                 <a href="{{ route('account') }}" class="{{ $side }}">Account details &amp; password</a>
             </nav>
 

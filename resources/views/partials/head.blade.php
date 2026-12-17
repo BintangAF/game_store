@@ -12,6 +12,7 @@
         'node_modules/@fontsource/sansation/files/sansation-latin-400-normal.woff2',
     ];
 @endphp
+<link rel="preload" as="image" href="{{ asset('images/brand/logo-header.png') }}" fetchpriority="high">
 @foreach ($preloadFonts as $font)
     @php
         try { $fontUrl = Vite::asset($font); } catch (\Throwable $e) { $fontUrl = null; }
