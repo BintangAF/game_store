@@ -9,9 +9,9 @@
         + collect(['q', 'os', 'min_rating', 'max_price'])->filter(fn ($key) => filled($filters[$key] ?? null))->count();
 @endphp
 <form method="GET" action="{{ route('search') }}" data-js="tag-filter">
-    <input id="filter-toggle" type="checkbox" class="peer sr-only">
-    <label for="filter-toggle" class="relative inline-flex size-11 cursor-pointer items-center justify-center rounded-md bg-fg/20 text-fg shadow-elev transition hover:bg-fg/30 peer-focus-visible:outline-2 peer-focus-visible:outline-accent-2 lg:hidden" aria-label="Open filter">
-        <x-ui.icon name="filter" class="size-6" />
+    <input id="filter-toggle" type="checkbox" class="peer sr-only lg:hidden">
+    <label for="filter-toggle" class="relative inline-flex size-11 cursor-pointer items-center justify-center rounded-md bg-fg/20 text-fg shadow-elev transition hover:bg-fg/30 peer-focus-visible:outline-2 peer-focus-visible:outline-accent-2 lg:hidden">
+        <x-ui.icon name="filter" class="size-6" /><span class="sr-only">Open filter</span>
         @if ($activeCount)
             <span class="absolute -right-1.5 -top-1.5 grid min-w-5 place-items-center rounded-full bg-accent-2 px-1 text-[0.7rem] font-bold leading-5 text-deep">{{ $activeCount }}</span>
         @endif
@@ -22,7 +22,7 @@
     <x-ui.panel class="max-lg:fixed max-lg:inset-x-3 max-lg:bottom-3 max-lg:top-16 max-lg:z-50 max-lg:hidden max-lg:overflow-y-auto max-lg:overscroll-contain max-lg:bg-base max-lg:peer-checked:block">
         <div class="mb-3 flex items-center justify-between gap-3">
             <h2 class="text-lg font-black">Filter</h2>
-            <label for="filter-toggle" class="cursor-pointer text-soft hover:text-fg lg:hidden" aria-label="Close filter"><x-ui.icon name="close" class="size-6" /></label>
+            <label for="filter-toggle" class="cursor-pointer text-soft hover:text-fg lg:hidden"><x-ui.icon name="close" class="size-6" /><span class="sr-only">Close filter</span></label>
         </div>
         <x-form.input name="q" label="Keywords" :value="$filters['q'] ?? null" />
 

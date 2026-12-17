@@ -45,6 +45,7 @@
     {{-- Tombol harga di bawah kartu --}}
     <a href="{{ route('games.show', $game->slug) }}"
        class="mt-1.5 flex items-center justify-end self-end rounded-sm px-2 py-1 transition {{ $owned ? 'bg-buy text-deep hover:brightness-110' : 'bg-header-top hover:bg-header-top hover:ring-1 hover:ring-line-accent' }}">
+        <span class="sr-only">{{ $game->game_title }}:</span>
         @if ($owned)
             <span class="inline-flex items-center gap-1.5 text-sm font-bold">
                 <svg aria-hidden="true" viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>

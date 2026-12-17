@@ -23,6 +23,7 @@
     --color-accent: var(--color-pink);
     --color-accent-soft: var(--color-cream);
     --color-accent-2: var(--color-purple);
+    --color-accent-2-light: #C77DFF;
     --color-panel: rgb(34 40 49 / 0.85);
     --color-panel-2: rgb(46 54 66 / 0.95);
     --color-muted: rgb(253 247 242 / 0.76);

@@ -5,7 +5,8 @@
 
            @if ($game->preview_video_path)
                 <video data-hero-video-el muted loop playsinline preload="none"
-                    poster="{{ ($game->banner_image_path ?: $game->cover_image_path) ? \Illuminate\Support\Facades\Storage::url($game->banner_image_path ?: $game->cover_image_path) : '' }}"
+                    @php($poster = $game->banner_image_path ?: $game->cover_image_path)
+                    @if ($poster && \Illuminate\Support\Facades\Storage::disk('public')->exists($poster)) poster="{{ \Illuminate\Support\Facades\Storage::url($poster) }}" @endif
                     class="pointer-events-none absolute inset-0 size-full bg-black object-contain opacity-0 transition-opacity duration-500 group-data-[playing]:opacity-100">
                     <source src="{{ \Illuminate\Support\Facades\Storage::url($game->preview_video_path) }}" type="video/mp4">
                 </video>

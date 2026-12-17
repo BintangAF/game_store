@@ -1,6 +1,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>@yield('title', config('app.name')) | VIRRATE</title>
+<meta name="description" content="@yield('meta_description', 'VIRRATE is an online game store: browse games by category, read reviews, save a wishlist and buy your next favorite.')">
 <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('favicon-32.png') }}">
 <link rel="icon" type="image/png" sizes="192x192" href="{{ asset('icon-192.png') }}">

@@ -11,7 +11,7 @@
             <x-ui.panel>
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <div>
-                        <p class="text-xs font-extrabold uppercase tracking-wider text-accent-2">Payment method</p>
+                        <p class="text-xs font-extrabold uppercase tracking-wider text-accent-2-light">Payment method</p>
                         <p class="mt-0.5 text-base font-black">{{ $method->label }}</p>
                     </div>
                     <x-ui.button :href="route('checkout.payment', ['payment_method' => $method->code])" variant="ghost" size="sm">Change</x-ui.button>

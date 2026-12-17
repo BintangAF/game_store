@@ -17,6 +17,7 @@ export default function carousel(el) {
     const cloneOf = (node) => {
         const copy = node.cloneNode(true);
         copy.setAttribute('aria-hidden', 'true');
+        if (copy.matches('a, button')) copy.tabIndex = -1;
         copy.querySelectorAll('a, button').forEach((x) => (x.tabIndex = -1));
         return copy;
     };
@@ -31,7 +32,10 @@ export default function carousel(el) {
         const dot = document.createElement('button');
         dot.type = 'button';
         dot.setAttribute('aria-label', `Slide ${k + 1}`);
-        dot.className = 'relative h-1 rounded-[1px] transition-all before:absolute before:-inset-y-2 before:inset-x-0 before:content-[\'\']';
+        dot.className = 'grid h-6 min-w-6 place-items-center';
+        const bar = document.createElement('span');
+        bar.className = 'block h-1 rounded-[1px] transition-all';
+        dot.append(bar);
         dot.addEventListener('click', () => go(k + CLONES));
         dotsBox?.append(dot);
         return dot;
@@ -53,8 +57,8 @@ export default function carousel(el) {
         items.forEach((s, p) => SIDE.forEach((c) => s.classList.toggle(c, p !== index)));
         const real = (((index - CLONES) % total) + total) % total;
         dots.forEach((d, k) => {
-            d.classList.remove(...(k === real ? DOT_OFF : DOT_ON));
-            d.classList.add(...(k === real ? DOT_ON : DOT_OFF));
+            d.firstChild.classList.remove(...(k === real ? DOT_OFF : DOT_ON));
+            d.firstChild.classList.add(...(k === real ? DOT_ON : DOT_OFF));
         });
     };
 
