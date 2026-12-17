@@ -18,6 +18,7 @@ return new class extends Migration {
                     column: 'user_id',
                     indexName: 'libraries_user_id'
                 )
+                ->cascadeOnUpdate()
                 ->cascadeOnDelete();
             $table->foreignId('game_id')
                 ->constrained(
@@ -25,7 +26,8 @@ return new class extends Migration {
                     column: 'game_id',
                     indexName: 'libraries_game_id'
                 )
-                ->cascadeOnDelete();
+                ->cascadeOnUpdate()
+                ->restrictOnDelete();
             $table->foreignId('order_id')
                 ->nullable()
                 ->constrained(
@@ -33,7 +35,8 @@ return new class extends Migration {
                     column: 'order_id',
                     indexName: 'libraries_order_id'
                 )
-                ->cascadeOnDelete();
+                ->cascadeOnUpdate()
+                ->nullOnDelete();
             $table->timestamps();
             $table->unique(['user_id', 'game_id']);
         });

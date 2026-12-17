@@ -17,13 +17,15 @@ return new class extends Migration {
                     table: 'games',
                     column: 'game_id',
                     indexName: 'game_category_game_id'
-                )->cascadeOnDelete();
+                )->cascadeOnUpdate()
+                ->cascadeOnDelete();
             $table->foreignId('category_id')
                 ->constrained(
                     table: 'categories',
                     column: 'category_id',
                     indexName: 'game_category_category_id'
-                )->cascadeOnDelete();
+                )->cascadeOnUpdate()
+                ->cascadeOnDelete();
             $table->timestamps();
         });
     }
