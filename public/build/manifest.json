@@ -64,7 +64,7 @@
     "src": "node_modules/@fontsource/sansation/files/sansation-latin-400-normal.woff2"
   },
   "resources/css/app.css": {
-    "file": "assets/app-CO1dn3ab.css",
+    "file": "assets/app-_PMq-HIG.css",
     "name": "app",
     "names": [
       "app.css"
@@ -84,7 +84,7 @@
     ]
   },
   "resources/js/app.js": {
-    "file": "assets/app-PZKDI74v.js",
+    "file": "assets/app-fwE2YNzJ.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true
