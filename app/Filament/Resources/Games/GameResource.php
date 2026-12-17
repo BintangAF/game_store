@@ -8,11 +8,14 @@ use App\Filament\Resources\Games\Pages\ListGames;
 use App\Filament\Resources\Games\Schemas\GameForm;
 use App\Filament\Resources\Games\Tables\GamesTable;
 use App\Models\Game;
+use App\Support\ForeignKeyConstraint;
 use BackedEnum;
+use Filament\Actions\DeleteAction;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
+use Illuminate\Database\QueryException;
 
 class GameResource extends Resource
 {
@@ -30,6 +33,28 @@ class GameResource extends Resource
     public static function table(Table $table): Table
     {
         return GamesTable::configure($table);
+    }
+
+    public static function deleteAction(): DeleteAction
+    {
+        return DeleteAction::make()
+            ->using(function (Game $record): bool {
+                if ($record->orderItems()->exists() || $record->libraries()->exists()) {
+                    return false;
+                }
+
+                try {
+                    return (bool) $record->delete();
+                } catch (QueryException $exception) {
+                    if (! ForeignKeyConstraint::causedBy($exception)) {
+                        throw $exception;
+                    }
+
+                    return false;
+                }
+            })
+            ->failureNotificationTitle('Game tidak dapat dihapus')
+            ->failureNotificationBody('Game masih tercatat pada order atau library user. Hapus data terkait terlebih dahulu.');
     }
 
     public static function getRelations(): array

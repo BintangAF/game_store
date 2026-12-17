@@ -18,6 +18,7 @@ return new class extends Migration {
                     column: 'user_id',
                     indexName: 'carts_user_id'
                 )
+                ->cascadeOnUpdate()
                 ->cascadeOnDelete();
             $table->foreignId('game_id')
                 ->constrained(
@@ -25,6 +26,7 @@ return new class extends Migration {
                     column: 'game_id',
                     indexName: 'games_user_id'
                 )
+                ->cascadeOnUpdate()
                 ->cascadeOnDelete();
 
             $table->timestamps();

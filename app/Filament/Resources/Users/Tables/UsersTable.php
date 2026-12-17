@@ -2,8 +2,9 @@
 
 namespace App\Filament\Resources\Users\Tables;
 
+use App\Filament\Resources\Users\UserResource;
+use App\Models\User;
 use Filament\Actions\BulkActionGroup;
-use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Tables\Columns\ImageColumn;
@@ -53,11 +54,21 @@ class UsersTable
             ])
             ->recordActions([
                 EditAction::make(),
-                DeleteAction::make(),
+                UserResource::deleteAction(),
             ])
             ->toolbarActions([
                 BulkActionGroup::make([
-                    DeleteBulkAction::make(),
+                    DeleteBulkAction::make()
+                        ->using(function (DeleteBulkAction $action): void {
+                            $action->getSelectedRecords()->each(function (User $record) use ($action): void {
+                                if (! UserResource::deleteUserRecord($record)) {
+                                    $action->reportBulkProcessingFailure(
+                                        'foreign_key',
+                                        'Sebagian user tidak dapat dihapus karena masih memiliki order.',
+                                    );
+                                }
+                            });
+                        }),
                 ]),
             ]);
     }
