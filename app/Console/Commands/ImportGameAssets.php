@@ -9,23 +9,6 @@ use Illuminate\Http\File;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
-/**
- * Impor massal aset (cover, banner, video, screenshot) ke 200 game sekaligus.
- *
- * Struktur folder yang diharapkan (satu folder per game):
- *
- *   assets/
- *     the-witcher-3-wild-hunt/        <- nama folder = slug ATAU judul game ATAU game_id
- *       cover.jpg                     <- nama file diawali "cover"
- *       banner.jpg                    <- nama file diawali "banner" (opsional)
- *       trailer.mp4                   <- file .mp4 apa saja (opsional)
- *       gallery/screenshot_01.jpg ... <- semua gambar lain di folder game (subfolder apa pun)
- *
- * Contoh:
- *   php artisan games:import-assets /path/ke/assets --dry-run
- *   php artisan games:import-assets /path/ke/assets
- *   php artisan games:import-assets /path/ke/assets --only=the-witcher-3-wild-hunt
- */
 class ImportGameAssets extends Command
 {
     protected $signature = 'games:import-assets
@@ -121,7 +104,6 @@ class ImportGameAssets extends Command
         return self::SUCCESS;
     }
 
-    /** Cocok bila nama folder utuh ada di dalam judul game ("Skyrim" -> "The Elder Scrolls V: Skyrim ..."), kandidat harus tepat satu. */
     private function fuzzyMatch($games, string $key): ?Game
     {
         if (strlen($key) < 5) {
