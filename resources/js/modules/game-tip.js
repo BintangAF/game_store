@@ -5,6 +5,7 @@ export default function gameTip() {
     const tip = document.createElement('div');
     tip.className = BOX;
     tip.setAttribute('role', 'tooltip');
+    tip.setAttribute('aria-label', 'Game preview');
     document.body.append(tip);
 
     let current = null;

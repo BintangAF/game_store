@@ -40,12 +40,12 @@
                             <div class="mb-3">
                                 <label for="current_password" class="mb-1 block text-xs font-bold text-fg">Current password</label>
                                 <input id="current_password" name="current_password" type="password" autocomplete="current-password" class="{{ $input }}">
-                                @if ($passBag->has('current_password'))<p class="mt-1 text-xs text-accent-soft">{{ $passBag->first('current_password') }}</p>@endif
+                                @if ($passBag->has('current_password'))<p class="mt-1 text-xs text-danger">{{ $passBag->first('current_password') }}</p>@endif
                             </div>
                             <div class="mb-3">
                                 <label for="password" class="mb-1 block text-xs font-bold text-fg">New password</label>
                                 <input id="password" name="password" type="password" autocomplete="new-password" class="{{ $input }}">
-                                @if ($passBag->has('password'))<p class="mt-1 text-xs text-accent-soft">{{ $passBag->first('password') }}</p>@endif
+                                @if ($passBag->has('password'))<p class="mt-1 text-xs text-danger">{{ $passBag->first('password') }}</p>@endif
                             </div>
                             <div class="mb-3">
                                 <label for="password_confirmation" class="mb-1 block text-xs font-bold text-fg">Confirm new password</label>
@@ -54,6 +54,14 @@
                             <x-ui.button type="submit" variant="purple" size="sm">Save password</x-ui.button>
                         </form>
                     </details>
+
+                    <form method="POST" action="{{ route('account.password.reset-link') }}" class="mt-2"
+                          data-js="resend-cooldown" data-cooldown="{{ $resetCooldown }}" data-seconds="{{ \App\Http\Controllers\PasswordResetController::COOLDOWN }}" data-wait-prefix="Send again in">
+                        @csrf
+                        <p data-resend-message role="status" aria-live="polite" class="mb-1 hidden text-xs"></p>
+                        <button type="submit" data-resend-button @disabled($resetCooldown > 0)
+                                class="text-xs text-muted underline hover:text-fg disabled:no-underline disabled:opacity-60 disabled:hover:text-muted">Forgot password? Email me a reset link</button>
+                    </form>
                 </div>
             </div>
         </section>

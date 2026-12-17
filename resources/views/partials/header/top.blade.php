@@ -1,5 +1,5 @@
 <div class="mx-auto flex max-w-[1240px] items-center gap-15 px-8 py-1.5">
-    <label for="drawer-toggle" class="flex cursor-pointer items-center text-15xl md:hidden" aria-label="Open menu"><x-ui.icon name="menu" class="size-7" /></label>
+    <label for="drawer-toggle" class="flex cursor-pointer items-center text-15xl md:hidden"><x-ui.icon name="menu" class="size-7" /><span class="sr-only">Open menu</span></label>
 
     <x-ui.brand class="[&>img]:h-15" />
 

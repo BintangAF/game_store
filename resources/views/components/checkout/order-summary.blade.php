@@ -1,6 +1,6 @@
 @props(['items', 'total'])
 <x-ui.panel>
-    <h2 class="mb-2 text-sm font-extrabold uppercase tracking-wider text-accent-2">Order summary</h2>
+    <h2 class="mb-2 text-sm font-extrabold uppercase tracking-wider text-accent-2-light">Order summary</h2>
     <ul class="divide-y divide-line">
         @foreach ($items as $item)
             @php

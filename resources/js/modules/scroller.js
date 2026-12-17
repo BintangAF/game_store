@@ -16,6 +16,7 @@ export default function scroller(el) {
         const cloneOf = (node) => {
             const copy = node.cloneNode(true);
             copy.setAttribute('aria-hidden', 'true');
+            if (copy.matches('a, button')) copy.tabIndex = -1;
             copy.querySelectorAll('a, button').forEach((x) => (x.tabIndex = -1));
             return copy;
         };

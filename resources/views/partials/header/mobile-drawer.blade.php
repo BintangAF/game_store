@@ -2,7 +2,7 @@
 
 <aside class="fixed inset-y-0 left-0 z-50 flex w-64 max-w-[80vw] -translate-x-full flex-col overflow-y-auto overflow-x-hidden border-r border-line-accent bg-deep/95 backdrop-blur-lg transition-transform peer-checked:translate-x-0 md:hidden">
     <div class="relative border-b border-line bg-linear-to-br from-accent-2/25 to-transparent p-3">
-        <label for="drawer-toggle" class="absolute right-3 top-3 cursor-pointer text-soft" aria-label="Close menu"><x-ui.icon name="close" class="size-6" /></label>
+        <label for="drawer-toggle" class="absolute right-3 top-3 cursor-pointer text-soft"><x-ui.icon name="close" class="size-6" /><span class="sr-only">Close menu</span></label>
         @auth
             <div class="flex items-center gap-3 pr-6">
                 <x-ui.avatar :user="auth()->user()" class="size-12 text-lg" />

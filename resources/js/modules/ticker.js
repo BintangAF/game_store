@@ -11,6 +11,7 @@ export default function ticker(el) {
     const copyOf = (node) => {
         const copy = node.cloneNode(true);
         copy.setAttribute('aria-hidden', 'true');
+        if (copy.matches('a, button')) copy.tabIndex = -1;
         copy.tabIndex = -1;
         return copy;
     };

@@ -25,4 +25,10 @@
     h1, h2, h3, h4 {
         font-family: var(--font-display);
     }
+
+    @media (max-width: 1023px) {
+        body:has(#filter-toggle:checked) {
+            overflow: hidden;
+        }
+    }
 }
