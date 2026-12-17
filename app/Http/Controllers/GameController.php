@@ -65,15 +65,23 @@ class GameController extends Controller
         return \App\Models\Library::where('user_id', $userId)->where('game_id', $gameId)->exists();
     }
 
-    public static function download(Game $game)
+    public function download(Game $game)
     {        
+        $user = auth()->user();
+        $userId = $user?->user_id;
+        $owned = $userId ? $this->userOwns($userId, $game->game_id) : false;
+
+        if (!$owned) {
+            return back()->with('status', "Buy the game first!");
+        }
+        
         // ambil path dari database
         $path = $game->game_file_path;
 
         // cek apakah ada di Storage
         if ($path == null || ! Storage::disk('local')->exists($path)) {
-            // return back()->with('status', "Game's file not found, please contact the admin");            
-            abort(404, "Game's file not found, please contact the admin");
+            return back()->with('status', "Game's file not found, please contact the admin");            
+            // abort(404, "Game's file not found, please contact the admin");
         }
 
         // contoh nama file dari path: games/files/12345_game.zip

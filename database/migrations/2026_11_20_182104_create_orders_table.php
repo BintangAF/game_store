@@ -21,7 +21,8 @@ return new class extends Migration {
                     table: 'users',
                     column: 'user_id',
                     indexName: 'orders_user_id'
-                )->cascadeOnDelete();
+                )->cascadeOnUpdate()
+                ->restrictOnDelete();
             $table->timestamps();
         });
     }

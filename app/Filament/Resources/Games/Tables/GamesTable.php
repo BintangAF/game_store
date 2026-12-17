@@ -2,9 +2,9 @@
 
 namespace App\Filament\Resources\Games\Tables;
 
+use App\Filament\Resources\Games\GameResource;
 use App\Models\Game;
 use Filament\Actions\Action;
-use Filament\Actions\DeleteAction;
 use Filament\Actions\EditAction;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\IconColumn;
@@ -71,9 +71,9 @@ class GamesTable
                     })
                     ->successNotificationTitle('Game deactivated')
                     ->visible(fn (Game $record): bool => $record->is_active),
-                DeleteAction::make()
+                GameResource::deleteAction()
                     ->requiresConfirmation()
-                    ->modalHeading('Delete Game')                    
+                    ->modalHeading('Delete Game')
                     ->color('danger'),
             ])
             ->toolbarActions([

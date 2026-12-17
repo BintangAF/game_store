@@ -17,13 +17,15 @@ return new class extends Migration {
                     table: 'users',
                     column: 'user_id',
                     indexName: 'wishlists_user_id'
-                )->cascadeOnDelete();
+                )->cascadeOnUpdate()
+                ->cascadeOnDelete();
             $table->foreignId('game_id')
                 ->constrained(
                     table: 'games',
                     column: 'game_id',
                     indexName: 'wishlists_game_id'
-                )->cascadeOnDelete();
+                )->cascadeOnUpdate()
+                ->cascadeOnDelete();
             $table->timestamps();
             $table->unique(['user_id', 'game_id']);
         });

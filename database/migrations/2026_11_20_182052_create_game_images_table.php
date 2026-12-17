@@ -19,7 +19,8 @@ return new class extends Migration {
                     table: 'games',
                     column: 'game_id',
                     indexName: 'game_images_game_id'
-                )->cascadeOnDelete();
+                )->cascadeOnUpdate()
+                ->cascadeOnDelete();
             $table->timestamps();
         });
     }

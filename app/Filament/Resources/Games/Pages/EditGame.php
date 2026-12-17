@@ -3,7 +3,6 @@
 namespace App\Filament\Resources\Games\Pages;
 
 use App\Filament\Resources\Games\GameResource;
-use Filament\Actions\DeleteAction;
 use Filament\Resources\Pages\EditRecord;
 
 class EditGame extends EditRecord
@@ -13,7 +12,7 @@ class EditGame extends EditRecord
     protected function getHeaderActions(): array
     {
         return [
-            DeleteAction::make(),
+            GameResource::deleteAction(),
         ];
     }
 }
