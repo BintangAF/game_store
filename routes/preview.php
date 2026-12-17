@@ -1,13 +1,5 @@
 <?php
 
-/*
-  ROUTE SEMENTARA UNTUK FRONTEND (milik frontend).
-  Tujuan: membuka semua halaman tanpa menunggu backend.
-  Saat controller backend sudah ada, hapus route yang sama di sini dan pindahkan ke routes/web.php.
-  Aktifkan dengan menambah di akhir routes/web.php:  require __DIR__.'/preview.php';
-  (beri komentar pada route '/' bawaan welcome di web.php agar tidak bentrok)
-*/
-
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\View;
@@ -40,7 +32,6 @@ $paymentMethods = [
     'card' => 'Visa / MasterCard',
 ];
 
-// ---------- Halaman (GET) ----------
 Route::get('/', fn () => view('home.index', [
     'featured' => pv_games(1, 5),
     'categories' => pv_categories(),
@@ -74,9 +65,6 @@ Route::get('/search', fn () => view('search.index', [
 ]))->name('search');
 
 Route::get('/game/{id}', function ($id) {
-    // Bawaan: belum ada ulasan (database belum ada).
-    // Untuk melihat tampilan berisi: /game/1?contoh_ulasan=25
-    // Untuk melihat status penulis ulasan: ?akses=guest | must_buy | allowed | reviewed
     $all = pv_reviews(max(0, (int) request('contoh_ulasan', 0)));
     $page = max(1, (int) request('reviews', 1));
 
@@ -86,7 +74,6 @@ Route::get('/game/{id}', function ($id) {
 
     return view('games.show', [
         'game' => $game,
-        // Bentuk yang sama dengan hasil ->paginate(5, ['*'], 'reviews') dari controller.
         'reviews' => (new LengthAwarePaginator($all->forPage($page, 5)->values(), $all->count(), 5, $page, [
             'path' => url()->current(),
             'pageName' => 'reviews',
@@ -134,7 +121,6 @@ Route::get('/profile', fn () => view('profile.show', [
 
 Route::get('/profile/edit', fn () => view('profile.edit', ['user' => pv_user()]))->name('profile.edit');
 
-// ---------- Aksi (POST/PUT/DELETE): hanya menjawab kembali, backend yang mengisi ----------
 $stub = fn () => back()->with('status', 'This is a temporary route for preview.');
 
 Route::post('/login', $stub)->name('login.store');

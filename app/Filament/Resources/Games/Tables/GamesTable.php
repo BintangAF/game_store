@@ -48,9 +48,7 @@ class GamesTable
                     ->toggleable(isToggledHiddenByDefault: true),
             ])
             ->defaultSort('updated_at', direction: 'desc')
-            ->filters([
-                //
-            ])
+            ->filters([])
             ->recordActions([
                 EditAction::make(),
                 Action::make('activate')
@@ -76,10 +74,6 @@ class GamesTable
                     ->modalHeading('Delete Game')
                     ->color('danger'),
             ])
-            ->toolbarActions([
-                // BulkActionGroup::make([
-                //     DeleteBulkAction::make(),
-                // ]),
-            ]);
+            ->toolbarActions([]);
     }
 }

@@ -12,14 +12,8 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
 
-/**
- * Alur: Cart -> payment (pilih metode) -> review -> store (buat order pending + Snap token)
- *       -> status (popup Midtrans) -> webhook/cek status menentukan paid atau failed.
- * Keranjang dikosongkan saat order berhasil dibuat; pembayaran gagal atau dibatalkan tidak mengembalikan isinya.
- */
 class CheckoutController extends Controller
 {
-    /** Snap token dibuat ulang bila sudah lebih tua dari ini (masa berlaku asli: MidtransService::EXPIRY_MINUTES). */
     private const TOKEN_REFRESH_MINUTES = 45;
 
     private bool $removedFromCart = false;
@@ -59,7 +53,6 @@ class CheckoutController extends Controller
         ]);
     }
 
-    /** Buat order pending dari isi keranjang + Snap token, lalu buka halaman status (popup Midtrans). */
     public function store(Request $request)
     {
         $data = $request->validate([
@@ -74,7 +67,6 @@ class CheckoutController extends Controller
             return $this->emptyCart();
         }
 
-        // Pakai ulang order pending yang isinya sama (cegah order dobel bila tombol ditekan berulang)
         $wanted = $items->pluck('game_id')->map(fn ($id) => (int) $id)->sort()->values()->all();
         $order = Order::with('items')
             ->where('user_id', $user->user_id)
@@ -117,7 +109,6 @@ class CheckoutController extends Controller
         } catch (\Throwable $e) {
             report($e);
 
-            // Order yang baru dibuat dibatalkan agar tidak menggantung; keranjang sudah dikosongkan bersama order
             if ($created) {
                 OrderFulfillment::markFailed($order);
             }
@@ -129,7 +120,6 @@ class CheckoutController extends Controller
         return redirect()->route('checkout.status', ['order' => $order->order_id, 'pay' => 1]);
     }
 
-    /** Status order. Selama pending, status dicek langsung ke Midtrans (cadangan bila webhook belum masuk). */
     public function status(Request $request)
     {
         $order = $this->ownOrder($request->query('order'));
@@ -143,7 +133,6 @@ class CheckoutController extends Controller
             $order = $this->syncWithMidtrans($order);
         }
 
-        // Token hampir kedaluwarsa: buat yang baru supaya tombol "Pay now" tetap berfungsi
         if ($order->status === 'pending' && $this->tokenIsStale($order)) {
             try {
                 $this->preparePayment($order, (string) $order->payment_method);
@@ -165,7 +154,6 @@ class CheckoutController extends Controller
         ]);
     }
 
-    /** Dipanggil JavaScript di halaman status tiap beberapa detik selama order pending. */
     public function sync(Request $request)
     {
         $order = $this->ownOrder($request->query('order'));
@@ -181,7 +169,6 @@ class CheckoutController extends Controller
         return response()->json(['status' => $order->status]);
     }
 
-    /** Pembeli membatalkan order yang belum dibayar. */
     public function cancel(Request $request)
     {
         $order = $this->ownOrder($request->input('order'));
@@ -196,7 +183,6 @@ class CheckoutController extends Controller
         return redirect()->route('cart')->with('status', 'Order #'.$order->order_id.' was cancelled.');
     }
 
-    // ---------------------------------------------------------------- helpers
 
     private function ownOrder($id): Order
     {
@@ -215,10 +201,6 @@ class CheckoutController extends Controller
             : 'Your cart is empty.');
     }
 
-    /**
-     * Isi keranjang yang valid untuk dibayar. Game yang sudah dimiliki, gratis (harus di-claim),
-     * atau sudah tidak aktif dikeluarkan dari keranjang agar tidak masuk ke order.
-     */
     private function cartItems($user)
     {
         $items = $user->cart()->with('game')->get();
@@ -244,7 +226,6 @@ class CheckoutController extends Controller
         return $items;
     }
 
-    /** Minta Snap token baru dan simpan di order. Token/transaksi lama dibatalkan setelah yang baru berhasil dibuat. */
     private function preparePayment(Order $order, string $method): void
     {
         $oldRef = $order->payment_ref;

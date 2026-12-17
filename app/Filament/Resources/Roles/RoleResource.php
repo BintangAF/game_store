@@ -62,9 +62,7 @@ class RoleResource extends Resource
                     ->toggleable(isToggledHiddenByDefault: true),
             ])
             ->defaultSort('updated_at', direction: 'desc')
-            ->filters([
-                //
-            ])
+            ->filters([])
             ->recordActions([
                 EditAction::make(),
                 DeleteAction::make()
@@ -72,11 +70,7 @@ class RoleResource extends Resource
                     ->failureNotificationTitle('Role tidak dapat dihapus')
                     ->failureNotificationBody('Role masih memiliki user. Hapus user terkait terlebih dahulu.'),
             ])
-            ->toolbarActions([
-                // BulkActionGroup::make([
-                //     DeleteBulkAction::make(),
-                // ]),
-            ]);
+            ->toolbarActions([]);
     }
 
     public static function deleteRoleRecord(Role $record): bool

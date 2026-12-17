@@ -15,13 +15,11 @@ class Cart extends Model
 {
     use HasFactory;
 
-    // Relasi One to One
     public function user()
     {
         return $this->belongsTo(User::class, 'user_id');
     }
 
-    // Relasi Many to One
     public function game()
     {
         return $this->belongsTo(Game::class, 'game_id');

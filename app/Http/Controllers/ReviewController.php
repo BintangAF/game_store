@@ -16,7 +16,6 @@ class ReviewController extends Controller
         ]);
         $user = auth()->user();
 
-        // Aturan ada di backend: hanya pembeli (order paid), satu ulasan per game
         abort_unless(GameController::userOwns($user->user_id, $data['game_id']), 403, 'Buy this game first to write a review.');
 
         if (Review::where('user_id', $user->user_id)->where('game_id', $data['game_id'])->exists()) {
@@ -33,7 +32,6 @@ class ReviewController extends Controller
         return back()->with('status', 'Thanks, your review has been saved.');
     }
 
-    /** Ubah ulasan. Hanya pemilik ulasan. */
     public function update(Request $request, Review $review)
     {
         abort_unless($review->user_id === auth()->user()->user_id, 403, 'You can only edit your own review.');
@@ -51,7 +49,6 @@ class ReviewController extends Controller
         return redirect()->to(route('games.show', $review->game->slug).'#reviews')->with('status', 'Your review has been updated.');
     }
 
-    /** Hapus ulasan. Pemilik ulasan, atau admin (role_id 1). */
     public function destroy(Review $review)
     {
         $user = auth()->user();

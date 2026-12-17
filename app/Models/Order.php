@@ -33,13 +33,11 @@ class Order extends Model
         return ['total_amount' => 'decimal:2', 'paid_at' => 'datetime'];
     }
 
-    // relasi many to one
     public function user()
     {
         return $this->belongsTo(User::class, 'user_id');
     }
 
-    // relasi one to many
     public function items()
     {
         return $this->hasMany(OrderItem::class, 'order_id');

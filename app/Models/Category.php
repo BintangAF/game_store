@@ -12,7 +12,6 @@ use Illuminate\Database\Eloquent\Model;
 #[Guarded(['category_id'])]
 class Category extends Model
 {
-    // Relasi Many to Many
     public function games()
     {
         return $this->belongsToMany(Game::class, 'game_category', 'category_id', 'game_id');

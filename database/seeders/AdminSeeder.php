@@ -10,14 +10,10 @@ use Illuminate\Support\Facades\Hash;
 
 class AdminSeeder extends Seeder
 {
-    /**
-     * Run the database seeds.
-     */
     public function run(): void
     {
         $role = Role::where('role_name', 'admin')->first();
         
-        // Akun admin untuk mengakses dashboard:
         User::factory()->create([
             'username' => env('ADMIN_USERNAME'),
             'email' => env('ADMIN_EMAIL'),

@@ -2,23 +2,6 @@
 
 namespace App\Support;
 
-/**
- * Memecah teks games.system_requirements menjadi baris "label: nilai" untuk kolom
- * Minimum dan Direkomendasikan. Kolom di database tetap satu teks bebas.
- *
- * Format yang dikenali (huruf besar kecil bebas):
- *
- *   Minimum:
- *   OS: Win10 64-bit
- *   RAM: 8 GB
- *   Recommended:
- *   OS: Win10 64-bit
- *   RAM: 16 GB
- *
- * Penanda kolom: Minimum, Minimal, Recommended, Rekomendasi, Direkomendasikan.
- * Baris tanpa titik dua disambung ke nilai baris sebelumnya.
- * Tanpa penanda, semua baris masuk satu kolom ('split' => false).
- */
 class SystemRequirements
 {
     private const RECOMMENDED = ['recommended', 'rekomendasi', 'direkomendasikan'];
@@ -31,7 +14,7 @@ class SystemRequirements
         $columns = ['minimum' => [], 'recommended' => []];
         $hasHeader = false;
         $current = 'minimum';
-        $last = null; // indeks baris terakhir di kolom aktif, untuk nilai yang turun baris
+        $last = null;
 
         $header = '/^(minimum|minimal|recommended|rekomendasi|direkomendasikan)\s*(?::\s*(.*))?$/iu';
 

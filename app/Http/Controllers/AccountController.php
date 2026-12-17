@@ -6,7 +6,6 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Password as PasswordBroker;
 use Illuminate\Validation\Rules\Password;
 
-/** Halaman Detail akun / Keamanan: informasi akun dan ganti sandi. */
 class AccountController extends Controller
 {
     public function show()
@@ -19,7 +18,6 @@ class AccountController extends Controller
         ]);
     }
 
-    /** Ganti sandi. Hanya berhasil bila sandi saat ini benar. */
     public function updatePassword(Request $request)
     {
         $data = $request->validateWithBag('password', [
@@ -30,12 +28,11 @@ class AccountController extends Controller
             'password.different' => 'The new password must be different from the current password.',
         ]);
 
-        auth()->user()->update(['password' => $data['password']]); // di-hash otomatis oleh cast 'hashed'
+        auth()->user()->update(['password' => $data['password']]);
 
         return redirect()->route('account')->with('status', 'Password changed successfully.');
     }
 
-    /** Lupa sandi saat login: kirim tautan reset ke email akun sendiri (jeda 60 detik). */
     public function sendResetLink(Request $request)
     {
         $user = $request->user();

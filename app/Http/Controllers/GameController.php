@@ -17,7 +17,6 @@ class GameController extends Controller
             'images',
         ]);
 
-        // Hitung avg dan count secara manual dan set ke model agar bisa dipakai di blade
         $game->setAttribute('reviews_avg_star', $game->reviews()->avg('star') ?? 0);
         $game->setAttribute('reviews_count', $game->reviews()->count());
 
@@ -29,11 +28,9 @@ class GameController extends Controller
         $inCart = $user ? $user->cart()->where('game_id', $game->game_id)->exists() : false;
         $wishlisted = $user ? $user->wishlist()->where('game_id', $game->game_id)->exists() : false;
 
-        // Hasil agregat per bintang: [5 => n, 4 => n, ..., 1 => n]
         $counts = $game->reviews()->selectRaw('star, count(*) as total')->groupBy('star')->pluck('total', 'star');
         $ratingBreakdown = collect([5, 4, 3, 2, 1])->mapWithKeys(fn($s) => [$s => (int) ($counts[$s] ?? 0)])->all();
 
-        // guest | must_buy | allowed | reviewed
         $reviewAccess = match (true) {
             ! $user => 'guest',
             Review::where('user_id', $user->user_id)->where('game_id', $game->game_id)->exists() => 'reviewed',
@@ -61,7 +58,6 @@ class GameController extends Controller
 
     public static function userOwns(int $userId, int $gameId): bool
     {
-        // Kepemilikan = ada di library (diisi saat order paid atau klaim game gratis)
         return \App\Models\Library::where('user_id', $userId)->where('game_id', $gameId)->exists();
     }
 
@@ -75,17 +71,12 @@ class GameController extends Controller
             return back()->with('status', "Buy the game first!");
         }
         
-        // ambil path dari database
         $path = $game->game_file_path;
 
-        // cek apakah ada di Storage
         if ($path == null || ! Storage::disk('local')->exists($path)) {
             return back()->with('status', "Game's file not found, please contact the admin");            
-            // abort(404, "Game's file not found, please contact the admin");
         }
 
-        // contoh nama file dari path: games/files/12345_game.zip
-        // ambil nama file saja (basename)
         $filename = basename($path);        
 
         return Storage::disk('local')->download($path, $filename);

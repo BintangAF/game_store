@@ -14,11 +14,6 @@ use Illuminate\Support\Str;
  */
 class GameFactory extends Factory
 {
-    /**
-     * Define the model's default state.
-     *
-     * @return array<string, mixed>
-     */
     public function definition(): array
     {
         $title = fake()->sentence(4);
@@ -28,7 +23,7 @@ class GameFactory extends Factory
             'slug' => Str::slug($title) . '-' . fake()->unique()->numberBetween(100, 999),
             'game_price' => fake()->randomFloat(2, 15000, 100000),
             'game_desc' => fake()->paragraph(),
-            'cover_image_path' => null, // null = tampil placeholder
+            'cover_image_path' => null,
             'game_file_path' => function () {
                 $word = fake()->word();
                 return "game/$word.zip";
@@ -41,12 +36,9 @@ class GameFactory extends Factory
         ];
     }
 
-    // Memasukkan data ke tabel pivot game_tag dan game_category
-    // setelah selesai membuat data game
     public function configure()
     {
         return $this->afterCreating(function (Game $game) {
-            // Mengambil 1 sampai 3 Tag secara acak dan memasukkannya ke tabel game_tag
             $game->tags()->attach(
                 Tag::inRandomOrder()->limit(rand(1, 3))->pluck('tag_id'),
                 [
@@ -55,7 +47,6 @@ class GameFactory extends Factory
                 ]
             );
 
-            // Mengambil 1 sampai 2 Category secara acak dan memasukkannya ke tabel game_category
             $game->categories()->attach(
                 Category::inRandomOrder()->limit(rand(1, 2))->pluck('category_id'),
                 [

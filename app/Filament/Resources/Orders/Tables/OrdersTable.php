@@ -72,7 +72,6 @@ class OrdersTable
             ])
             ->recordActions([
                 self::markPaidAction(),
-                // self::refundAction(),
                 EditAction::make(),
                 DeleteAction::make(),
             ])
