@@ -1,4 +1,3 @@
-{{-- Langkah checkout. <x-checkout.stepper :step="1" /> (1 = metode, 2 = review, 3 = status; 4 = semua selesai) --}}
 @props(['step' => 1])
 @php $steps = ['Payment method', 'Review & pay', 'Status']; @endphp
 <ol aria-label="Checkout progress" class="mb-6 flex items-center gap-2 text-sm">

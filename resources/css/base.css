@@ -1,7 +1,6 @@
 @layer base {
     html {
         overflow-anchor: none;
-        /* Ruang scrollbar selalu disediakan, jadi halaman pendek dan panjang tidak saling menggeser konten. */
         scrollbar-gutter: stable;
     }
 
@@ -10,7 +9,6 @@
         background-color: var(--color-background);
     }
 
-    /* Kontrol aktif terlihat bisa diklik; kontrol nonaktif terlihat terkunci. */
     a[href], button, summary, select, label[for], [role='button'] {
         cursor: pointer;
     }
@@ -26,5 +24,11 @@
 
     h1, h2, h3, h4 {
         font-family: var(--font-display);
+    }
+
+    @media (max-width: 1023px) {
+        body:has(#filter-toggle:checked) {
+            overflow: hidden;
+        }
     }
 }

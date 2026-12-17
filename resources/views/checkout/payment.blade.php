@@ -1,9 +1,3 @@
-{{--
-  Checkout langkah 1: pilih metode pembayaran.
-  ROUTE : checkout.payment (GET /checkout/payment)
-  DATA  : $items (item keranjang), $total, $methods (kode => label/hint), $selected, $buyer
-  Form GET ke checkout.review. Pembayaran sebenarnya diselesaikan di popup Midtrans (halaman status).
---}}
 @extends('layouts.checkout')
 @section('title', 'Checkout: Payment method')
 @section('content')

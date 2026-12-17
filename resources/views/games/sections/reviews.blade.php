@@ -1,11 +1,6 @@
-{{--
-  Data: $reviews (paginator, 5 per halaman, nama halaman "reviews"), $ratingBreakdown ([5 => jumlah, ..., 1 => jumlah]),
-        $reviewAccess ('guest' | 'must_buy' | 'allowed' | 'reviewed'), $game (reviews_count, reviews_avg_star).
-  Rata-rata dan jumlah dihitung backend dari semua ulasan, bukan dari 5 yang tampil.
-  Ulasan hanya bisa ditulis pembeli: backend menentukan $reviewAccess dan menolak POST dari non-pembeli.
---}}
 @php
     $access = $reviewAccess ?? 'guest';
+    $access = !$game->is_active ? 'inactive' : $access;
 @endphp
 <x-ui.panel id="reviews">
     <h2 class="mb-4 text-lg font-black">Reviews and ratings</h2>
@@ -27,10 +22,12 @@
     <div class="mt-5 border-t border-line pt-4">
         @if ($access === 'allowed')
             <x-review.form :game="$game" />
+        @elseif ($access === 'inactive')
+            <p class="text-sm text-soft">This game is currently unavailable for reviews.</p>
         @elseif ($access === 'reviewed')
             <p class="text-sm text-soft">You have already reviewed this game.</p>
         @elseif ($access === 'must_buy')
-            <p class="text-sm text-soft">Buy this game to write a review and rate it.</p>
+            <p class="text-sm text-soft">Buy this game to write a review and rate it.</p>        
         @else
             <p class="text-sm text-soft">Log in and buy this game to write a review. <a href="{{ route('login') }}" class="text-fg hover:underline">Log in</a></p>
         @endif

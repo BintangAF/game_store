@@ -1,4 +1,3 @@
-{{-- Hasil pencarian. Data: $games (paginate), $query, $filters, $categories, $operatingSystems. --}}
 @extends('layouts.app')
 @section('title', 'Search')
 @section('content')

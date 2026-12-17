@@ -1,11 +1,10 @@
-{{-- Kerangka checkout: header atas saja, konten lebih sempit. --}}
 <!DOCTYPE html>
 <html lang="en">
 <head>
     @include('partials.head')
 </head>
-<body data-js="game-tip" class="flex min-h-screen flex-col bg-base font-sansation text-fg antialiased">
-    <input id="drawer-toggle" type="checkbox" class="peer sr-only">
+<body data-js="game-tip" class="flex min-h-screen flex-col bg-page font-sansation text-fg antialiased">
+    <input id="drawer-toggle" type="checkbox" class="peer sr-only md:hidden">
     @include('partials.header.mobile-drawer')
 
     <header class="sticky top-0 z-30 border-b border-line bg-deep/85 backdrop-blur-lg">

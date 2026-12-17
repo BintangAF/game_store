@@ -1,4 +1,3 @@
-{{-- <x-form.input name="email" label="Email" type="email" /> --}}
 @props(['name', 'label', 'type' => 'text', 'value' => null])
 <div class="mb-3">
     <label for="{{ $name }}" class="mb-1 block text-xs font-bold text-fg">{{ $label }}</label>

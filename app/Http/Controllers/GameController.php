@@ -65,40 +65,29 @@ class GameController extends Controller
         return \App\Models\Library::where('user_id', $userId)->where('game_id', $gameId)->exists();
     }
 
-    public static function download(Game $game)
-    {
-        $isFree = $game->game_price < 1 ? true : false;
+    public function download(Game $game)
+    {        
+        $user = auth()->user();
+        $userId = $user?->user_id;
+        $owned = $userId ? $this->userOwns($userId, $game->game_id) : false;
 
-        // cek apakah tamu
-        if (Auth::check()) {
-            $userHasGame = $game->libraries()->where('user_id', Auth::id())->exists();
-
-            // jika tidak ada di libraries dan game gratis, tambahkan
-            if (!$userHasGame) {
-                if (!$isFree) {
-                    abort(403, "Buy the game first");
-                }
-
-                dd("belum ditambahkan fungsi untuk menambahkan game ke library");
-            }
-        } else {
-            if (!$isFree) {
-                return redirect()->route('login');
-            }
+        if (!$owned) {
+            return back()->with('status', "Buy the game first!");
         }
-
+        
         // ambil path dari database
         $path = $game->game_file_path;
 
         // cek apakah ada di Storage
         if ($path == null || ! Storage::disk('local')->exists($path)) {
-            abort(403, "Game's file not found, please contact the admin");
+            return back()->with('status', "Game's file not found, please contact the admin");            
+            // abort(404, "Game's file not found, please contact the admin");
         }
 
-        // ganti ini dengan filename yang lebih baik
-        $filename = 'test.zip';
+        // contoh nama file dari path: games/files/12345_game.zip
+        // ambil nama file saja (basename)
+        $filename = basename($path);        
 
-        Storage::disk('local')->download($path, $filename);
-        return back();
+        return Storage::disk('local')->download($path, $filename);
     }
 }

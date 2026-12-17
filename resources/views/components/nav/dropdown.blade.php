@@ -1,4 +1,3 @@
-{{-- Dropdown navbar. Terbuka saat hover atau fokus (tanpa JS). <x-nav.dropdown label="Home" :href="..." wide> --}}
 @props(['label', 'href' => '#', 'wide' => false, 'active' => false])
 <div class="group relative flex items-center">
     <a href="{{ $href }}" @class([

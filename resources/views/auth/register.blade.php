@@ -1,4 +1,3 @@
-{{-- Form daftar. POST ke route register.store. --}}
 @extends('layouts.auth')
 @section('title', 'Sign up')
 @section('content')
@@ -6,7 +5,7 @@
         <h1 class="mb-4 text-xl font-black">Create an account</h1>
         <form method="POST" action="{{ route('register.store') }}">
             @csrf
-            <x-form.input name="username" label="Username" autocomplete="username" />
+            <x-form.input name="username" label="Username" autocomplete="username" autofocus />
             <x-form.input name="email" label="Email" type="email" autocomplete="email" />
             <x-form.input name="password" label="Password" type="password" autocomplete="new-password" />
             <x-form.input name="password_confirmation" label="Confirm password" type="password" autocomplete="new-password" />

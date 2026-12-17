@@ -1,4 +1,3 @@
-{{-- <x-game.rating :average="$game->reviews_avg_star" :count="$game->reviews_count" /> --}}
 @props(['average' => null, 'count' => 0])
 <p {{ $attributes->merge(['class' => 'flex items-center gap-1.5 text-sm text-soft']) }}>
     @if ($count > 0)

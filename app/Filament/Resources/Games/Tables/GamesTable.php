@@ -2,15 +2,14 @@
 
 namespace App\Filament\Resources\Games\Tables;
 
+use App\Filament\Resources\Games\GameResource;
 use App\Models\Game;
 use Filament\Actions\Action;
-use Filament\Actions\BulkActionGroup;
-use Filament\Actions\DeleteAction;
-use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
+use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\IconColumn;
-use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Columns\ImageColumn;
+use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 
 class GamesTable
@@ -54,18 +53,28 @@ class GamesTable
             ])
             ->recordActions([
                 EditAction::make(),
-                Action::make('Activate')
-                    ->action(function (Game $game) {
-                        $game->is_active == true;
-                        $game->save();
+                Action::make('activate')
+                    ->label('Activate')
+                    ->icon(Heroicon::OutlinedCheckCircle)
+                    ->color('success')
+                    ->action(function (Game $record): void {
+                        $record->update(['is_active' => true]);
                     })
-                    ->hidden(fn(Game $game): bool => $game->is_active),
-                Action::make('Unactivate')
-                    ->action(function (Game $game) {
-                        $game->is_active == false;
-                        $game->save();
+                    ->successNotificationTitle('Game activated')
+                    ->visible(fn (Game $record): bool => ! $record->is_active),
+                Action::make('unactivate')
+                    ->label('Deactivate')
+                    ->icon(Heroicon::OutlinedNoSymbol)
+                    ->color('danger')
+                    ->action(function (Game $record): void {
+                        $record->update(['is_active' => false]);
                     })
-                    ->visible(fn(Game $game): bool => $game->is_active),
+                    ->successNotificationTitle('Game deactivated')
+                    ->visible(fn (Game $record): bool => $record->is_active),
+                GameResource::deleteAction()
+                    ->requiresConfirmation()
+                    ->modalHeading('Delete Game')
+                    ->color('danger'),
             ])
             ->toolbarActions([
                 // BulkActionGroup::make([

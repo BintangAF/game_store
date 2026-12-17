@@ -1,4 +1,3 @@
-{{-- Keranjang ala Steam. Data: $items (tiap item punya ->game), $total. --}}
 @extends('layouts.app')
 @section('title', 'Cart')
 @section('content')
@@ -7,27 +6,25 @@
     <h1 class="mb-4 text-2xl font-black md:text-3xl">Shopping Cart ({{ count($items) }} {{ Str::plural('game', count($items)) }})</h1>
 
     @if (count($items))
-        <div class="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_20.25rem]">
-            <div class="min-w-0">
-                <div class="space-y-3">
-                    @foreach ($items as $item)
-                        <x-cart.item :item="$item" />
-                    @endforeach
-                </div>
-
-                <div class="mt-4 flex flex-wrap items-center gap-3">
-                    <x-ui.button :href="route('search')" variant="ghost">Continue shopping</x-ui.button>
-                    <x-ui.button :href="route('checkout.payment')">Proceed to payment</x-ui.button>
-
-                    <form method="POST" action="{{ route('cart.clear') }}" class="ml-auto">
-                        @csrf
-                        @method('DELETE')
-                        <button type="submit" class="text-xs text-soft underline hover:text-fg">Remove all</button>
-                    </form>
-                </div>
+        <div class="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_20.25rem] lg:gap-x-6">
+            <div class="min-w-0 space-y-3 lg:col-start-1 lg:row-start-1">
+                @foreach ($items as $item)
+                    <x-cart.item :item="$item" />
+                @endforeach
             </div>
 
-            <x-cart.summary :items="$items" :total="$total" />
+            <x-cart.summary :items="$items" :total="$total" class="lg:col-start-2 lg:row-span-2 lg:row-start-1" />
+
+            <div class="flex flex-wrap items-center gap-3 lg:col-start-1 lg:row-start-2">
+                <x-ui.button :href="route('search')" variant="ghost">Continue shopping</x-ui.button>
+                <x-ui.button :href="route('checkout.payment')" class="max-lg:hidden">Proceed to payment</x-ui.button>
+
+                <form method="POST" action="{{ route('cart.clear') }}" class="ml-auto">
+                    @csrf
+                    @method('DELETE')
+                    <button type="submit" class="text-xs text-soft underline hover:text-fg">Remove all items</button>
+                </form>
+            </div>
         </div>
     @else
         <x-ui.empty-state title="Your cart is empty" message="Add games from a game's detail page." :href="route('search')" action="Browse games" />

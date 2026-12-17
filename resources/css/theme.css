@@ -1,26 +1,3 @@
-/*
-  Semua warna, bentuk, dan bayangan ada di sini. Ganti di sini, seluruh situs ikut berubah.
-  Token --color-*, --radius-*, --shadow-* otomatis menjadi kelas Tailwind.
-
-  Gaya: kaca transparan di atas latar abu gelap, aksen pink dan ungu, sudut membulat, bayangan lembut.
-  Palet dasar (nama = warna sebenarnya):
-    semidark #1A1A1D  latar halaman
-    cream    #fdf7f2  teks
-    purple   #8E1EA2  aksen sekunder (ungu)
-    pink     #FF5FCF  aksen utama (pink)
-    green    #08CB00  tombol keranjang (hijau)
-    red      #E5484D  merah  (induk warna pelangi)
-    orange   #F5851F  oranye (induk warna pelangi)
-    yellow   #F6C453  kuning (induk warna pelangi)
-    teal     #14B8C4  tosca  (induk warna pelangi)
-    blue     #3B82F6  biru   (induk warna pelangi)
-  Nama semantik di bawah (accent, accent-2, buy, ...) menyebut PERAN, jadi tinggal diarahkan ke warna dasar.
-  Warna pelangi: induknya (red, orange, yellow, teal, blue + green, purple, pink) ada di @theme pertama,
-  anaknya cat-1 ... cat-8 ada di @theme inline. Dipakai ubin kategori di mega menu (partials/header/store-nav).
-*/
-/* Font judul/menu: Block Craft (hanya satu tebal, jadi jangan dipasangkan dengan font-bold). */
-
-
 @theme {
     --color-semidark: #1A1A1D;
     --color-cream: #fdf7f2;
@@ -32,25 +9,21 @@
     --color-yellow: #F6C453;
     --color-teal: #14B8C4;
     --color-blue: #3B82F6;
-
     --font-display: 'Pixelify Sans', 'Inter', ui-sans-serif, system-ui, sans-serif;
     --font-sansation: 'Sansation', 'Inter', ui-sans-serif, system-ui, sans-serif;
-    
     --radius-sm: 10px;
     --radius-md: 16px;
     --radius-lg: 22px;
 
-
 }
-
-/* Nama semantik: yang dipakai di Blade. */
 @theme inline {
-    --color-base: var(--color-semidark);
+    --color-page: var(--color-semidark);
     --color-deep: #222831;
     --color-fg: var(--color-cream);
     --color-accent: var(--color-pink);
     --color-accent-soft: var(--color-cream);
     --color-accent-2: var(--color-purple);
+    --color-accent-2-light: #C77DFF;
     --color-panel: rgb(34 40 49 / 0.85);
     --color-panel-2: rgb(46 54 66 / 0.95);
     --color-muted: rgb(253 247 242 / 0.76);
@@ -61,7 +34,8 @@
     --color-header-top: #000000;
     --color-header-nav: #222831;
     --color-buy: var(--color-green);
-    /* Anak warna pelangi untuk ubin kategori. Urutan = urutan ubin. Ganti tujuannya untuk menukar warna. */
+    --color-danger: var(--color-red);
+
     --color-cat-1: var(--color-red);
     --color-cat-2: var(--color-orange);
     --color-cat-3: var(--color-yellow);

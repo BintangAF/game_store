@@ -1,9 +1,8 @@
-{{-- <x-ui.button href="..." variant="primary|buy|purple|outline|ghost|danger" size="sm|md|lg" block>Teks</x-ui.button> --}}
 @props(['href' => null, 'variant' => 'primary', 'size' => 'md', 'block' => false])
 @php
     $sizes = ['sm' => 'px-3 py-1.5 text-xs', 'md' => 'px-4.5 py-2.5 text-sm', 'lg' => 'px-6 py-3 text-base'];
     $variants = [
-        'primary' => 'bg-accent text-fg hover:-translate-y-0.5 hover:brightness-110',
+        'primary' => 'bg-accent text-deep hover:-translate-y-0.5 hover:brightness-110',
         'buy' => 'bg-buy text-deep hover:brightness-110',
         'purple' => 'bg-accent-2 text-deep shadow-glow-purple hover:-translate-y-0.5 hover:brightness-105',
         'outline' => 'border-line-accent bg-fg/10 text-fg hover:bg-accent-2/20',

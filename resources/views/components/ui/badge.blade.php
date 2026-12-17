@@ -1,4 +1,3 @@
-{{-- <x-ui.badge tone="accent|green|muted">-30%</x-ui.badge> --}}
 @props(['tone' => 'accent'])
 @php
     $tones = [

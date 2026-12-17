@@ -1,4 +1,3 @@
-{{-- Form tulis ulasan: bintang 1-5 wajib, teks boleh kosong. Hanya untuk pembeli (backend yang memeriksa). --}}
 @props(['game'])
 <form method="POST" action="{{ route('reviews.store') }}">
     @csrf

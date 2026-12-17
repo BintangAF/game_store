@@ -1,4 +1,3 @@
-{{-- Data: $user (username, email, created_at). --}}
 <x-ui.panel class="flex flex-wrap items-center gap-5">
     <x-ui.avatar :user="$user" class="size-20 text-3xl shadow-glow-pink" />
     <div class="min-w-0 flex-1">

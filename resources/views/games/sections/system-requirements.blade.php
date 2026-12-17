@@ -1,7 +1,3 @@
-{{--
-  System requirements ala Steam. Data: $game->system_requirements (teks, format di App\Support\SystemRequirements),
-  $game->operatingSystems. Teks dengan penanda Minimum dan Recommended tampil dua kolom, selain itu satu kolom.
---}}
 @php
     $reqs = \App\Support\SystemRequirements::parse($game->system_requirements ?? null);
     $oses = $game->operatingSystems ?? collect();

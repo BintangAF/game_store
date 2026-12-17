@@ -1,12 +1,7 @@
-{{--
-  Isi tooltip saat kursor di atas kartu game (desktop). Taruh di dalam kartu yang punya atribut data-game-tip.
-  JS: resources/js/modules/game-tip.js membaca <template> ini dan menampilkannya di sebelah kartu.
---}}
 @props(['game'])
 @php
     $average = $game->reviews_avg_star ?? null;
     $count = $game->reviews_count ?? 0;
-    // Warna sama dengan x-game.verdict: hijau = positif, kuning = beragam, pink = negatif.
     [$verdict, $verdictTone] = match (true) {
         $count === 0 => ['No reviews yet', 'text-soft'],
         $average >= 4.5 => ['Very Positive', 'text-buy'],
@@ -18,16 +13,15 @@
 <template data-game-tip-content>
     <h4 class="text-fg font-extrabold">{{ $game->game_title }}</h4>
     <p class="text-xs text-soft">Released: {{ \Illuminate\Support\Carbon::parse($game->release_date)->format('d M Y') }}</p>
-    {{-- Bingkai video pratinjau (path dari kolom games.preview_video_path). Kosong -> pakai gambar sampul. --}}
-    <div class="mt-3 aspect-video overflow-hidden rounded-sm border border-line bg-base">
+    <div class="mt-3 aspect-video overflow-hidden rounded-sm border border-line bg-page">
         @if ($game->preview_video_path)
             <video data-game-tip-video muted loop playsinline preload="none"
-                   poster="{{ $game->cover_image_path ? \Illuminate\Support\Facades\Storage::url($game->cover_image_path) : '' }}"
-                   class="size-full object-cover">
+                   poster="{{ $game->cover_image_path && \Illuminate\Support\Facades\Storage::disk('public')->exists($game->cover_image_path) ? \App\Support\Thumbnail::url($game->cover_image_path, 'card') : '' }}"
+                   class="size-full bg-black object-contain">
                 <source src="{{ \Illuminate\Support\Facades\Storage::url($game->preview_video_path) }}" type="video/mp4">
             </video>
-        @elseif ($game->cover_image_path)
-            <img src="{{ \Illuminate\Support\Facades\Storage::url($game->cover_image_path) }}" alt="" class="size-full object-cover">
+        @elseif ($game->cover_image_path && \Illuminate\Support\Facades\Storage::disk('public')->exists($game->cover_image_path))
+            <img src="{{ \App\Support\Thumbnail::url($game->cover_image_path, 'card') }}" alt="" class="size-full object-cover">
         @endif
     </div>
     <div class="mt-3 rounded-sm border border-line bg-fg/5 p-2.5 text-sm">

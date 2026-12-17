@@ -1,5 +1,3 @@
-// Banner rekomendasi: kursor di slide aktif -> video pratinjau diputar dan lapisan gelap memudar.
-// Memakai delegasi event supaya slide klon milik carousel (loop) ikut berfungsi.
 export default function heroVideo() {
     const canHover = window.matchMedia('(hover: hover) and (min-width: 768px)');
     let current = null;
@@ -24,7 +22,7 @@ export default function heroVideo() {
         if (!canHover.matches) return;
         const slide = e.target.closest('[data-hero-video]');
         if (!slide || slide === current) return;
-        if (slide.classList.contains('cursor-pointer')) return; // slide samping (redup): abaikan
+        if (slide.classList.contains('cursor-pointer')) return;
         start(slide);
     });
 

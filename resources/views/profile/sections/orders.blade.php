@@ -1,9 +1,8 @@
-{{-- Riwayat transaksi: SATU KARTU PER ORDER (bukan lagi digabung). Data: $orders (paginator; tiap order punya items.game). --}}
 @php
     $statuses = [
         'pending' => ['Pending', 'bg-star/20 text-star'],
         'paid' => ['Paid', 'bg-buy/20 text-buy'],
-        'failed' => ['Failed', 'bg-accent/20 text-accent-soft'],
+        'failed' => ['Failed', 'bg-danger/20 text-danger'],
         'refunded' => ['Refunded', 'bg-fg/10 text-muted'],
     ];
 @endphp

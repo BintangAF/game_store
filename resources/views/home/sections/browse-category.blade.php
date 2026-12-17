@@ -1,4 +1,3 @@
-{{-- Telusuri berdasarkan kategori (bisa digeser). Data: $categories. JS: scroller. --}}
 <x-ui.section-title eyebrow="Genre" title="Browse by category" />
 <x-ui.scroller>
     @foreach ($categories as $category)
