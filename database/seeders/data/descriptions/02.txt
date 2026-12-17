@@ -1,0 +1,360 @@
+=== balatro
+Susun tangan poker, lalu gandakan skornya dengan cara yang tidak masuk akal.
+
+Di setiap ronde kamu harus melampaui target skor. Belanja Joker, kartu Tarot, dan kartu Planet di toko untuk mengubah deck serta aturan hitungannya. Kombinasi yang tepat bisa melipatgandakan angka secara gila-gilaan, dan boss blind siap mengacaukan rencanamu.
+
+Fitur utama:
+• Deckbuilder roguelike bertema poker
+• Lebih dari seratus Joker dengan efek unik
+• Beberapa deck awal dan tingkat tantangan, tanpa uang sungguhan
+=== among-us
+Sekelompok kru memperbaiki pesawat luar angkasa, tetapi di antara mereka ada impostor.
+
+Kru menyelesaikan tugas sambil mencari pelaku. Impostor menyabotase, menipu, dan menyingkirkan korban diam-diam. Saat mayat ditemukan atau rapat darurat dipanggil, semua berdiskusi lalu memberikan suara.
+
+Fitur utama:
+• Permainan deduksi sosial untuk banyak pemain
+• Beberapa peta dan peran tambahan
+• Aturan permainan bisa diatur
+=== baba-is-you
+Di game teka-teki ini, aturan permainan hadir sebagai balok kata yang bisa kamu dorong.
+
+Susun ulang kalimat seperti BABA IS YOU atau WALL IS STOP untuk mengubah cara dunia bekerja. Tembok bisa dilewati, batu bisa menjadi dirimu, dan syarat menang bisa dipindahkan. Ide sederhananya berkembang menjadi teka-teki yang sangat cerdik.
+
+Fitur utama:
+• Ratusan level yang menguji logika
+• Mekanik baru terus bermunculan
+• Editor level
+=== genshin-impact
+Sebagai Traveler yang terpisah dari saudaramu, jelajahi benua Teyvat untuk mencarinya dan mengungkap rahasia para dewa.
+
+Ganti anggota tim secara langsung dan gabungkan tujuh elemen untuk menghasilkan reaksi. Panjat tebing, meluncur, dan berenang melintasi wilayah yang terinspirasi berbagai budaya.
+
+Fitur utama:
+• RPG aksi dunia terbuka gratis dimainkan
+• Banyak karakter yang diperoleh lewat cerita dan sistem gacha
+• Co-op serta pembaruan konten berkala
+=== into-the-breach
+Serangga raksasa Vek mengancam umat manusia. Kirim mech dari masa depan untuk melindungi kota.
+
+Di petak kecil berbasis giliran, serangan musuh ditunjukkan sebelum terjadi. Dorong, tarik, dan alihkan mereka agar gedung tetap selamat. Jika gagal, satu pilot bisa kembali ke garis waktu lain untuk mencoba lagi.
+
+Fitur utama:
+• Strategi taktis seperti teka-teki
+• Beberapa skuad mech dengan gaya berbeda
+• Permainan singkat dengan nilai ulang tinggi
+=== doom-eternal
+Pasukan neraka menguasai Bumi, dan Doom Slayer datang untuk menghabisinya.
+
+Pertarungannya menuntut gerak terus-menerus: glory kill untuk memulihkan darah, gergaji mesin untuk mengisi amunisi, dan semburan api untuk armor. Setiap iblis punya kelemahan sehingga kamu harus cepat berganti senjata.
+
+Fitur utama:
+• FPS berkecepatan tinggi
+• Dash, grapple, dan platforming vertikal
+• Musik metal yang menghentak
+=== metro-exodus
+Setelah perang nuklir, Artyom meninggalkan terowongan metro Moskow dan menumpang kereta Aurora melintasi Rusia untuk mencari tempat hidup baru.
+
+Setiap persinggahan memiliki wilayah dan bahayanya sendiri. Rawat senjata, rakit perlengkapan, dan pilih antara menyelinap atau menembak. Keselamatan teman seperjalanan dipengaruhi caramu bertindak.
+
+Fitur utama:
+• FPS dengan cerita dan suasana kuat
+• Siklus siang malam dan cuaca
+• Sumber daya terbatas
+=== baldurs-gate-3
+Kamu diculik mind flayer dan ditanami parasit di kepala. Bersama sekelompok orang bernasib sama, carilah obatnya sebelum terlambat.
+
+Berbasis aturan Dungeons & Dragons edisi 5, hampir setiap masalah punya banyak jalan: bicara, menyelinap, memanfaatkan lingkungan, atau bertarung bergiliran. Lemparan dadu dan keputusanmu membentuk nasib para rekan.
+
+Fitur utama:
+• Banyak ras, kelas, dan latar karakter
+• Rekan dengan cerita dan romansa sendiri
+• Co-op hingga 4 pemain
+=== monster-hunter-world
+Bergabunglah dengan ekspedisi ke Dunia Baru dan teliti monster raksasa yang hidup di sana.
+
+Lacak buruan lewat jejaknya, pelajari perilakunya, lalu kalahkan atau tangkap. Bagian tubuh monster menjadi bahan senjata dan armor baru yang membuka buruan lebih berat.
+
+Fitur utama:
+• Belasan jenis senjata dengan gaya berbeda
+• Ekosistem tempat monster saling berinteraksi
+• Perburuan co-op hingga 4 pemain
+=== inside
+Seorang anak laki-laki berlari sendirian melewati hutan menuju fasilitas yang menyimpan eksperimen mengerikan.
+
+Tanpa dialog dan tanpa petunjuk tertulis, cerita disampaikan lewat lingkungan. Pecahkan teka-teki fisika, mengendap dari pengejar, dan teruslah masuk lebih dalam menuju akhir yang sulit dilupakan.
+
+Fitur utama:
+• Platformer teka-teki atmosferis
+• Visual minimalis yang kuat
+• Rahasia dan akhir tersembunyi
+=== pubg-battlegrounds
+Terjun ke pulau bersama puluhan hingga seratus pemain dan jadilah yang terakhir bertahan.
+
+Cari senjata dan perlengkapan, awasi zona aman yang terus menyempit, dan manfaatkan kendaraan serta medan. Balistik peluru dan kehati-hatian membuat tiap pertemuan menegangkan.
+
+Fitur utama:
+• Battle royale bergaya realistis
+• Main sendiri, berdua, atau satu skuad
+• Beberapa peta dengan karakter berbeda
+=== apex-legends
+Pilih satu Legend, bentuk skuad, dan bertahanlah sampai menjadi tim terakhir.
+
+Setiap Legend punya kemampuan taktis, pasif, dan ultimate. Sistem ping memudahkan komunikasi, rekan yang gugur bisa dihidupkan kembali, dan gerakan meluncur serta memanjat membuat tempo tetap cepat.
+
+Fitur utama:
+• Battle royale berbasis hero
+• Gratis dimainkan
+• Peta dan Legend yang terus diperbarui
+=== team-fortress-2
+Dua tim, RED dan BLU, berperang dengan sembilan kelas yang sama sekali berbeda.
+
+Scout berlari cepat, Heavy menahan serangan, Medic menyembuhkan, Spy menyamar, dan seterusnya. Tujuannya beragam, dari merebut titik kendali hingga mendorong gerobak bom, dibalut humor kartun.
+
+Fitur utama:
+• FPS tim yang gratis dimainkan
+• Banyak senjata alternatif dan topi
+• Mode Mann vs. Machine
+=== warframe
+Kamu adalah Tenno, prajurit yang bangun dari tidur panjang untuk mengendalikan baju tempur bernama Warframe.
+
+Berlari di dinding, meluncur, menembak, dan menebas melalui misi bersama tim. Kumpulkan komponen untuk membuat Warframe serta senjata baru, lalu atur kemampuannya dengan mod.
+
+Fitur utama:
+• Aksi co-op online gratis dimainkan
+• Puluhan Warframe dengan kemampuan unik
+• Cerita yang terus berkembang
+=== destiny-2
+Sebagai Guardian yang dibangkitkan oleh Ghost, lindungi umat manusia dengan kekuatan Cahaya.
+
+Jalankan misi cerita, strike, dan raid untuk berburu perlengkapan yang lebih kuat. Tiga kelas, Titan, Hunter, dan Warlock, memberi gaya bertarung berbeda dengan rasa tembakan yang mantap.
+
+Fitur utama:
+• FPS online dengan unsur RPG
+• Konten PvE dan PvP
+• Permainan dasar gratis, ekspansi dijual terpisah
+=== borderlands-3
+Para Vault Hunter mengejar Calypso Twins yang ingin menguasai kekuatan Vault di seluruh galaksi.
+
+Tembak, jarah, ulangi. Senjata dibuat secara acak sehingga selalu ada temuan baru, sementara empat karakter memiliki pohon keahlian berbeda. Perjalananmu kini mencakup beberapa planet.
+
+Fitur utama:
+• Looter shooter penuh humor
+• Jumlah senjata yang luar biasa banyak
+• Co-op hingga 4 pemain
+=== borderlands-2
+Di planet Pandora, empat Vault Hunter melawan Handsome Jack, penjahat karismatik yang menguasai korporasi Hyperion.
+
+Selesaikan misi, buru senjata langka, dan kembangkan keahlian karaktermu. Gaya visualnya seperti komik, dan dialognya penuh lelucon.
+
+Fitur utama:
+• FPS dengan unsur RPG
+• Senjata acak dengan efek unik
+• Co-op online dan layar terbagi di konsol
+=== titanfall-2
+Jack Cooper, prajurit rendahan, terpaksa bermitra dengan Titan BT-7274 setelah pilotnya gugur di medan perang.
+
+Sebagai pilot kamu berlari di dinding dan meluncur; di dalam Titan kamu memegang daya tembak raksasa. Kampanyenya penuh ide level yang segar dan hubungan hangat antara manusia dan mesin.
+
+Fitur utama:
+• Kampanye FPS yang padat
+• Multiplayer pilot dan Titan
+• Gerakan parkour yang luwes
+=== tom-clancys-rainbow-six-siege
+Penyerang dan bertahan beradu taktik dalam jarak dekat.
+
+Satu tim memperkuat posisi dan memasang jebakan, tim lain mengintai dengan drone lalu menerobos. Banyak dinding dan lantai bisa dihancurkan, sehingga informasi dan kerja sama sama pentingnya dengan bidikan.
+
+Fitur utama:
+• FPS taktis 5 lawan 5
+• Puluhan operator dengan alat khusus
+• Lingkungan yang bisa dirusak
+=== overwatch-2
+Pertarungan tim yang cepat antar hero dengan kepribadian kuat.
+
+Pilih peran Tank, Damage, atau Support, lalu rebut titik, kawal muatan, atau dorong robot. Ganti hero di tengah pertandingan untuk menangkal strategi lawan.
+
+Fitur utama:
+• Hero shooter gratis dimainkan
+• Beragam kemampuan dan kombinasi tim
+• Mode kasual dan kompetitif
+=== fallout-4
+Setelah 200 tahun tertidur di Vault 111, kamu keluar ke Boston yang hancur untuk mencari putramu yang diculik.
+
+Jelajahi Commonwealth, gunakan V.A.T.S. untuk membidik, rakit senjata dari rongsokan, dan bangun permukiman. Beberapa faksi menawarkan masa depan yang saling bertentangan.
+
+Fitur utama:
+• RPG dunia terbuka pascakiamat
+• Modifikasi senjata dan power armor
+• Pendamping dengan cerita sendiri
+=== fallout-new-vegas
+Kamu seorang kurir yang ditembak dan dikubur. Setelah selamat, kamu memburu pelakunya melintasi gurun Mojave.
+
+Perebutan bendungan Hoover dan kota New Vegas melibatkan banyak faksi. Keahlian, reputasi, dan pilihan dialog membuka banyak cara menyelesaikan masalah serta beragam akhir cerita.
+
+Fitur utama:
+• RPG dengan pilihan yang berdampak
+• Sistem reputasi faksi
+• Mode Hardcore
+=== the-elder-scrolls-v-skyrim-special-edition
+Naga kembali ke Skyrim, dan kamu adalah Dragonborn yang mampu memakai kekuatan teriakan mereka.
+
+Daki gunung, masuki reruntuhan, bergabung dengan guild, atau abaikan misi utama demi hidup sesukamu. Keahlian naik sesuai apa yang sering kamu lakukan.
+
+Fitur utama:
+• RPG dunia terbuka yang sangat luas
+• Edisi dengan grafis diperbarui dan semua DLC
+• Dukungan mod
+=== starfield
+Sebagai anggota baru Constellation, kelompok penjelajah antariksa, telusuri misteri artefak yang tersebar di galaksi.
+
+Buat karakter, rancang kapal, rekrut kru, dan kunjungi ratusan planet. Selain misi utama, ada faksi, pos terdepan, dan pertempuran kapal.
+
+Fitur utama:
+• RPG luar angkasa
+• Pembangunan kapal dan markas
+• Sudut pandang orang pertama atau ketiga
+=== hogwarts-legacy
+Masuki Hogwarts pada akhir 1800-an sebagai siswa tahun kelima yang menyimpan bakat sihir langka.
+
+Hadiri kelas, pelajari mantra, racik ramuan, rawat satwa ajaib, dan terbang dengan sapu. Di luar kastel, desa dan hutan menyimpan rahasia serta ancaman pemberontakan goblin.
+
+Fitur utama:
+• RPG aksi dunia terbuka
+• Pilihan asrama dan penampilan
+• Room of Requirement yang bisa didekorasi
+=== god-of-war
+Kratos kini hidup di negeri mitologi Nordik bersama putranya, Atreus. Mereka berangkat menabur abu sang ibu di puncak tertinggi.
+
+Lempar dan panggil kembali Leviathan Axe, gunakan bantuan panah Atreus, dan hadapi dewa serta monster. Di balik aksinya ada cerita tentang ayah dan anak yang belajar saling memahami.
+
+Fitur utama:
+• Aksi petualangan sinematik
+• Kamera tanpa potongan
+• Peningkatan senjata dan armor
+=== horizon-zero-dawn
+Di masa depan jauh, mesin menyerupai hewan menguasai alam. Aloy, gadis yang dikucilkan sukunya, mencari tahu asal-usulnya.
+
+Buru mesin dengan busur, perangkap, dan tombak, incar bagian lemahnya, lalu kumpulkan komponennya. Perlahan terungkap apa yang menimpa dunia lama.
+
+Fitur utama:
+• RPG aksi dunia terbuka
+• Pertarungan taktis melawan mesin
+• Cerita fiksi ilmiah yang kuat
+=== marvels-spider-man-remastered
+Peter Parker yang sudah berpengalaman harus membagi hidup antara pekerjaan, teman, dan menjaga New York.
+
+Berayun dengan jaring di antara gedung, lawan penjahat dengan gerakan akrobatik dan gawai, lalu hadapi ancaman yang menyentuh kehidupan pribadinya.
+
+Fitur utama:
+• Aksi dunia terbuka di Manhattan
+• Banyak kostum dan peningkatan
+• Edisi remaster beserta cerita tambahan
+=== the-last-of-us-part-i
+Dua puluh tahun setelah wabah jamur menghancurkan peradaban, Joel ditugaskan menyelundupkan Ellie, gadis 14 tahun, melintasi Amerika.
+
+Mengendap, merakit alat dari barang seadanya, dan bertarung hanya bila perlu. Hubungan keduanya tumbuh di tengah dunia yang keras.
+
+Fitur utama:
+• Remake dengan visual dan kontrol yang dibangun ulang
+• Cerita emosional dengan akting kuat
+• Termasuk bab Left Behind
+=== death-stranding-directors-cut
+Amerika tercerai-berai setelah bencana yang mempertemukan dunia hidup dan mati. Sam Porter Bridges mengantar kargo untuk menyambungkannya kembali.
+
+Atur beban, pilih rute, bangun tangga dan jembatan, serta hindari makhluk tak kasatmata. Struktur buatan pemain lain dapat membantumu di perjalanan.
+
+Fitur utama:
+• Petualangan unik tentang koneksi
+• Fitur online asinkron
+• Director's Cut dengan misi dan alat tambahan
+=== control-ultimate-edition
+Jesse Faden memasuki Federal Bureau of Control, gedung rahasia yang sedang diserang kekuatan bernama Hiss, lalu mendadak menjadi direkturnya.
+
+Lempar benda dengan telekinesis, melayang, dan gunakan Service Weapon yang bisa berubah bentuk. Ruangan di gedung ini berubah dengan cara yang mustahil.
+
+Fitur utama:
+• Aksi orang ketiga bernuansa supranatural
+• Lingkungan yang bisa dihancurkan
+• Termasuk ekspansi The Foundation dan AWE
+=== resident-evil-village
+Ethan Winters mencari putrinya yang dibawa pergi ke desa bersalju yang dikuasai empat penguasa mengerikan.
+
+Jelajahi kastel Lady Dimitrescu dan wilayah lain, kumpulkan harta, serta tingkatkan senjata lewat pedagang Duke. Tiap area menghadirkan jenis teror berbeda.
+
+Fitur utama:
+• Survival horror sudut pandang orang pertama
+• Kelanjutan cerita Resident Evil 7
+• Mode Mercenaries
+=== dying-light
+Kota Harran dikarantina akibat wabah. Sebagai agen Kyle Crane, kamu menyusup dan harus memilih kepada siapa berpihak.
+
+Siang hari lompati atap untuk mencari persediaan dan rakit senjata. Malam hari, pemburu yang jauh lebih ganas berkeliaran dan kamu menjadi mangsa.
+
+Fitur utama:
+• Parkour dan pertarungan jarak dekat
+• Siklus siang malam yang mengubah permainan
+• Co-op hingga 4 pemain
+=== dead-space
+Insinyur Isaac Clarke dikirim memperbaiki kapal tambang USG Ishimura, hanya untuk menemukan krunya berubah menjadi Necromorph.
+
+Potong anggota tubuh musuh dengan alat tambang, manfaatkan stasis dan kinesis, serta bertahan di ruang hampa. Versi remake ini memperkaya suara, pencahayaan, dan ceritanya.
+
+Fitur utama:
+• Horor fiksi ilmiah yang intens
+• Kapal yang bisa dijelajahi tanpa layar muat
+• Upgrade senjata dan baju
+=== outlast
+Seorang jurnalis menyusup ke rumah sakit jiwa Mount Massive untuk menyelidiki laporan yang mencurigakan.
+
+Kamu tidak bisa melawan. Yang ada hanya kamera berfitur penglihatan malam untuk melihat dalam gelap, serta pilihan lari atau bersembunyi. Baterai harus dihemat.
+
+Fitur utama:
+• Survival horror orang pertama
+• Tanpa senjata
+• Konten dewasa dengan kekerasan eksplisit
+=== amnesia-the-dark-descent
+Daniel terbangun di kastel tua tanpa ingatan, hanya berbekal surat dari dirinya sendiri yang menyuruhnya membunuh seseorang.
+
+Jaga nyala lampu, pecahkan teka-teki fisika, dan hindari makhluk yang tidak bisa dilawan. Terlalu lama dalam gelap atau menatap kengerian akan mengikis kewarasan.
+
+Fitur utama:
+• Horor psikologis klasik
+• Sistem kewarasan
+• Suasana dan suara yang mencekam
+=== five-nights-at-freddys
+Kamu penjaga malam di restoran pizza yang maskot animatroniknya berkeliaran setelah gelap.
+
+Pantau kamera, tutup pintu, dan nyalakan lampu sambil menghemat listrik sampai pukul enam pagi. Selama lima malam, gerak mereka makin agresif.
+
+Fitur utama:
+• Horor strategi yang sederhana namun menegangkan
+• Jumpscare mengejutkan
+• Cerita tersembunyi untuk dipecahkan
+=== lethal-company
+Kamu karyawan kontrak yang mengumpulkan rongsokan dari bulan terbengkalai demi memenuhi kuota perusahaan.
+
+Satu orang bisa memantau dari kapal sementara yang lain masuk ke fasilitas penuh jebakan dan makhluk. Obrolan suara berbasis jarak membuat momen lucu dan mencekam datang bersamaan.
+
+Fitur utama:
+• Horor co-op hingga 4 pemain
+• Beberapa bulan dengan risiko berbeda
+• Beli perlengkapan dari hasil setoran
+=== resident-evil-7-biohazard
+Ethan Winters menerima pesan dari istrinya yang lama hilang dan menyusulnya ke rumah keluarga Baker di Louisiana.
+
+Susuri rumah kumuh, pecahkan teka-teki, simpan persediaan, dan lari dari anggota keluarga yang tak bisa mati dengan mudah. Sudut pandang orang pertama membuat terornya terasa dekat.
+
+Fitur utama:
+• Kembali ke akar survival horror
+• Suasana rumah yang menyesakkan
+• Dukungan VR di platform tertentu
+=== the-forest
+Pesawatmu jatuh di semenanjung berhutan yang dihuni suku kanibal. Sambil bertahan hidup, kamu mencari putramu yang hilang.
+
+Tebang pohon, bangun tempat berlindung dan jebakan, berburu, lalu jelajahi gua gelap yang menyimpan jawabannya. Penduduk hutan bereaksi terhadap tindakanmu.
+
+Fitur utama:
+• Survival horror dunia terbuka
+• Pembangunan bebas
+• Co-op online

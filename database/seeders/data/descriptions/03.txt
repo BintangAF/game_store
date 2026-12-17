@@ -1,0 +1,360 @@
+=== sons-of-the-forest
+Kamu dikirim mencari seorang miliarder yang hilang di pulau terpencil, lalu terjebak di sarang kanibal.
+
+Bangun markas dengan sistem konstruksi fisik, hadapi musim yang berganti, dan jelajahi gua serta bunker. Rekan seperti Kelvin bisa diberi perintah untuk membantu pekerjaan.
+
+Fitur utama:
+• Sekuel The Forest dengan dunia lebih luas
+• AI pendamping
+• Co-op online
+=== valheim
+Jiwamu dikirim ke Valheim, alam kesepuluh, untuk membuktikan diri kepada Odin.
+
+Jelajahi padang, hutan hitam, rawa, dan gunung. Kumpulkan bahan, bangun aula panjang, berlayar mengarungi laut, dan kalahkan bos yang membuka kemajuan berikutnya.
+
+Fitur utama:
+• Survival bertema Viking
+• Dunia acak yang luas
+• Co-op hingga 10 pemain
+=== ark-survival-evolved
+Terbangun di pulau penuh dinosaurus, kamu harus bertahan hidup dari nol.
+
+Kumpulkan sumber daya, buat perlengkapan, dirikan markas, lalu jinakkan dan tunggangi makhluk purba. Bersama suku, kuasai wilayah dan hadapi predator serta pemain lain.
+
+Fitur utama:
+• Banyak makhluk yang bisa dijinakkan dan dibiakkan
+• Pembangunan dan crafting luas
+• Server PvE maupun PvP
+=== rust
+Mulai tanpa apa pun selain batu dan obor, di dunia tempat pemain lain adalah ancaman terbesar.
+
+Kumpulkan bahan, bangun markas, buat senjata, dan pertahankan milikmu dari serangan. Aliansi bisa terbentuk dan hancur dalam hitungan menit. Server direset secara berkala.
+
+Fitur utama:
+• Survival multiplayer yang keras
+• Sistem bangunan dan penyerbuan
+• Listrik dan jebakan
+=== 7-days-to-die
+Dunia sudah runtuh dan zombi ada di mana-mana. Setiap malam ketujuh, gerombolan besar datang memburumu.
+
+Cari barang di kota terbengkalai, tambang bahan, dan bangun benteng yang sanggup menahan serangan. Hampir semua blok bisa dihancurkan.
+
+Fitur utama:
+• Gabungan survival, crafting, dan tower defense
+• Dunia voxel yang bisa dibentuk
+• Co-op online
+=== no-mans-sky
+Jelajahi galaksi yang dibuat secara prosedural dengan planet, flora, fauna, dan stasiun yang tak terhitung.
+
+Tambang bahan, perbaiki kapal, berdagang, bertempur, dan bangun markas. Terbang dari permukaan planet ke luar angkasa tanpa jeda, sambil mengikuti misteri pusat galaksi.
+
+Fitur utama:
+• Eksplorasi antariksa tanpa batas praktis
+• Multiplayer
+• Banyak pembaruan konten gratis
+=== the-sims-4
+Ciptakan Sim, rancang rumahnya, dan atur hidup mereka sesukamu.
+
+Tentukan kepribadian, karier, hobi, persahabatan, dan keluarga. Emosi memengaruhi tindakan Sim. Mode bangun memudahkanmu mendesain ruangan dari lantai hingga dekorasi.
+
+Fitur utama:
+• Simulasi kehidupan yang bebas
+• Create a Sim yang detail
+• Galeri untuk berbagi kreasi, plus paket ekspansi terpisah
+=== planet-zoo
+Bangun kebun binatang modern yang mengutamakan kesejahteraan satwa.
+
+Rancang habitat sesuai kebutuhan tiap spesies, atur staf dan fasilitas, serta jaga keuangan. Hewannya punya perilaku dan kebutuhan yang perlu kamu perhatikan.
+
+Fitur utama:
+• Manajemen dan simulasi satwa yang rinci
+• Alat bangun yang fleksibel
+• Mode karier, franchise, dan sandbox
+=== planet-coaster
+Wujudkan taman hiburan impian lengkap dengan roller coaster rancanganmu.
+
+Susun lintasan sepotong demi sepotong, hias area dengan tema, dan kelola harga, staf, serta kepuasan pengunjung. Setelah jadi, naiki wahanamu dari sudut pandang penumpang.
+
+Fitur utama:
+• Editor coaster dan dekorasi yang kuat
+• Mode karier, tantangan, dan sandbox
+• Berbagi kreasi dengan komunitas
+=== rimworld
+Tiga penyintas terdampar di planet tepi galaksi. Kamu mengatur koloni mereka.
+
+Tentukan pekerjaan, bangun tempat tinggal, tanam makanan, dan hadapi serangan, penyakit, serta suasana hati kolonis. Pencerita AI menyusun peristiwa sehingga setiap koloni punya kisah unik.
+
+Fitur utama:
+• Simulasi koloni fiksi ilmiah
+• Kolonis dengan sifat dan hubungan
+• Dukungan mod yang besar
+=== oxygen-not-included
+Kelola koloni duplicant di dalam asteroid dan jaga mereka tetap bernapas.
+
+Gali ruang, atur gas, air, suhu, listrik, dan makanan. Sistemnya saling terkait, jadi kesalahan kecil bisa berubah menjadi krisis beberapa puluh siklus kemudian.
+
+Fitur utama:
+• Simulasi koloni bergaya kartun
+• Fisika gas dan cairan
+• Otomasi mendalam
+=== project-zomboid
+Ini adalah cerita bagaimana kamu mati. Di Kentucky yang dilanda zombi, pertanyaannya hanya seberapa lama kamu bertahan.
+
+Perhatikan luka, lapar, lelah, panik, dan kebisingan. Jarah rumah, pasang barikade, bertani, dan perbaiki kendaraan sementara listrik serta air akhirnya padam.
+
+Fitur utama:
+• Survival zombi isometrik yang rinci
+• Sifat dan profesi karakter
+• Multiplayer dan mod
+=== kerbal-space-program
+Pimpin program antariksa milik bangsa Kerbal, makhluk hijau kecil yang penuh semangat.
+
+Rakit roket dan pesawat dari beragam komponen, lalu uji di fisika orbit yang realistis. Mencapai orbit, mendarat di bulan, dan pulang dengan selamat adalah pencapaian yang memuaskan.
+
+Fitur utama:
+• Simulasi penerbangan antariksa yang edukatif
+• Mode sandbox, sains, dan karier
+• Banyak benda langit untuk dikunjungi
+=== microsoft-flight-simulator
+Terbangkan pesawat ke mana saja di Bumi yang dibangun dari data peta dan citra satelit.
+
+Mulai dengan bantuan otomatis atau atur kokpit secara rinci. Cuaca dan lalu lintas udara dapat mengikuti kondisi nyata, sehingga tiap penerbangan terasa berbeda.
+
+Fitur utama:
+• Simulasi penerbangan sangat realistis
+• Beragam pesawat dan bandara
+• Latihan, tantangan, dan penjelajahan bebas
+=== american-truck-simulator
+Bawa truk besar menyusuri jalan raya Amerika Serikat.
+
+Antar muatan antarkota, nikmati pemandangan gurun dan pegunungan, serta patuhi aturan lalu lintas. Penghasilanmu bisa dipakai membeli truk dan membangun perusahaan.
+
+Fitur utama:
+• Truk khas Amerika berlisensi
+• Modifikasi kendaraan
+• Peta bertambah lewat DLC negara bagian
+=== farming-simulator-22
+Kelola pertanian modern dengan mesin asli dari banyak merek.
+
+Tanam dan panen, pelihara hewan, tebang kayu, serta jual hasil produksi. Musim yang berganti memengaruhi jadwal kerjamu.
+
+Fitur utama:
+• Ratusan kendaraan dan alat
+• Rantai produksi
+• Multiplayer kooperatif dan mod
+=== total-war-warhammer-iii
+Perang memperebutkan kekuatan dewa beruang membawa berbagai ras ke Realm of Chaos.
+
+Bangun kekaisaran di peta kampanye berbasis giliran, lalu pimpin ribuan pasukan dalam pertempuran real-time dengan monster, sihir, dan pahlawan legendaris.
+
+Fitur utama:
+• Faksi yang sangat berbeda satu sama lain
+• Demon Prince yang bisa dikustomisasi
+• Multiplayer
+=== total-war-three-kingdoms
+Tiongkok terpecah pada akhir dinasti Han, dan para panglima berebut takhta.
+
+Atur diplomasi, ekonomi, dan hubungan antar tokoh di peta kampanye, lalu pimpin pertempuran real-time. Mode Romance menghadirkan pahlawan setangguh legenda, sedangkan Records lebih historis.
+
+Fitur utama:
+• Strategi bertema Romance of the Three Kingdoms
+• Sistem hubungan karakter
+• Banyak panglima untuk dimainkan
+=== crusader-kings-iii
+Pimpin sebuah dinasti di abad pertengahan selama beberapa generasi.
+
+Atur pernikahan, warisan, intrik, perang, dan agama. Tiap penguasa punya sifat serta tekanan batin, dan ketika ia wafat kamu melanjutkan sebagai pewarisnya.
+
+Fitur utama:
+• Gabungan strategi besar dan RPG
+• Drama keluarga yang tidak terduga
+• Peta luas dari Eropa hingga Asia
+=== europa-universalis-iv
+Kendalikan sebuah negara dari akhir abad pertengahan hingga awal era modern.
+
+Kelola perdagangan, diplomasi, militer, agama, dan penjelajahan. Ratusan negara bisa dimainkan, dan sejarah dapat berjalan sangat berbeda di tanganmu.
+
+Fitur utama:
+• Strategi besar yang mendalam
+• Kolonisasi dan jalur dagang
+• Multiplayer
+=== hearts-of-iron-iv
+Pimpin negara mana pun pada masa Perang Dunia II.
+
+Tentukan fokus nasional, atur produksi industri, rancang divisi, dan gambar garis serangan di peta. Jalur sejarah alternatif juga bisa ditempuh.
+
+Fitur utama:
+• Strategi militer skala global
+• Darat, laut, dan udara
+• Multiplayer dan mod
+=== stellaris
+Mulai dari satu planet, lalu bangun kekaisaran antarbintang.
+
+Rancang spesies dan pemerintahannya, survei sistem bintang, jalin federasi, atau berperang. Anomali dan krisis akhir permainan membuat setiap galaksi punya cerita.
+
+Fitur utama:
+• Strategi besar luar angkasa
+• Kustomisasi spesies luas
+• Galaksi acak
+=== frostpunk
+Dunia membeku, dan kamu memimpin kota terakhir yang mengelilingi generator raksasa.
+
+Kumpulkan batu bara, bangun rumah, dan terbitkan hukum yang sering tidak nyaman. Harapan dan ketidakpuasan warga harus dijaga saat suhu terus turun.
+
+Fitur utama:
+• Pembangunan kota bertahan hidup
+• Pilihan moral yang berat
+• Beberapa skenario
+=== northgard
+Klan Viking tiba di benua baru yang misterius.
+
+Perluas wilayah petak demi petak, tugaskan penduduk, dan bersiap menghadapi musim dingin. Lawan serigala, makhluk mitos, dan klan pesaing.
+
+Fitur utama:
+• Strategi real-time bertema Nordik
+• Beberapa klan dengan keunggulan berbeda
+• Kampanye dan multiplayer
+=== against-the-storm
+Sebagai Viceroy, dirikan permukiman di hutan liar yang diguyur hujan tanpa akhir untuk melayani Ratu.
+
+Penuhi kebutuhan berbagai ras, susun rantai produksi, dan buka glade berbahaya. Setelah satu permukiman selesai, kamu pindah membangun yang berikutnya dengan peningkatan permanen.
+
+Fitur utama:
+• City builder bergaya roguelite
+• Cetak biru dan peta acak
+• Siklus musim yang menantang
+=== battle-brothers
+Pimpin kompi tentara bayaran di dunia abad pertengahan yang suram.
+
+Rekrut orang, lengkapi mereka, terima kontrak, dan bertarung dalam taktik berbasis giliran. Luka bisa permanen dan yang tewas tidak kembali, sementara upah serta makanan harus terus dibayar.
+
+Fitur utama:
+• RPG taktis dengan dunia acak
+• Keahlian dan latar tiap prajurit
+• Ancaman krisis besar
+=== darkest-dungeon
+Kamu mewarisi rumah leluhur yang membangkitkan kengerian di bawah tanahnya.
+
+Susun regu berisi empat pahlawan dan jelajahi ruang bawah tanah dalam pertarungan bergiliran. Selain nyawa, stres mereka harus dijaga karena bisa berujung pada kepanikan.
+
+Fitur utama:
+• RPG roguelike gotik
+• Sistem stres dan sifat
+• Kematian permanen
+=== mount-blade-ii-bannerlord
+Di benua Calradia yang terpecah, bangun klanmu dari nol.
+
+Rekrut pasukan, berdagang, mengabdi pada raja, atau mendirikan kerajaan sendiri. Saat perang, kamu ikut bertarung langsung dengan kontrol arah serangan.
+
+Fitur utama:
+• RPG aksi strategi abad pertengahan
+• Pertempuran dan pengepungan skala besar
+• Mode multiplayer
+=== warhammer-40-000-space-marine-2
+Sebagai Letnan Titus, Space Marine Ultramarines, hadang serbuan Tyranid yang tak terhitung.
+
+Gabungkan tembakan bolter dengan tebasan chainsword untuk membelah gerombolan. Zirah beratmu memberi rasa kekuatan di setiap langkah.
+
+Fitur utama:
+• Aksi orang ketiga yang brutal
+• Kampanye dengan co-op tiga pemain
+• Mode Operations dan PvP
+=== helldivers-2
+Sebarkan demokrasi terkelola di seluruh galaksi sebagai pasukan Helldiver.
+
+Terjun dari orbit, panggil bantuan lewat Stratagem, dan hadapi serangga Terminid serta robot Automaton. Tembakan teman tetap melukai, jadi koordinasi penting.
+
+Fitur utama:
+• Shooter co-op hingga 4 pemain
+• Perang galaksi yang digerakkan komunitas
+• Humor satire
+=== palworld
+Jelajahi dunia berisi makhluk unik bernama Pal.
+
+Tangkap mereka untuk bertarung, ditunggangi, atau membantu bekerja di markas. Di sela itu kamu membangun, bertani, membuat senjata, dan menghadapi sindikat serta bos menara.
+
+Fitur utama:
+• Survival crafting dengan koleksi makhluk
+• Dunia terbuka
+• Multiplayer
+=== black-myth-wukong
+Terinspirasi Perjalanan ke Barat, kamu menjadi Sang Destined One yang menelusuri jejak Sun Wukong.
+
+Bertarung dengan tongkat dalam beberapa gaya, gunakan mantra, dan berubah wujud. Perjalanannya dipenuhi bos yaoguai dengan desain dan kisah yang khas.
+
+Fitur utama:
+• RPG aksi berlatar mitologi Tiongkok
+• Puluhan bos menantang
+• Visual yang sangat detail
+=== monster-hunter-wilds
+Ekspedisi menuju Forbidden Lands, wilayah yang lingkungannya berubah drastis mengikuti siklus cuaca.
+
+Buru monster sambil menunggangi Seikret, bawa dua senjata, dan incar luka pada tubuh buruan untuk serangan lebih kuat. Ekosistemnya hidup dan saling berbenturan.
+
+Fitur utama:
+• Perburuan co-op online
+• Belasan jenis senjata
+• Cuaca ekstrem yang dinamis
+=== hades-ii
+Melinoë, adik Zagreus dan penyihir dunia bawah, bertekad mengalahkan Chronos, sang Titan Waktu.
+
+Gunakan senjata malam, sihir, dan berkah para dewa dalam pertarungan cepat. Dua jalur petualangan, ke dalam dunia bawah dan menuju permukaan, menawarkan tantangan berbeda.
+
+Fitur utama:
+• Sekuel roguelike dari Hades
+• Sistem sihir dan ramuan
+• Karakter bersuara dengan cerita berkembang
+=== hollow-knight-silksong
+Hornet ditawan dan dibawa ke Pharloom, kerajaan asing yang dikuasai sutra dan nyanyian. Ia harus mendaki menuju puncaknya.
+
+Gerakannya lincah dan akrobatik, dengan alat yang bisa dirakit serta misi dari penduduk. Musuh dan bosnya menuntut reaksi cepat.
+
+Fitur utama:
+• Metroidvania gambar tangan
+• Sistem Crest untuk mengubah gaya bertarung
+• Wilayah luas penuh rahasia
+=== clair-obscur-expedition-33
+Setahun sekali, sang Paintress menulis angka di monolitnya dan semua orang seusia itu lenyap. Ekspedisi 33 berangkat untuk menghentikannya.
+
+Pertarungan bergiliran dipadukan dengan menghindar dan menangkis secara real-time. Dunianya terinspirasi Prancis era Belle Époque.
+
+Fitur utama:
+• RPG dengan sistem tempur reaktif
+• Cerita emosional
+• Arah seni yang memikat
+=== lies-of-p
+Di kota Krat yang hancur, boneka bernama P mencari Geppetto sambil melawan boneka yang mengamuk.
+
+Rakit senjata dari bilah dan gagang berbeda, pakai lengan Legion, dan pilih kapan harus berbohong. Pilihan itu memengaruhi sisi kemanusiaanmu.
+
+Fitur utama:
+• Soulslike bertema Pinokio
+• Sistem perakitan senjata
+• Beberapa akhir cerita
+=== nioh-2
+Di Jepang Sengoku yang dipenuhi yokai, kamu pemburu berdarah setengah siluman.
+
+Ganti kuda-kuda tinggi, sedang, dan rendah, atur Ki, serta serap Soul Core untuk memakai kemampuan yokai. Jarahan perlengkapan memberi banyak cara membangun karakter.
+
+Fitur utama:
+• Aksi RPG yang sulit dan cepat
+• Pembuatan karakter
+• Co-op online
+=== dark-souls-remastered
+Di Lordran yang membusuk, sebagai Undead terpilih kamu membunyikan lonceng takdir dan menyingkap nasib api dunia.
+
+Areanya saling terhubung secara cerdik. Bertarunglah dengan hati-hati, istirahat di bonfire, dan pelajari cerita dari deskripsi benda serta percakapan singkat.
+
+Fitur utama:
+• RPG aksi klasik dalam versi remaster
+• Desain dunia yang ikonik
+• PvP dan co-op online
+=== ori-and-the-will-of-the-wisps
+Roh kecil Ori mencari Ku, burung hantu muda yang terpisah darinya, di hutan Niwen yang terluka.
+
+Lompat, dash, berenang, dan bertarung dengan senjata cahaya. Adegan kejar-kejaran serta lukisan latar yang indah mengiringi cerita yang menyentuh.
+
+Fitur utama:
+• Metroidvania yang indah
+• Shard untuk mengatur kemampuan
+• Musik orkestra

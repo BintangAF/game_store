@@ -1,0 +1,369 @@
+=== golf-with-your-friends
+Minigolf ramai-ramai dengan lapangan yang penuh rintangan konyol.
+
+Atur arah dan kekuatan pukulan, hindari jebakan, dan ganggu temanmu lewat power-up.
+
+Fitur utama:
+• Hingga 12 pemain
+• Banyak lapangan bertema
+• Editor level
+=== fall-guys
+Puluhan karakter mungil berlomba melewati rintangan sampai tersisa satu pemenang.
+
+Lari, lompat, dan bertabrakan dalam babak balapan, bertahan, serta permainan tim. Kalah pun tetap mengundang tawa.
+
+Fitur utama:
+• Game pesta online gratis
+• Kostum lucu
+• Ronde yang singkat
+=== overcooked-2
+Memasak bersama di dapur yang kacau.
+
+Potong, masak, sajikan, dan cuci piring sebelum pesanan hangus. Dapurnya bergerak, terbelah, dan berubah, sehingga kamu harus terus berkoordinasi, bahkan dengan melempar bahan.
+
+Fitur utama:
+• Co-op hingga 4 pemain
+• Lokal dan online
+• Mode Versus
+=== human-fall-flat
+Kendalikan Bob, sosok lunak yang berjalan sempoyongan di dunia mimpi.
+
+Raih, tarik, dan panjat untuk memecahkan teka-teki fisika dengan cara apa pun yang berhasil.
+
+Fitur utama:
+• Puzzle fisika yang kocak
+• Co-op online
+• Banyak level dan kostum
+=== gang-beasts
+Perkelahian antar karakter kenyal di arena berbahaya.
+
+Pukul, angkat, dan lempar lawan dari truk berjalan atau atap gedung. Kontrolnya sengaja canggung sehingga hasilnya kocak.
+
+Fitur utama:
+• Game pesta berbasis fisika
+• Multiplayer lokal dan online
+• Arena beragam
+=== brawlhalla
+Game pertarungan platform tempat tujuanmu melempar lawan keluar arena.
+
+Pilih Legend dengan dua senjata khas, lalu kuasai lompatan, hindaran, dan kombo di udara.
+
+Fitur utama:
+• Gratis dimainkan
+• Lintas platform
+• Puluhan Legend
+=== street-fighter-6
+Para petarung dunia kembali dengan sistem Drive yang membuka tangkisan balasan, dash, dan serangan khusus.
+
+Selain pertarungan klasik, World Tour mengajakmu membuat avatar dan menjelajah, sementara Battle Hub menjadi tempat berkumpul online.
+
+Fitur utama:
+• Kontrol Classic dan Modern
+• Netcode rollback
+• Mode latihan lengkap
+=== tekken-8
+Kisah pertikaian darah Mishima berlanjut antara Jin Kazama dan ayahnya, Kazuya.
+
+Sistem Heat mendorong gaya bermain agresif dalam pertarungan 3D dengan ratusan jurus.
+
+Fitur utama:
+• Puluhan petarung
+• Mode cerita dan Arcade Quest
+• Pertandingan online berperingkat
+=== mortal-kombat-11
+Kronika, penguasa waktu, mengacaukan sejarah dan mempertemukan petarung dari masa lalu serta masa kini.
+
+Susun variasi karakter, gunakan Fatal Blow, dan tutup dengan Fatality yang brutal. Khusus pemain dewasa.
+
+Fitur utama:
+• Mode cerita sinematik
+• Kustomisasi petarung
+• Pertarungan online
+=== minecraft
+Dunia balok tanpa batas tempat kamu bebas membangun apa pun.
+
+Tambang bahan, buat alat, dirikan rumah, dan bertahan dari monster di malam hari. Jelajahi Nether dan End, atau berkreasi tanpa batas di Creative Mode.
+
+Fitur utama:
+• Sandbox untuk semua usia
+• Redstone untuk membuat mesin
+• Multiplayer dan server komunitas
+=== fortnite
+Terjun ke pulau, kumpulkan senjata, dan jadilah yang terakhir bertahan.
+
+Bangun dinding dan tangga dalam hitungan detik, atau pilih mode Zero Build tanpa bangunan. Ada pula pengalaman buatan kreator.
+
+Fitur utama:
+• Gratis dimainkan
+• Musim dan acara yang berganti
+• Lintas platform
+=== league-of-legends
+Dua tim berisi lima champion bertarung untuk menghancurkan Nexus lawan.
+
+Pilih peran di lane atau jungle, kumpulkan gold, beli item, dan rebut objektif seperti Dragon serta Baron.
+
+Fitur utama:
+• MOBA gratis
+• Lebih dari seratus champion
+• Kompetisi berperingkat dan esports
+=== valorant
+Lima lawan lima: satu tim memasang Spike, tim lain menghentikannya.
+
+Bidikan presisi dipadukan dengan kemampuan unik tiap Agent untuk mengintai, menghalangi pandangan, dan menguasai area.
+
+Fitur utama:
+• FPS taktis gratis
+• Banyak Agent dengan peran berbeda
+• Sistem ekonomi per ronde
+=== deep-rock-galactic
+Kurcaci penambang antariksa turun ke gua planet Hoxxes untuk menggali mineral dan melawan serangga.
+
+Empat kelas punya alat yang saling melengkapi. Gua sepenuhnya bisa digali sehingga jalur dibuat sendiri.
+
+Fitur utama:
+• Co-op hingga 4 pemain
+• Gua prosedural
+• Beragam misi
+=== payday-2
+Rancang dan jalankan perampokan bersama geng bertopeng.
+
+Masuk diam-diam atau bertahan dari gempuran polisi saat rencana berantakan. Hasil rampokan dipakai untuk senjata dan keahlian.
+
+Fitur utama:
+• FPS co-op hingga 4 pemain
+• Banyak heist
+• Pohon keahlian
+=== killing-floor-2
+Tahan gelombang makhluk hasil eksperimen bernama Zed, lalu hadapi bos di akhir.
+
+Di antara gelombang, belanja amunisi dan senjata. Kelas perk naik level sesuai gaya bermain.
+
+Fitur utama:
+• FPS co-op hingga 6 pemain
+• Efek gore yang eksplisit
+• Mode Versus Survival
+=== sea-of-thieves
+Jadilah bajak laut di lautan luas bersama kru.
+
+Atur layar, baca peta harta, tembakkan meriam, dan pertahankan jarahan sampai pelabuhan. Kru lain bisa menjadi kawan atau lawan.
+
+Fitur utama:
+• Petualangan online bersama
+• Kapal yang dikendalikan secara manual
+• Kampanye Tall Tales
+=== grounded
+Empat remaja menyusut seukuran semut di halaman belakang rumah.
+
+Buat alat dari rumput dan kerikil, bangun markas, serta hadapi laba-laba dan serangga lain sambil mencari cara kembali normal.
+
+Fitur utama:
+• Survival dengan cerita
+• Co-op hingga 4 pemain
+• Mode ramah arachnofobia
+=== raft
+Hanyut di lautan dengan rakit kecil dan sebuah kait.
+
+Tangkap puing, perluas rakit, saring air, dan usir hiu. Pulau dan sinyal radio menuntunmu pada cerita tentang dunia yang tenggelam.
+
+Fitur utama:
+• Survival laut
+• Pembangunan rakit bebas
+• Co-op online
+=== core-keeper
+Terbangun di gua kuno di sekitar Core yang meredup.
+
+Gali terowongan, bertani, memancing, memasak, dan lawan bos raksasa untuk menghidupkan kembali sumber tenaga itu.
+
+Fitur utama:
+• Sandbox penambangan 2D
+• Banyak bioma
+• Co-op hingga 8 pemain
+=== resident-evil-3
+Jill Valentine berusaha keluar dari Raccoon City sementara Nemesis terus memburunya.
+
+Hindari serangan pada saat yang tepat, hemat persediaan, dan bekerja sama dengan Carlos, anggota pasukan bayaran Umbrella.
+
+Fitur utama:
+• Remake dengan tempo aksi cepat
+• Survival horror
+• Visual modern
+=== devil-may-cry-5
+Pohon iblis tumbuh di Red Grave City, dan Nero, Dante, serta V turun tangan.
+
+Raih peringkat gaya dengan kombo pedang, pistol, lengan mekanik Devil Breaker, atau makhluk panggilan V.
+
+Fitur utama:
+• Aksi stylish
+• Tiga karakter berbeda
+• Musik dinamis
+=== monster-hunter-rise
+Desa Kamura terancam Rampage, serbuan monster besar-besaran.
+
+Gunakan Wirebug untuk melesat di udara dan tunggangi Palamute untuk mengejar buruan.
+
+Fitur utama:
+• Perburuan yang lincah
+• Co-op hingga 4 pemain
+• Belasan senjata
+=== sniper-elite-5
+Prancis 1944. Penembak jitu Karl Fairburne membongkar rencana rahasia Nazi bernama Operation Kraken.
+
+Perhitungkan angin dan jarak, pilih rute menyusup, dan saksikan Kill Cam saat tembakan mengenai sasaran.
+
+Fitur utama:
+• Shooter taktis dengan peta luas
+• Kampanye co-op
+• Mode Invasion
+=== hitman-world-of-assassination
+Agen 47 menjalankan kontrak pembunuhan di lokasi mewah seluruh dunia.
+
+Menyamar, pelajari rutinitas sasaran, dan rancang kecelakaan yang rapi. Satu peta menyimpan banyak cara.
+
+Fitur utama:
+• Sandbox stealth
+• Kumpulan lokasi dari trilogi modern
+• Kontrak dan target tambahan
+=== prey
+Morgan Yu terbangun di stasiun luar angkasa Talos I yang diserbu alien Typhon.
+
+Gunakan senjata, alat GLOO Cannon, dan kekuatan alien untuk mencari jalan sendiri. Waspadai benda biasa yang ternyata musuh.
+
+Fitur utama:
+• Immersive sim fiksi ilmiah
+• Banyak cara menyelesaikan masalah
+• Misteri identitas
+=== deathloop
+Colt terjebak dalam hari yang berulang di pulau Blackreef. Untuk memutusnya ia harus menyingkirkan delapan target sebelum tengah malam.
+
+Kumpulkan informasi dari tiap putaran, sementara Julianna memburumu.
+
+Fitur utama:
+• FPS dengan teka-teki waktu
+• Kekuatan supranatural
+• Invasi oleh pemain lain
+=== dishonored-2
+Takhta Emily Kaldwin direbut. Pilih Emily atau Corvo untuk mendapatkannya kembali dari kota Karnaca.
+
+Menyelinap tanpa membunuh atau menyerang terbuka, dengan kekuatan supranatural yang bisa dipadukan.
+
+Fitur utama:
+• Aksi stealth
+• Desain level yang brilian
+• Dunia bereaksi terhadap tindakanmu
+=== stray
+Seekor kucing liar terjatuh ke kota bawah tanah yang dihuni robot.
+
+Lompat di atap, cakar sofa, dan bekerja sama dengan drone B-12 untuk mencari jalan keluar.
+
+Fitur utama:
+• Petualangan dari sudut pandang kucing
+• Kota neon yang atmosferis
+• Teka-teki ringan
+=== hi-fi-rush
+Chai, pemuda yang pemutar musiknya tertanam di dada, melawan korporasi robotika.
+
+Seluruh dunia bergerak mengikuti irama. Serangan yang pas dengan ketukan lebih kuat, didukung teman-teman seperjuangan.
+
+Fitur utama:
+• Aksi ritme penuh warna
+• Gaya visual kartun
+• Soundtrack rock
+=== persona-3-reload
+Siswa pindahan menemukan Dark Hour, jam tersembunyi di antara satu hari dan berikutnya, lalu bergabung dengan SEES.
+
+Jalani sekolah di siang hari dan daki menara Tartarus di malam hari dengan pertarungan bergiliran.
+
+Fitur utama:
+• Remake dari Persona 3
+• Social Link
+• Tema hidup dan kematian
+=== octopath-traveler
+Delapan pengelana dengan tujuan masing-masing menjelajahi benua Orsterra.
+
+Mulai dari tokoh mana pun. Pertarungan bergiliran memakai sistem Break dan Boost.
+
+Fitur utama:
+• JRPG bergaya HD-2D
+• Delapan cerita
+• Aksi khusus tiap tokoh
+=== slime-rancher
+Beatrix LeBeau pindah ke planet jauh untuk beternak slime.
+
+Sedot, pelihara, dan beri makan mereka, jual plort yang dihasilkan, lalu perluas peternakan. Gabungan slime bisa menimbulkan kekacauan.
+
+Fitur utama:
+• Simulasi peternakan yang ceria
+• Eksplorasi
+• Ramah semua usia
+=== two-point-hospital
+Bangun rumah sakit untuk penyakit yang tidak masuk akal.
+
+Rancang ruangan, rekrut staf, dan jaga keuangan sambil merawat pasien berkepala bohlam dan keanehan lainnya.
+
+Fitur utama:
+• Manajemen dengan humor Inggris
+• Penerus semangat Theme Hospital
+• Banyak rumah sakit untuk dikelola
+=== prison-architect
+Rancang dan kelola penjara keamanan maksimum.
+
+Bangun sel, kantin, dan fasilitas, atur petugas, serta cegah kerusuhan dan pelarian.
+
+Fitur utama:
+• Simulasi manajemen mendalam
+• Kebutuhan tiap narapidana
+• Mode cerita dan sandbox
+=== shovel-knight-treasure-trove
+Ksatria bersekop menantang Order of No Quarter demi menyelamatkan rekannya.
+
+Gali, pantulkan diri di atas musuh, dan cari harta dalam level bergaya 8-bit.
+
+Fitur utama:
+• Kumpulan beberapa kampanye Shovel Knight
+• Platformer retro
+• Musik chiptune
+=== ghostrunner
+Di menara Dharma, menara terakhir umat manusia, kamu pendekar siber yang mendaki untuk membalas sang penguasa.
+
+Satu pukulan mematikan. Berlari di dinding, memperlambat waktu, dan menebas musuh.
+
+Fitur utama:
+• Aksi parkour orang pertama
+• Ulang instan
+• Nuansa cyberpunk
+=== dragon-quest-xi-s-echoes-of-an-elusive-age
+Seorang pemuda yang ditakdirkan menjadi Luminary justru diburu sebagai pembawa petaka.
+
+Bentuk kelompok, bertarung bergiliran, dan jelajahi dunia cerah dengan desain karakter Akira Toriyama.
+
+Fitur utama:
+• JRPG klasik
+• Mode 2D 16-bit
+• Cerita panjang dan konten tambahan
+=== portal
+Chell terbangun di laboratorium Aperture Science dan dipandu GLaDOS menjalani serangkaian uji.
+
+Buat dua portal yang terhubung untuk berpindah dan melontarkan diri. Singkat, cerdas, dan penuh humor kering.
+
+Fitur utama:
+• Teka-teki orang pertama
+• Mekanik portal yang revolusioner
+• Antagonis yang tak terlupakan
+=== black-mesa
+Gordon Freeman, ilmuwan di fasilitas Black Mesa, memicu bencana yang membuka gerbang ke dunia lain.
+
+Ini adalah pembuatan ulang Half-Life oleh penggemar, dengan grafis, suara, dan level Xen yang dibangun kembali.
+
+Fitur utama:
+• FPS fiksi ilmiah
+• Level Xen diperluas
+• Mode multiplayer
+=== garrys-mod
+Sandbox fisika tanpa tujuan baku.
+
+Munculkan benda, las menjadi kendaraan, atur pose karakter, atau masuk ke server dengan mode buatan komunitas seperti Prop Hunt.
+
+Fitur utama:
+• Kreativitas bebas
+• Ribuan addon
+• Scripting Lua

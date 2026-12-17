@@ -26,6 +26,8 @@ class DatabaseSeeder extends Seeder
         // dan lewati data factory di bawah. Hapus blok ini untuk kembali ke data factory.
         if (is_file(database_path('seeders/data/store.json'))) {
             $this->call(StoreDataSeeder::class);
+            // Timpa deskripsi game dengan versi bahasa Inggris yang lengkap (harus setelah StoreDataSeeder)
+            $this->call(GameDescriptionSeeder::class);
             \App\Services\OrderFulfillment::backfillLibraries();
 
             return;
