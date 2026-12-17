@@ -26725,6 +26725,30 @@
             "payment_ref": null,
             "snap_token": null,
             "paid_at": null
+        },
+        {
+            "order_id": 1892,
+            "total_amount": 189000,
+            "status": "paid",
+            "payment_method": "card",
+            "user_id": 2,
+            "created_at": "2026-12-17 21:24:31",
+            "updated_at": "2026-12-17 21:25:03",
+            "payment_ref": "GS-1892-1797542671",
+            "snap_token": null,
+            "paid_at": "2026-12-17 21:25:03"
+        },
+        {
+            "order_id": 1893,
+            "total_amount": 285000,
+            "status": "paid",
+            "payment_method": "card",
+            "user_id": 2,
+            "created_at": "2026-12-17 21:31:16",
+            "updated_at": "2026-12-17 21:31:37",
+            "payment_ref": "GS-1893-1797543076",
+            "snap_token": null,
+            "paid_at": "2026-12-17 21:31:37"
         }
     ],
     "order_items": [
@@ -69471,6 +69495,22 @@
             "price_at_purchase": 329000,
             "created_at": "2026-09-28 16:08:36",
             "updated_at": "2026-09-28 16:08:36"
+        },
+        {
+            "id": 7332,
+            "order_id": 1892,
+            "game_id": 1,
+            "price_at_purchase": 189000,
+            "created_at": "2026-12-17 21:24:31",
+            "updated_at": "2026-12-17 21:24:31"
+        },
+        {
+            "id": 7333,
+            "order_id": 1893,
+            "game_id": 114,
+            "price_at_purchase": 285000,
+            "created_at": "2026-12-17 21:31:16",
+            "updated_at": "2026-12-17 21:31:16"
         }
     ],
     "reviews": [
@@ -97565,13 +97605,6 @@
             "updated_at": "2026-11-28 09:15:22"
         },
         {
-            "wishlist_id": 645,
-            "user_id": 2,
-            "game_id": 114,
-            "created_at": "2026-11-29 14:35:39",
-            "updated_at": "2026-11-29 14:35:39"
-        },
-        {
             "wishlist_id": 646,
             "user_id": 68,
             "game_id": 245,
@@ -100554,20 +100587,6 @@
             "game_id": 90,
             "created_at": "2026-11-27 10:50:57",
             "updated_at": "2026-11-27 10:50:57"
-        },
-        {
-            "cart_id": 360,
-            "user_id": 2,
-            "game_id": 149,
-            "created_at": "2026-11-29 15:27:23",
-            "updated_at": "2026-11-29 15:27:23"
-        },
-        {
-            "cart_id": 361,
-            "user_id": 2,
-            "game_id": 148,
-            "created_at": "2026-11-29 15:27:35",
-            "updated_at": "2026-11-29 15:27:35"
         },
         {
             "cart_id": 362,
@@ -141442,6 +141461,22 @@
             "order_id": 1891,
             "created_at": "2026-09-28 16:08:36",
             "updated_at": "2026-09-28 16:08:36"
+        },
+        {
+            "id": 11884,
+            "user_id": 2,
+            "game_id": 1,
+            "order_id": 1892,
+            "created_at": "2026-12-17 21:25:03",
+            "updated_at": "2026-12-17 21:25:03"
+        },
+        {
+            "id": 11885,
+            "user_id": 2,
+            "game_id": 114,
+            "order_id": 1893,
+            "created_at": "2026-12-17 21:31:37",
+            "updated_at": "2026-12-17 21:31:37"
         }
     ]
 }
