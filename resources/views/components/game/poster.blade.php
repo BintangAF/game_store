@@ -10,6 +10,7 @@
     {{-- Tombol harga di bawah gambar --}}
     <a href="{{ route('games.show', $game->slug) }}"
        class="mt-1.5 flex items-center justify-end self-end rounded-sm bg-header-top px-2 py-1 transition hover:ring-1 hover:ring-line-accent">
+        <span class="sr-only">{{ $game->game_title }}:</span>
         <x-game.price :game="$game" class="justify-end [&_span]:text-[14px]" />
     </a>
 

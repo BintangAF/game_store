@@ -5,7 +5,7 @@
             <p class="mt-3">&copy; {{ date('Y') }} Final project for the PBP course.</p>
         </div>
         <div>
-            <h3 class="mb-2 text-xs font-extrabold uppercase tracking-[2px] text-accent-2">Store</h3>
+            <h3 class="mb-2 text-xs font-extrabold uppercase tracking-[2px] text-accent-2-light">Store</h3>
             <ul class="space-y-1">
                 <li><a href="{{ route('home') }}" class="hover:text-fg">Home</a></li>
                 <li><a href="{{ route('search') }}" class="hover:text-fg">All games</a></li>
@@ -13,7 +13,7 @@
             </ul>
         </div>
         <div>
-            <h3 class="mb-2 text-xs font-extrabold uppercase tracking-[2px] text-accent-2">Account</h3>
+            <h3 class="mb-2 text-xs font-extrabold uppercase tracking-[2px] text-accent-2-light">Account</h3>
                 <ul class="space-y-1">
                     @auth
                         <li><a href="{{ route('profile') }}" class="hover:text-fg">My profile</a></li>
@@ -25,7 +25,7 @@
                 </ul>
         </div>
         <div>
-            <h3 class="mb-2 text-xs font-extrabold uppercase tracking-[2px] text-accent-2">Info</h3>
+            <h3 class="mb-2 text-xs font-extrabold uppercase tracking-[2px] text-accent-2-light">Info</h3>
             <ul class="space-y-1">
                 <li><a href="{{ route('about') }}" class="hover:text-fg">About</a></li>
             </ul>

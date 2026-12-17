@@ -27,7 +27,6 @@ class AdminPanelProvider extends PanelProvider
             ->path('admin')
             ->authGuard('admin') // menggunakan guard admin
             ->login()
-            ->favicon(asset('icon-192.png'))
             ->colors([
                 'primary' => Color::Amber,
             ])

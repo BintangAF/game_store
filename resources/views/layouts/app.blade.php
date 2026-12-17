@@ -3,8 +3,8 @@
 <head>
     @include('partials.head')
 </head>
-<body data-js="game-tip hero-video" class="flex min-h-screen flex-col bg-base font-sansation text-fg antialiased">
-    <input id="drawer-toggle" type="checkbox" class="peer sr-only">
+<body data-js="game-tip hero-video" class="flex min-h-screen flex-col bg-page font-sansation text-fg antialiased">
+    <input id="drawer-toggle" type="checkbox" class="peer sr-only md:hidden">
     @include('partials.header.mobile-drawer')
 
     <header class="relative z-30 md:sticky md:top-0" data-js="header-scroll">

@@ -4,10 +4,26 @@
           .'data-[state=1]:border-accent-2 data-[state=1]:bg-accent-2 data-[state=1]:text-deep '
           .'data-[state=2]:border-accent/50 data-[state=2]:bg-accent/15 data-[state=2]:text-accent-soft data-[state=2]:line-through';
     $head = 'mb-2 flex items-center gap-3 text-sm font-bold text-fg after:h-px after:flex-1 after:bg-line';
+    $activeCount = count($filters['category'] ?? []) + count($filters['category_not'] ?? [])
+        + count($filters['tag'] ?? []) + count($filters['tag_not'] ?? [])
+        + collect(['q', 'os', 'min_rating', 'max_price'])->filter(fn ($key) => filled($filters[$key] ?? null))->count();
 @endphp
 <form method="GET" action="{{ route('search') }}" data-js="tag-filter">
-    <x-ui.panel>
-        <h2 class="mb-3 text-lg font-black">Filter</h2>
+    <input id="filter-toggle" type="checkbox" class="peer sr-only lg:hidden">
+    <label for="filter-toggle" class="relative inline-flex size-11 cursor-pointer items-center justify-center rounded-md bg-fg/20 text-fg shadow-elev transition hover:bg-fg/30 peer-focus-visible:outline-2 peer-focus-visible:outline-accent-2 lg:hidden">
+        <x-ui.icon name="filter" class="size-6" /><span class="sr-only">Open filter</span>
+        @if ($activeCount)
+            <span class="absolute -right-1.5 -top-1.5 grid min-w-5 place-items-center rounded-full bg-accent-2 px-1 text-[0.7rem] font-bold leading-5 text-deep">{{ $activeCount }}</span>
+        @endif
+    </label>
+
+    <label for="filter-toggle" class="fixed inset-0 z-40 hidden bg-deep/70 backdrop-blur-sm peer-checked:block lg:hidden" aria-hidden="true"></label>
+
+    <x-ui.panel class="max-lg:fixed max-lg:inset-x-3 max-lg:bottom-3 max-lg:top-16 max-lg:z-50 max-lg:hidden max-lg:overflow-y-auto max-lg:overscroll-contain max-lg:bg-page max-lg:peer-checked:block">
+        <div class="mb-3 flex items-center justify-between gap-3">
+            <h2 class="text-lg font-black">Filter</h2>
+            <label for="filter-toggle" class="cursor-pointer text-soft hover:text-fg lg:hidden"><x-ui.icon name="close" class="size-6" /><span class="sr-only">Close filter</span></label>
+        </div>
         <x-form.input name="q" label="Keywords" :value="$filters['q'] ?? null" />
 
         <x-form.select name="sort" label="Sort by"
@@ -20,7 +36,7 @@
             <p class="mt-1.5 text-[0.7rem] leading-snug text-soft">Click once to include, twice to exclude, three times to clear.</p>
         </div>
 
-        <div class="mb-3 max-h-72 space-y-4 overflow-y-auto pr-1">
+        <div class="mb-3 space-y-4 pr-1 lg:max-h-72 lg:overflow-y-auto">
             <div>
                 <p class="{{ $head }}">Categories</p>
                 <div class="flex flex-wrap gap-1.5">
@@ -47,7 +63,7 @@
                        :options="['4.5' => '4.5 and up', '4' => '4 and up', '3.5' => '3.5 and up', '3' => '3 and up']" :selected="$filters['min_rating'] ?? null" />
         <x-form.input name="max_price" label="Maximum price (Rp)" type="number" :value="$filters['max_price'] ?? null" />
 
-        <div class="flex gap-2">
+        <div class="flex gap-2 max-lg:sticky max-lg:bottom-0 max-lg:-mx-5 max-lg:-mb-5 max-lg:mt-4 max-lg:border-t max-lg:border-line max-lg:bg-page max-lg:p-4">
             <x-ui.button type="submit" class="flex-1">Search</x-ui.button>
             <x-ui.button :href="route('search')" variant="ghost">Reset</x-ui.button>
         </div>
