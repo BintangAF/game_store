@@ -20,7 +20,8 @@ return new class extends Migration {
                 table: 'roles',
                 column: 'role_id',
                 indexName: 'users_role_id'
-            )->cascadeOnDelete();
+            )->cascadeOnUpdate()
+            ->restrictOnDelete();
             $table->rememberToken();
             $table->timestamps();
         });
