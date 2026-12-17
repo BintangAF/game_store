@@ -7,22 +7,13 @@ use App\Models\OrderItem;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Cache;
 
-/**
- * Pemberitahuan yang bergeser di header (komponen ui/ticker).
- * Dua jenis: game yang banyak dimiliki orang, dan game yang segera rilis.
- *
- * Bentuk tiap item (dibaca view lewat $headerNotices):
- *   ['label' => 'Popular', 'tone' => 'green', 'text' => '12 people own Game 1', 'href' => url]
- */
 class HeaderNotices
 {
     private const CACHE_KEY = 'header_notices_v2';
-    private const CACHE_SECONDS = 600; // hitung ulang tiap 10 menit, bukan di setiap halaman
+    private const CACHE_SECONDS = 600;
 
     public static function get(): array
     {
-        // Yang disimpan di cache hanya data mentah. Alamat (URL) dibuat setiap request
-        // supaya tidak terkunci pada host tertentu (localhost atau 127.0.0.1).
         $raw = Cache::remember(self::CACHE_KEY, self::CACHE_SECONDS, fn () => self::build());
 
         return array_map(function (array $notice) {
@@ -38,7 +29,6 @@ class HeaderNotices
         return self::interleave(self::popular(), self::upcoming());
     }
 
-    /** Game dengan pembeli terbanyak (hitung pengguna berbeda dari pesanan berstatus paid). */
     private static function popular(): array
     {
         $rows = OrderItem::query()
@@ -69,7 +59,6 @@ class HeaderNotices
         return $notices;
     }
 
-    /** Game yang tanggal rilisnya masih di depan, yang terdekat lebih dulu. */
     private static function upcoming(): array
     {
         $today = Carbon::today();
@@ -93,7 +82,6 @@ class HeaderNotices
             ->all();
     }
 
-    /** Selang-seling dua daftar supaya kedua jenis pemberitahuan bergantian muncul. */
     private static function interleave(array $a, array $b): array
     {
         $result = [];

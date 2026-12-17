@@ -7,17 +7,8 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Schema;
 
-/**
- * Mengisi database dari file JSON di database/seeders/data/:
- *   store.json  katalog (role, kategori, tag, OS, game, gambar, relasi)
- *   demo.json   data contoh (user, pesanan, ulasan, wishlist, keranjang); dilewati bila SEED_DEMO=false
- *
- * Aman dijalankan di SQLite maupun MySQL, dan aman diulang: baris yang id-nya sudah ada diperbarui,
- * bukan digandakan. File JSON dibuat oleh `php artisan store:export`.
- */
 class StoreDataSeeder extends Seeder
 {
-    /** Kolom kunci tiap tabel. Tabel yang tidak tercantum memakai "id". */
     private const KEYS = [
         'roles' => 'role_id',
         'categories' => 'category_id',
@@ -52,7 +43,6 @@ class StoreDataSeeder extends Seeder
 
         $data = json_decode(File::get($path), true, 512, JSON_THROW_ON_ERROR);
 
-        // Urutan tabel di dalam file sudah benar (induk dulu, baru relasi), jadi foreign key aman.
         foreach ($data as $table => $rows) {
             if ($rows === []) {
                 continue;
@@ -64,7 +54,6 @@ class StoreDataSeeder extends Seeder
                 continue;
             }
 
-            // Hanya kolom yang ada di database ini yang diisi, supaya skema yang sedikit berbeda tidak membuat error.
             $columns = Schema::getColumnListing($table);
             $key = self::KEYS[$table] ?? 'id';
 
@@ -82,7 +71,6 @@ class StoreDataSeeder extends Seeder
             $rows = array_map(fn (array $row) => array_intersect_key($row, array_flip($columns)), $rows);
             $update = array_values(array_diff(array_keys($rows[0]), [$key]));
 
-            // Batas jumlah parameter per query SQLite memaksa data dipotong per kelompok.
             $chunk = max(1, intdiv(900, count($rows[0])));
 
             DB::transaction(function () use ($table, $rows, $key, $update, $chunk) {

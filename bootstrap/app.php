@@ -12,7 +12,6 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        // Notifikasi pembayaran Midtrans datang dari server Midtrans (tanpa token CSRF)
         $middleware->validateCsrfTokens(except: [
             'midtrans/notification',
         ]);

@@ -12,7 +12,6 @@ use Illuminate\Validation\Rules\Password;
 
 class PasswordResetController extends Controller
 {
-    /** Jeda minimal (detik) sebelum tautan reset boleh diminta lagi untuk email yang sama. */
     public const COOLDOWN = 60;
 
     public static function cooldownKey(string $email): string
@@ -20,7 +19,6 @@ class PasswordResetController extends Controller
         return 'password-reset-link:'.Str::lower(trim($email));
     }
 
-    /** Sisa detik sebelum boleh minta tautan lagi (0 = boleh sekarang). Sama untuk email terdaftar maupun tidak. */
     public static function secondsLeft(string $email): int
     {
         $key = self::cooldownKey($email);
@@ -54,7 +52,6 @@ class PasswordResetController extends Controller
         PasswordBroker::sendResetLink(['email' => $data['email']]);
         self::startCooldown($data['email']);
 
-        // Jawaban sama untuk email terdaftar atau tidak, supaya email orang lain tidak bisa ditebak
         $message = 'If that email is registered, we have sent a password reset link to it.';
 
         return $request->expectsJson()
@@ -91,7 +88,6 @@ class PasswordResetController extends Controller
         );
 
         if ($status === PasswordBroker::PASSWORD_RESET) {
-            // User yang sedang login (reset lewat halaman Account details) tetap login.
             if (auth()->check()) {
                 return redirect()->route('account')->with('status', 'Your password has been reset.');
             }

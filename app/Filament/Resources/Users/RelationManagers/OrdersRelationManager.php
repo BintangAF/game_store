@@ -49,7 +49,6 @@ class OrdersRelationManager extends RelationManager
             ->recordUrl(fn (Order $record): string => OrderResource::getUrl('edit', ['record' => $record]))
             ->recordActions([
                 OrdersTable::markPaidAction(),
-                // OrdersTable::refundAction(),
                 Action::make('manage')
                     ->label('Manage')
                     ->icon(Heroicon::OutlinedPencilSquare)

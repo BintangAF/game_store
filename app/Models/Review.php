@@ -15,7 +15,6 @@ class Review extends Model
 {
     use HasFactory;
 
-    // Relasi Many to One
     public function user()
     {
         return $this->belongsTo(User::class, 'user_id');

@@ -165,7 +165,7 @@ class GameForm
                     ->preserveFilenames()
                     ->deletable()
                     ->deleteUploadedFileUsing(self::deleteGameFile())
-                    ->maxSize(2048), // 2 MB
+                    ->maxSize(2048),
             ]);
     }
 

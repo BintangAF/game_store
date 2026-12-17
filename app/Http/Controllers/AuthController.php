@@ -23,19 +23,14 @@ class AuthController extends Controller
             'password' => ['required', 'string'],
         ]);
 
-        // Kolom "login" boleh email atau username
         $field = filter_var($data['login'], FILTER_VALIDATE_EMAIL) ? 'email' : 'username';
 
-        // cek apakah user dengan username atau email tersebut ada
-        // dan jika ada, ambil password nya
         if (
             $ori_password = DB::table('users')
             ->where($field, $data['login'])
             ->value('password')
         ) {
-            // cek kecocokan hash password inputan dan password dari database
             if (Hash::check($data['password'], $ori_password)) {
-                // jika cocok ambil role_id nya
                 $role_id = DB::table('users')->where($field, $data['login'])->value('role_id');
 
                 if ($role_id == 1) {
@@ -59,7 +54,6 @@ class AuthController extends Controller
             return redirect()->intended(route('home'));
         }
 
-        // jika Auth::attempt gagal (email / password salah)
         return back()->withErrors(['login' => 'Incorrect email/username or password'])->onlyInput('login');
     }
 
@@ -79,8 +73,8 @@ class AuthController extends Controller
         $user = User::create([
             'username' => $data['username'],
             'email' => $data['email'],
-            'password' => $data['password'], // di-hash otomatis oleh cast 'hashed'
-            'role_id' => 2,                  // 2 = user (lihat RoleSeeder)
+            'password' => $data['password'],
+            'role_id' => 2,
         ]);
 
         $user->sendEmailVerificationNotification();

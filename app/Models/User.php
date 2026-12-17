@@ -22,11 +22,6 @@ class User extends Authenticatable implements FilamentUser, HasName, MustVerifyE
     use HasFactory;
     use Notifiable;
 
-    /**
-     * Get the attributes that should be cast.
-     *
-     * @return array<string, string>
-     */
     protected function casts(): array
     {
         return [
@@ -35,19 +30,16 @@ class User extends Authenticatable implements FilamentUser, HasName, MustVerifyE
         ];
     }
 
-    // mengatur user yang bisa mengakses panel admin
     public function canAccessPanel(Panel $panel): bool
     {
         return $this->role?->role_name === 'admin';
     }
 
-    // mengatur nama yang ditampilkan di panel admin
     public function getFilamentName(): string
     {
         return $this->username;
     }
 
-    // Relasi One to Many
     public function cart()
     {
         return $this->hasMany(Cart::class, 'user_id');

@@ -1,10 +1,5 @@
 <?php
 
-/*
-  Data contoh untuk preview (milik frontend).
-  Bentuk objek mengikuti ERD, jadi view tidak perlu diubah saat controller memakai model asli.
-*/
-
 use Illuminate\Support\Carbon;
 
 if (! function_exists('pv_game')) {

@@ -12,17 +12,10 @@ use App\Models\Wishlist;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
-/**
- * Satu-satunya tempat yang mengubah status order dan mengisi/mencabut library.
- * Semua method aman dipanggil berulang (idempotent): webhook, cek status, dan tombol kembali dari Midtrans
- * bisa datang bersamaan tanpa membuat library ganda.
- */
 class OrderFulfillment
 {
-    /** Order pending yang tidak dibayar sampai batas ini dianggap gagal (harus > MidtransService::EXPIRY_MINUTES). */
     public const PENDING_TTL_MINUTES = 120;
 
-    /** Pembayaran diterima: order paid, game masuk library, keranjang dan wishlist dibersihkan. */
     public static function markPaid(Order $order): Order
     {
         return DB::transaction(function () use ($order) {
@@ -32,7 +25,6 @@ class OrderFulfillment
                 return $locked;
             }
 
-            // Uang sudah masuk: boleh dari pending maupun failed (mis. order dibatalkan lokal tapi VA tetap dibayar)
             if ($locked->status !== 'paid') {
                 $locked->forceFill(['status' => 'paid', 'paid_at' => now(), 'snap_token' => null])->save();
             }
@@ -53,7 +45,6 @@ class OrderFulfillment
         });
     }
 
-    /** Pembayaran gagal/dibatalkan/kedaluwarsa: order failed, library TIDAK diisi. Hanya berlaku untuk order pending. */
     public static function markFailed(Order $order): Order
     {
         return DB::transaction(function () use ($order) {
@@ -67,7 +58,6 @@ class OrderFulfillment
         });
     }
 
-    /** Uang dikembalikan: order refunded dan game dari order ini dicabut dari library. */
     public static function markRefunded(Order $order): Order
     {
         return DB::transaction(function () use ($order) {
@@ -82,7 +72,6 @@ class OrderFulfillment
         });
     }
 
-    /** Klaim game gratis: dibuat order paid senilai 0 (tercatat di riwayat transaksi) + masuk library. */
     public static function claimFree(User $user, Game $game): Order
     {
         return DB::transaction(function () use ($user, $game) {
@@ -103,7 +92,6 @@ class OrderFulfillment
         });
     }
 
-    /** Order pending yang sudah lewat batas waktu dianggap gagal. */
     public static function expireStale(?int $userId = null): int
     {
         return Order::where('status', 'pending')
@@ -112,9 +100,6 @@ class OrderFulfillment
             ->update(['status' => 'failed', 'snap_token' => null]);
     }
 
-    /**
-     * Isi tabel libraries dari order paid yang sudah ada (data lama / hasil seed). Aman dijalankan berulang.
-     */
     public static function backfillLibraries(): void
     {
         if (! Schema::hasTable('libraries')) {

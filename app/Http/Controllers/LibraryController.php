@@ -9,10 +9,6 @@ use Illuminate\Http\Request;
 
 class LibraryController extends Controller
 {
-    /**
-     * Game milik user = baris di tabel libraries. Baris dibuat hanya saat order PAID
-     * (OrderFulfillment::markPaid) atau saat klaim game gratis. Terbaru ditampilkan lebih dulu.
-     */
     public static function libraryFor(int $userId)
     {
         $ids = Library::where('user_id', $userId)
@@ -41,7 +37,6 @@ class LibraryController extends Controller
         return view('collection.index', ['library' => static::libraryFor(auth()->user()->user_id)]);
     }
 
-    /** Klaim game gratis: otomatis masuk library dan Koleksi, tercatat sebagai order senilai 0. */
     public function claim(Request $request)
     {
         $data = $request->validate(['game_id' => ['required', 'exists:games,game_id']]);

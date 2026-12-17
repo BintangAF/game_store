@@ -6,16 +6,6 @@ use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
 
-/**
- * Mengisi ulang kolom games.game_desc dengan deskripsi bahasa Inggris yang lengkap.
- *
- * Data ada di database/seeders/data/game_descriptions.json, berbentuk { "Judul Game": "deskripsi" }.
- * Game dicocokkan lewat judul (game_title), jadi aman dipakai walaupun game_id di database berbeda.
- * Tulisan dipisah baris kosong: paragraf pertama dipakai sebagai ringkasan di halaman game.
- *
- * Jalankan sendiri kapan saja (aman diulang):
- *   php artisan db:seed --class=GameDescriptionSeeder
- */
 class GameDescriptionSeeder extends Seeder
 {
     public function run(): void
@@ -35,7 +25,6 @@ class GameDescriptionSeeder extends Seeder
 
         DB::transaction(function () use ($descriptions, &$updated, &$missing) {
             foreach ($descriptions as $title => $description) {
-                // Pakai query builder supaya event model (thumbnail, hapus file lama) tidak ikut jalan.
                 $count = DB::table('games')
                     ->where('game_title', $title)
                     ->update(['game_desc' => $description, 'updated_at' => now()]);

@@ -7,7 +7,6 @@ use App\Models\Game;
 
 class HomeController extends Controller
 {
-    /** Query dasar game toko: aktif + rating + jumlah ulasan + relasi untuk kartu. */
     public static function storeGames()
     {
         return Game::active()
@@ -21,7 +20,6 @@ class HomeController extends Controller
         $user = auth()->user();
         $ownedIds = $user ? $this->ownedGameIds($user->user_id) : collect();
 
-        // 5 game unggulan: rilis terbaru yang sudah rilis
         $featured = static::storeGames()->where('release_date', '<=', now())
             ->latest('release_date')->take(5)->get();
 
@@ -31,7 +29,6 @@ class HomeController extends Controller
         $underPrice = static::storeGames()->where('game_price', '<=', 90000)
             ->orderBy('game_price')->take(5)->get();
 
-        // Rekomendasi: game yang kategorinya sama dengan yang dimiliki (hanya bila login & punya game)
         $recommendedByLibrary = collect();
         $becauseOf = null;
         $becauseOfGames = collect();
@@ -45,7 +42,6 @@ class HomeController extends Controller
                 ->whereHas('categories', fn ($q) => $q->whereIn('categories.category_id', $categoryIds))
                 ->inRandomOrder()->take(5)->get();
 
-            // "Karena kamu memiliki X": 1 game dimiliki + 4 game dengan tag serupa
             $becauseOf = Game::with('tags')->whereIn('game_id', $ownedIds)->inRandomOrder()->first();
             if ($becauseOf) {
                 $becauseOfGames = static::storeGames()
@@ -55,7 +51,6 @@ class HomeController extends Controller
             }
         }
 
-        // 2 blok kategori (masing-masing 4 game)
         $tagBlocks = Category::whereHas('games')->inRandomOrder()->take(2)->get()
             ->map(fn ($c) => (object) [
                 'slug' => $c->slug,

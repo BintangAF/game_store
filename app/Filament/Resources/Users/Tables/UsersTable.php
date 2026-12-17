@@ -29,10 +29,6 @@ class UsersTable
                 TextColumn::make('email')
                     ->label('Email address')
                     ->searchable(),
-                // TextColumn::make('email_verified_at')
-                //     ->since()
-                //     ->isoDateTimeTooltip()
-                //     ->sortable(),
                 TextColumn::make('role.role_name'),
                 TextColumn::make('orders_count')
                     ->label('Orders')

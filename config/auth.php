@@ -43,7 +43,6 @@ return [
             'provider' => 'users',
         ],
 
-        // Guard untuk session admin
         'admin' => [
             'driver' => 'session',
             'provider' => 'users',
